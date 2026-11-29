@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DiskonController;
+use App\Http\Controllers\Admin\FasilitasController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PengajuanRombonganController;
 use App\Http\Controllers\Admin\PesananController;
@@ -20,6 +21,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::resource('tiket-paket', TiketPaketController::class)
         ->parameters(['tiket-paket' => 'tiketPaket'])
+        ->except('show');
+
+    Route::resource('fasilitas', FasilitasController::class)
+        ->parameters(['fasilitas' => 'fasilitas'])
         ->except('show');
 
     Route::resource('diskon', DiskonController::class)->except('show');

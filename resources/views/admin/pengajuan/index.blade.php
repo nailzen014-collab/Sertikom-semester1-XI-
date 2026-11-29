@@ -36,7 +36,7 @@
                                     <td class="px-4 py-3">{{ $item->pesanan->jumlah_tiket }} orang</td>
                                     <td class="px-4 py-3">{{ $item->created_at->format('d M Y') }}</td>
                                     <td class="px-4 py-3 text-right">
-                                        <a href="{{ route('admin.pesanan.show', $item->pesanan) }}" class="font-semibold text-juniper-700 hover:underline">Tinjau</a>
+                                        <a href="{{ route('admin.pesanan.show', $item->pesanan) }}" class="park-action-link font-semibold text-juniper-700 hover:underline">Tinjau</a>
                                     </td>
                                 </tr>
                             @empty

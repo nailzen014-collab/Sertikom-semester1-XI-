@@ -18,13 +18,20 @@ class PembayaranService
 
     public function pastikanPembayaran(Pesanan $pesanan): Pembayaran
     {
-        return $pesanan->pembayaran()->firstOrCreate(
-            ['order_id_gateway' => $pesanan->kode_pesanan],
-            [
-                'jumlah' => $pesanan->total_bayar,
-                'status' => Pembayaran::STATUS_PENDING,
-            ],
-        );
+        $pembayaran = $pesanan->pembayaran()
+            ->where('status', Pembayaran::STATUS_PENDING)
+            ->latest('id')
+            ->first();
+
+        if ($pembayaran) {
+            return $pembayaran;
+        }
+
+        return $pesanan->pembayaran()->create([
+            'order_id_gateway' => $pesanan->kode_pesanan.'-'.strtoupper(Str::random(6)),
+            'jumlah' => $pesanan->total_bayar,
+            'status' => Pembayaran::STATUS_PENDING,
+        ]);
     }
 
     public function redirectUrl(Pesanan $pesanan): string
@@ -44,15 +51,6 @@ class PembayaranService
                 'email' => $pesanan->user->email,
                 'phone' => $pesanan->user->no_hp,
             ],
-            'item_details' => [[
-                'id' => (string) $pesanan->tiket_paket_id,
-                'price' => (int) ($pesanan->harga_satuan - intdiv(
-                    $pesanan->potongan_diskon,
-                    max(1, $pesanan->jumlah_tiket)
-                )),
-                'quantity' => (int) $pesanan->jumlah_tiket,
-                'name' => Str::limit($pesanan->tiketPaket->nama, 50),
-            ]],
             'callbacks' => [
                 'finish' => route('pembayaran.selesai', $pesanan),
             ],

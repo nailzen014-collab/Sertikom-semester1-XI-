@@ -60,11 +60,11 @@
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2">
+                    <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="park-btn-lift inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2">
                         Pesan tiket
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
-                    <a href="#katalog" class="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2">
+                    <a href="#katalog" class="park-btn-lift inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2">
                         Lihat paket
                     </a>
                 </div>
@@ -106,7 +106,7 @@
                                 <span class="text-2xl font-extrabold tracking-tight text-ink">Rp {{ number_format($heroPaket->harga, 0, ',', '.') }}</span>
                                 <span class="text-xs text-neutral-500">/ orang</span>
                             </div>
-                            <a href="{{ route('pesan.create', $heroPaket) }}" class="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-neutral-800">
+                            <a href="{{ route('pesan.create', $heroPaket) }}" class="park-btn-lift mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-neutral-800">
                                 Pesan sekarang
                                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                             </a>
@@ -204,8 +204,8 @@
                             <p class="mt-3 text-sm leading-6 text-neutral-600">{{ $tiket->deskripsi }}</p>
                         @endif
 
-                        @if ($tiket->fasilitas)
-                            <p class="mt-3 text-xs leading-5 text-neutral-500"><span class="font-semibold text-ink">Fasilitas:</span> {{ $tiket->fasilitas }}</p>
+                        @if ($tiket->fasilitas->isNotEmpty())
+                            <p class="mt-3 text-xs leading-5 text-neutral-500"><span class="font-semibold text-ink">Fasilitas:</span> {{ $tiket->fasilitas->pluck('nama')->implode(', ') }}</p>
                         @endif
 
                         <p class="mt-3 text-xs text-neutral-500">Kuota harian {{ number_format($tiket->kuota_harian, 0, ',', '.') }} tiket</p>
@@ -226,8 +226,8 @@
                         @endif
 
                         <div class="mt-auto flex gap-2 pt-5">
-                            <a href="{{ route('pesan.create', $tiket) }}" class="flex-1 rounded-full bg-ink px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-neutral-800">Pesan</a>
-                            <a href="{{ route('katalog.show', $tiket) }}" class="rounded-full border border-neutral-300 px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-ink">Detail</a>
+                            <a href="{{ route('pesan.create', $tiket) }}" class="park-btn-lift flex-1 rounded-full bg-ink px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-neutral-800">Pesan</a>
+                            <a href="{{ route('katalog.show', $tiket) }}" class="park-btn-lift rounded-full border border-neutral-300 px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-ink">Detail</a>
                         </div>
                     </article>
                 @empty
@@ -251,7 +251,7 @@
                             <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">Promo aktif</p>
                             <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Harga lebih ringan untuk <span class="font-display font-medium italic text-sky-300">kunjunganmu</span></h2>
                             <p class="mt-3 text-sm leading-6 text-neutral-300">Diskon berlaku sesuai periode dan paket. Potongan diterapkan otomatis saat pesanan dibuat.</p>
-                            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300">
+                            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="park-btn-lift mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300">
                                 Pesan dengan promo
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                             </a>
@@ -302,10 +302,10 @@
                 </ul>
 
                 <div class="mt-7 flex flex-wrap gap-3">
-                    <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300">
+                    <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="park-btn-lift inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300">
                         Pesan tiket
                     </a>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=-6.4708883,106.6457887" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink hover:bg-neutral-50">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=-6.4708883,106.6457887" target="_blank" rel="noopener noreferrer" class="park-btn-lift inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink hover:bg-neutral-50">
                         Petunjuk arah
                     </a>
                 </div>
@@ -330,7 +330,7 @@
                         @endforeach
                     </ol>
 
-                    <a href="{{ route('pesan.kategori', ['kategori' => 'rombongan']) }}" class="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-neutral-800">
+                    <a href="{{ route('pesan.kategori', ['kategori' => 'rombongan']) }}" class="park-btn-lift mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-neutral-800">
                         Ajukan rombongan
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
@@ -435,10 +435,10 @@
                         <p class="mt-2 max-w-xl text-sm text-neutral-300">Pesan tiket online, pilih tanggal kunjungan, dan tunjukkan e-tiket saat masuk.</p>
                     </div>
                     <div class="flex flex-wrap gap-3">
-                        <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300">
+                        <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="park-btn-lift inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300">
                             Pesan tiket
                         </a>
-                        <a href="{{ route('pesan.kategori', ['kategori' => 'rombongan']) }}" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                        <a href="{{ route('pesan.kategori', ['kategori' => 'rombongan']) }}" class="park-btn-lift inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
                             Ajukan rombongan
                         </a>
                     </div>

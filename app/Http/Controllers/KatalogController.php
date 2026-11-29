@@ -12,6 +12,8 @@ class KatalogController extends Controller
     {
         abort_unless($tiketPaket->status_aktif, 404);
 
+        $tiketPaket->load('fasilitas');
+
         return view('katalog.show', [
             'tiket' => $tiketPaket,
             'diskon' => $harga->diskonTerbaik($tiketPaket, 1, today()),

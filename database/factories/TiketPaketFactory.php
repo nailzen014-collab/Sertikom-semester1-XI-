@@ -21,7 +21,6 @@ class TiketPaketFactory extends Factory
             'nama' => 'Tiket '.fake()->unique()->word(),
             'kategori' => TiketPaket::KATEGORI_UMUM,
             'deskripsi' => fake()->sentence(),
-            'fasilitas' => 'Area playground, mini zoo',
             'harga' => 25000,
             'kuota_harian' => 100,
             'status_aktif' => true,

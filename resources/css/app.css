@@ -845,6 +845,28 @@ a[role="button"]:active,
     box-shadow: var(--shadow-sm);
 }
 
+/* ===== Inline action links (Ubah, Hapus, Detail, ...) ===== */
+.park-action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    border-radius: var(--radius-sm);
+    padding: .2rem .45rem;
+    transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.park-action-link:hover {
+    transform: translateY(-1px);
+    background: var(--green-50);
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    box-shadow: none;
+}
+
+.park-action-link:active {
+    transform: scale(0.97);
+    box-shadow: none;
+}
+
 /* ===== Card hover lift ===== */
 .park-card-hover,
 .user-order-disclosure,

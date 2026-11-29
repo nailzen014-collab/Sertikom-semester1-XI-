@@ -18,8 +18,8 @@
             @if ($tiket->deskripsi)
                 <p class="mt-3 text-sm text-gray-600">{{ $tiket->deskripsi }}</p>
             @endif
-            @if ($tiket->fasilitas)
-                <p class="mt-2 text-sm text-gray-600"><span class="font-medium text-gray-700">Fasilitas:</span> {{ $tiket->fasilitas }}</p>
+            @if ($tiket->fasilitas->isNotEmpty())
+                <p class="mt-2 text-sm text-gray-600"><span class="font-medium text-gray-700">Fasilitas:</span> {{ $tiket->fasilitas->pluck('nama')->implode(', ') }}</p>
             @endif
             <p class="mt-2 text-sm text-gray-500">Kuota harian: {{ $tiket->kuota_harian }} tiket</p>
         </div>

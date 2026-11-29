@@ -43,21 +43,21 @@
                             <a href="{{ route('admin.dashboard') }}" @class(['rounded-full px-3 py-2 text-sm font-semibold transition hover:bg-neutral-100', 'bg-neutral-100 text-ink' => request()->routeIs('admin.*'), 'text-neutral-600' => ! request()->routeIs('admin.*')]) @if (request()->routeIs('admin.*')) aria-current="page" @endif>Admin</a>
                         @else
                             <a href="{{ route('user.orders') }}" @class(['rounded-full px-3 py-2 text-sm font-medium transition hover:bg-neutral-100 hover:text-ink', 'bg-neutral-100 text-ink' => request()->routeIs('riwayat.*') || request()->routeIs('user.*'), 'text-neutral-600' => ! (request()->routeIs('riwayat.*') || request()->routeIs('user.*'))]) @if (request()->routeIs('riwayat.*') || request()->routeIs('user.*')) aria-current="page" @endif>Pesanan saya</a>
-                            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="ml-1 inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-4 py-2 text-sm font-bold text-ink transition hover:bg-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2">Pesan tiket</a>
+                            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="park-btn-lift ml-1 inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-4 py-2 text-sm font-bold text-ink transition hover:bg-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2">Pesan tiket</a>
                             <div class="ml-1">
                                 <x-public-account-menu :user="Auth::user()" />
                             </div>
                         @endif
                     @else
                         <a href="{{ route('login') }}" class="rounded-full px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-ink">Masuk</a>
-                        <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-full bg-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2">Daftar</a>
+                        <a href="{{ route('register') }}" class="park-btn-lift inline-flex items-center justify-center rounded-full bg-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2">Daftar</a>
                     @endauth
                 </nav>
 
                 <div class="flex items-center gap-2 lg:hidden">
                     @auth
                         @if (! Auth::user()->isAdmin())
-                            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="inline-flex items-center justify-center rounded-full bg-sky-400 px-3.5 py-2 text-xs font-bold text-ink">Pesan</a>
+                            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="park-btn-lift inline-flex items-center justify-center rounded-full bg-sky-400 px-3.5 py-2 text-xs font-bold text-ink">Pesan</a>
                         @endif
                     @endauth
                     <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-200 bg-white text-ink transition hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400" @click="menuOpen = ! menuOpen" :aria-expanded="menuOpen" :aria-label="menuOpen ? 'Tutup navigasi' : 'Buka navigasi'" aria-controls="site-navigation">
@@ -100,8 +100,8 @@
                         @endif
                     @else
                         <div class="grid grid-cols-2 gap-2">
-                            <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-xl border border-neutral-200 px-4 py-2.5 text-sm font-semibold text-ink hover:bg-neutral-50">Masuk</a>
-                            <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800">Daftar</a>
+                            <a href="{{ route('login') }}" class="park-btn-lift inline-flex items-center justify-center rounded-xl border border-neutral-200 px-4 py-2.5 text-sm font-semibold text-ink hover:bg-neutral-50">Masuk</a>
+                            <a href="{{ route('register') }}" class="park-btn-lift inline-flex items-center justify-center rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800">Daftar</a>
                         </div>
                     @endauth
                 </div>

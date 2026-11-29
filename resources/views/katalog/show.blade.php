@@ -17,10 +17,14 @@
                     <h2 class="text-lg font-semibold text-alabaster-50">Tentang paket</h2>
                     <p class="mt-3 whitespace-pre-line text-sm leading-7 text-alabaster-200">{{ $tiket->deskripsi ?: 'Informasi paket akan diperbarui oleh admin.' }}</p>
                 </div>
-                @if ($tiket->fasilitas)
+                @if ($tiket->fasilitas->isNotEmpty())
                     <div class="mt-6">
                         <h2 class="text-lg font-semibold text-alabaster-50">Fasilitas</h2>
-                        <p class="mt-3 whitespace-pre-line text-sm leading-7 text-alabaster-200">{{ $tiket->fasilitas }}</p>
+                        <ul class="mt-3 list-disc space-y-1 pl-5 text-sm leading-7 text-alabaster-200">
+                            @foreach ($tiket->fasilitas as $fasilitas)
+                                <li>{{ $fasilitas->nama }}</li>
+                            @endforeach
+                        </ul>
                     </div>
                 @endif
                 <dl class="mt-6 grid gap-4 border-t border-juniper-600 pt-6 sm:grid-cols-2">
@@ -31,7 +35,7 @@
             <aside class="h-fit rounded-2xl border border-toffee-400/40 bg-toffee-500/15 p-6">
                 <h2 class="text-lg font-semibold text-alabaster-50">Lanjutkan pemesanan</h2>
                 <p class="mt-2 text-sm leading-6 text-alabaster-200">Pilih tanggal dan jumlah peserta. Kuota dan potongan harga akan dihitung oleh sistem.</p>
-                <a href="{{ route('pesan.kategori', ['kategori' => $tiket->kategori]) }}" class="mt-6 inline-flex w-full justify-center rounded-lg bg-toffee-300 px-4 py-3 text-center font-semibold text-juniper-900 transition hover:bg-toffee-200">
+                <a href="{{ route('pesan.kategori', ['kategori' => $tiket->kategori]) }}" class="park-btn-lift mt-6 inline-flex w-full justify-center rounded-lg bg-toffee-300 px-4 py-3 text-center font-semibold text-juniper-900 transition hover:bg-toffee-200">
                     Pilih kategori
                 </a>
             </aside>

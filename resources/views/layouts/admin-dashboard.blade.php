@@ -49,6 +49,10 @@
                         <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v12"/></svg>
                         Tiket &amp; paket
                     </a>
+                    <a href="{{ route('admin.fasilitas.index') }}" @class(['is-active' => request()->routeIs('admin.fasilitas.*')])>
+                        <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
+                        Fasilitas
+                    </a>
                     <a href="{{ route('admin.diskon.index') }}" @class(['is-active' => request()->routeIs('admin.diskon.*')])>
                         <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 5-14 14"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
                         Diskon
@@ -77,6 +81,7 @@
                             <a href="{{ route('admin.pengajuan.index') }}" @class(['is-active' => request()->routeIs('admin.pengajuan.*')])>Pengajuan @if ($pengajuanMenunggu > 0)({{ $pengajuanMenunggu }})@endif</a>
                             <a href="{{ route('admin.pesanan.index') }}" @class(['is-active' => request()->routeIs('admin.pesanan.*')])>Pesanan</a>
                             <a href="{{ route('admin.tiket-paket.index') }}" @class(['is-active' => request()->routeIs('admin.tiket-paket.*')])>Tiket &amp; paket</a>
+                            <a href="{{ route('admin.fasilitas.index') }}" @class(['is-active' => request()->routeIs('admin.fasilitas.*')])>Fasilitas</a>
                             <a href="{{ route('admin.diskon.index') }}" @class(['is-active' => request()->routeIs('admin.diskon.*')])>Diskon</a>
                             <a href="{{ route('admin.tiket.validasi') }}" @class(['is-active' => request()->routeIs('admin.tiket.validasi*')])>Validasi tiket</a>
                             @if (auth()->user()->isSuperadmin())

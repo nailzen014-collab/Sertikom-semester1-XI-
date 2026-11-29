@@ -25,7 +25,7 @@
                     </div>
 
                     <div class="flex items-center justify-end gap-3 border-t border-gray-100 bg-gray-50/70 px-6 py-4 sm:px-8">
-                        <a href="{{ route('admin.diskon.index') }}" class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50">
+                        <a href="{{ route('admin.diskon.index') }}" class="park-btn-lift rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50">
                             Batal
                         </a>
                         <x-primary-button>{{ __('Simpan perubahan') }}</x-primary-button>

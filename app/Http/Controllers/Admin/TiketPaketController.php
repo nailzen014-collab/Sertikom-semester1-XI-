@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TiketPaketRequest;
+use App\Models\Fasilitas;
 use App\Models\TiketPaket;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class TiketPaketController extends Controller
@@ -21,12 +23,16 @@ class TiketPaketController extends Controller
     {
         return view('admin.tiket-paket.create', [
             'tiket' => new TiketPaket,
+            'semuaFasilitas' => Fasilitas::orderBy('nama')->get(),
         ]);
     }
 
     public function store(TiketPaketRequest $request): RedirectResponse
     {
-        TiketPaket::create($this->attributes($request));
+        DB::transaction(function () use ($request): void {
+            $tiketPaket = TiketPaket::create($this->attributes($request));
+            $tiketPaket->fasilitas()->sync((array) $request->validated('fasilitas', []));
+        });
 
         return redirect()->route('admin.tiket-paket.index')
             ->with('message', 'Tiket/paket berhasil ditambahkan.');
@@ -35,13 +41,17 @@ class TiketPaketController extends Controller
     public function edit(TiketPaket $tiketPaket): View
     {
         return view('admin.tiket-paket.edit', [
-            'tiket' => $tiketPaket,
+            'tiket' => $tiketPaket->load('fasilitas'),
+            'semuaFasilitas' => Fasilitas::orderBy('nama')->get(),
         ]);
     }
 
     public function update(TiketPaketRequest $request, TiketPaket $tiketPaket): RedirectResponse
     {
-        $tiketPaket->update($this->attributes($request));
+        DB::transaction(function () use ($request, $tiketPaket): void {
+            $tiketPaket->update($this->attributes($request));
+            $tiketPaket->fasilitas()->sync((array) $request->validated('fasilitas', []));
+        });
 
         return redirect()->route('admin.tiket-paket.index')
             ->with('message', 'Tiket/paket berhasil diperbarui.');
@@ -60,8 +70,11 @@ class TiketPaketController extends Controller
      */
     private function attributes(TiketPaketRequest $request): array
     {
+        $data = $request->validated();
+        unset($data['fasilitas']);
+
         return [
-            ...$request->validated(),
+            ...$data,
             'status_aktif' => $request->boolean('status_aktif'),
         ];
     }

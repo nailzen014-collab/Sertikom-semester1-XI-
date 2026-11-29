@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TiketPaket extends Model
@@ -26,7 +27,6 @@ class TiketPaket extends Model
         'nama',
         'kategori',
         'deskripsi',
-        'fasilitas',
         'harga',
         'kuota_harian',
         'status_aktif',
@@ -54,5 +54,10 @@ class TiketPaket extends Model
     public function pesanan(): HasMany
     {
         return $this->hasMany(Pesanan::class);
+    }
+
+    public function fasilitas(): BelongsToMany
+    {
+        return $this->belongsToMany(Fasilitas::class, 'fasilitas_tiket_paket')->withTimestamps();
     }
 }

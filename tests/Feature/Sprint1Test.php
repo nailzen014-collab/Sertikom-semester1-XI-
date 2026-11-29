@@ -73,6 +73,24 @@ it('mengizinkan admin menambah tiket paket', function () {
     ]);
 });
 
+it('menolak harga dan kuota di luar jangkauan kolom', function () {
+    $admin = User::factory()->admin()->create();
+
+    $this->actingAs($admin)
+        ->from(route('admin.tiket-paket.create'))
+        ->post('/admin/tiket-paket', [
+            'nama' => 'Tiket Uji',
+            'kategori' => TiketPaket::KATEGORI_UMUM,
+            'harga' => 5000,
+            'kuota_harian' => 22222222222,
+            'status_aktif' => 1,
+        ])
+        ->assertRedirect(route('admin.tiket-paket.create'))
+        ->assertSessionHasErrors('kuota_harian');
+
+    $this->assertDatabaseMissing('tiket_paket', ['nama' => 'Tiket Uji']);
+});
+
 it('menolak pengunjung menambah tiket paket', function () {
     $pengunjung = User::factory()->create();
 

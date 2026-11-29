@@ -82,8 +82,17 @@ Logika bisnis di Service, bukan Blade.
 
 ### Database & Eloquent
 - Migration = skema; Seeder = data awal (database/seeders/DatabaseSeeder.php). `php artisan migrate --seed`.
-- Relasi: User hasMany Pesanan (User.php:55-58); Pesanan belongsTo User/TiketPaket/Diskon, hasMany Pembayaran/Tiket/PesertaRombongan, hasOne PengajuanRombongan (Pesanan.php:66-99); Pembayaran & Tiket belongsTo Pesanan.
-- PK = id. FK: pesanan.user_id→users.id, tiket_paket_id→tiket_paket.id (restrictOnDelete) (create_pesanan_table.php:14-15). Kardinalitas: User 1:N Pesanan; Pesanan 1:N Tiket; Pesanan 1:1 PengajuanRombongan.
+- Relasi: User hasMany Pesanan (User.php:55-58); Pesanan belongsTo User/TiketPaket/Diskon, hasMany Pembayaran/Tiket/PesertaRombongan, hasOne PengajuanRombongan (Pesanan.php:66-99); Pembayaran & Tiket belongsTo Pesanan. TiketPaket belongsToMany Fasilitas (TiketPaket.php:59-62); Fasilitas belongsToMany TiketPaket (Fasilitas.php:20-23).
+- PK = id. FK: pesanan.user_id→users.id, tiket_paket_id→tiket_paket.id (restrictOnDelete) (create_pesanan_table.php:14-15). Kardinalitas: User 1:N Pesanan; Pesanan 1:N Tiket; Pesanan 1:1 PengajuanRombongan; TiketPaket N:M Fasilitas.
+
+### Fasilitas (relasi many-to-many)
+- Tabel baru `fasilitas` (id, nama unik, deskripsi) + pivot `fasilitas_tiket_paket` (fasilitas_id, tiket_paket_id, unique pasangan, cascadeOnDelete) — migration 2026_11_29_121738_create_fasilitas_and_tiket_paket_pivot.php.
+- Kolom teks lama `tiket_paket.fasilitas` dipindahkan otomatis: tiap isi dipisah koma → baris `fasilitas` + baris pivot, lalu kolom lama di-drop. Rollback mengembalikan teks gabungan dari relasi.
+- CRUD: routes/admin.php:26-28 (`Route::resource('fasilitas')`), controller Admin/FasilitasController.php (index memakai withCount('tiketPaket') untuk monitoring pemakaian; destroy menolak jika masih dipakai paket, baris 52-55).
+- Validasi: Admin/FasilitasRequest.php (nama required + unique, deskripsi nullable).
+- Di form tiket/paket, fasilitas bukan lagi textarea, tetapi checkbox `fasilitas[]`. Validasi Admin/TiketPaketRequest.php:25-26 memastikan tiap id ada di tabel `fasilitas`; TiketPaketController.php:34 & 53 memanggil `$tiketPaket->fasilitas()->sync(...)` di dalam DB::transaction.
+- Tampilan publik (landing, katalog, pesan) membaca relasi: `$tiket->fasilitas->pluck('nama')->implode(', ')`; LandingController.php:14 dan KatalogController.php:15 eager-load `fasilitas` agar tidak N+1.
+- Sidebar admin punya menu Fasilitas (layouts/admin-dashboard.blade.php), sejajar dengan Tiket & paket dan Diskon.
 
 ### Validasi
 - Form Request + $request->validate (RombonganController.php:218-221).
@@ -97,8 +106,9 @@ Logika bisnis di Service, bukan Blade.
 
 ### CRUD produk — deactivate vs delete
 - FK restrictOnDelete (create_pesanan_table.php:15) mencegah hapus produk yang sudah dipakai pesanan.
-- TiketPaketController::destroy (50-55) hard-delete → ditolak DB bila terpakai.
-- Praktik benar: nonaktifkan via status_aktif (TiketPaket.php:44-47, toggle TiketPaketController.php:65). Riwayat tetap utuh.
+- TiketPaketController::destroy (60-66) hard-delete → ditolak DB bila terpakai.
+- Praktik benar: nonaktifkan via status_aktif (TiketPaket.php:44-47, toggle di TiketPaketController.php:71-79). Riwayat tetap utuh.
+- Fasilitas dikelola terpisah (CRUD) lalu dihubungkan ke paket lewat pivot; hapus fasilitas yang masih dipakai paket ditolak di controller, bukan dibiarkan cascade menghapus relasi secara diam-diam.
 
 ### Keamanan dasar
 - CSRF: @csrf di form; bootstrap/app.php:22 kecualikan hanya webhook/midtrans (dilindungi signature).

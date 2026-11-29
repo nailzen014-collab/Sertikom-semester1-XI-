@@ -54,7 +54,7 @@
                     </div>
 
                     <a href="{{ route('tiket.pdf', $tiket) }}"
-                        class="mt-6 inline-block w-full rounded-md bg-juniper-600 px-4 py-2.5 font-semibold text-white hover:bg-juniper-700">
+                        class="park-btn-lift mt-6 inline-block w-full rounded-md bg-juniper-600 px-4 py-2.5 font-semibold text-white hover:bg-juniper-700">
                         Unduh PDF
                     </a>
                 </div>

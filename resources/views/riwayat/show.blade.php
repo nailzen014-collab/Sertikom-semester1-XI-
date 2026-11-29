@@ -63,7 +63,7 @@
                 @if ($pesanan->status === \App\Models\Pesanan::STATUS_MENUNGGU_PEMBAYARAN)
                     <div class="mt-6">
                         <a href="{{ route('pembayaran.show', $pesanan) }}"
-                            class="inline-block rounded-md bg-juniper-600 px-5 py-2.5 font-semibold text-white hover:bg-juniper-700">
+                            class="park-btn-lift inline-block rounded-md bg-juniper-600 px-5 py-2.5 font-semibold text-white hover:bg-juniper-700">
                             Bayar Sekarang
                         </a>
                     </div>
@@ -126,8 +126,8 @@
                                 <span class="font-mono text-gray-700">{{ $item->kode_tiket }}</span>
                                 <x-status-badge :status="$item->status" />
                                 <span class="flex gap-3">
-                                    <a href="{{ route('tiket.show', $item) }}" class="text-juniper-700 hover:underline">Lihat</a>
-                                    <a href="{{ route('tiket.pdf', $item) }}" class="text-toffee-700 hover:underline">PDF</a>
+                                    <a href="{{ route('tiket.show', $item) }}" class="park-action-link text-juniper-700 hover:underline">Lihat</a>
+                                    <a href="{{ route('tiket.pdf', $item) }}" class="park-action-link text-toffee-700 hover:underline">PDF</a>
                                 </span>
                             </li>
                         @endforeach

@@ -28,10 +28,24 @@ class ValidasiTiketController extends Controller
     public function store(ValidasiTiketRequest $request): RedirectResponse
     {
         $tiket = DB::transaction(function () use ($request): Tiket {
+            $kode = mb_strtoupper(trim($request->validated('kode_tiket')));
+
             $tiket = Tiket::with('pesanan')
-                ->where('kode_tiket', mb_strtoupper(trim($request->validated('kode_tiket'))))
+                ->where('kode_tiket', $kode)
                 ->lockForUpdate()
                 ->first();
+
+            if (! $tiket) {
+                $pesanan = Pesanan::where('kode_pesanan', $kode)->first();
+
+                if ($pesanan) {
+                    $tiket = $pesanan->tiket()
+                        ->with('pesanan')
+                        ->where('status', Tiket::STATUS_AKTIF)
+                        ->lockForUpdate()
+                        ->first();
+                }
+            }
 
             if (! $tiket) {
                 throw ValidationException::withMessages([

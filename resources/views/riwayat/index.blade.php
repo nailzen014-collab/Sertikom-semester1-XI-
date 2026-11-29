@@ -43,9 +43,9 @@
                                     <td class="px-4 py-3">Rp {{ number_format($item->total_bayar, 0, ',', '.') }}</td>
                                     <td class="px-4 py-3"><x-status-badge :status="$item->status" /></td>
                                     <td class="px-4 py-3 text-right whitespace-nowrap">
-                                        <a href="{{ route('riwayat.show', $item) }}" class="text-juniper-700 hover:underline">Detail</a>
+                                        <a href="{{ route('riwayat.show', $item) }}" class="park-action-link text-juniper-700 hover:underline">Detail</a>
                                         @if ($item->status === \App\Models\Pesanan::STATUS_MENUNGGU_PEMBAYARAN)
-                                            <a href="{{ route('pembayaran.show', $item) }}" class="ms-3 text-toffee-700 font-medium hover:underline">Bayar</a>
+                                            <a href="{{ route('pembayaran.show', $item) }}" class="park-action-link ms-3 text-toffee-700 font-medium hover:underline">Bayar</a>
                                         @endif
                                     </td>
                                 </tr>

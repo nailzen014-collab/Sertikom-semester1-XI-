@@ -7,6 +7,7 @@ use App\Models\TanggalTutup;
 use App\Models\Tiket;
 use App\Models\TiketPaket;
 use App\Models\User;
+use App\Services\PembayaranService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -297,6 +298,23 @@ it('mengarahkan halaman pembayaran ke pesanan pada dashboard tanpa membuat trans
         ->assertRedirect(route('user.orders', ['pesanan' => $pesanan->id]));
 
     expect(Pembayaran::count())->toBe(0);
+});
+
+it('memakai ulang pembayaran pending yang sama agar order_id konsisten dengan gateway', function () {
+    $pesanan = Pesanan::factory()->create([
+        'jumlah_tiket' => 2,
+        'total_bayar' => 50000,
+        'status' => Pesanan::STATUS_MENUNGGU_PEMBAYARAN,
+    ]);
+
+    $service = app(PembayaranService::class);
+
+    $pertama = $service->pastikanPembayaran($pesanan);
+    $kedua = $service->pastikanPembayaran($pesanan);
+
+    expect($kedua->id)->toBe($pertama->id)
+        ->and($kedua->order_id_gateway)->toBe($pertama->order_id_gateway)
+        ->and(Pembayaran::where('pesanan_id', $pesanan->id)->count())->toBe(1);
 });
 
 it('pembayaran kedaluwarsa tidak menerbitkan tiket', function () {

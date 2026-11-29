@@ -49,7 +49,7 @@
                     @endforelse
                 </div>
                 @if ($paketRombongan->isNotEmpty())
-                    <a href="{{ route('pesan.rombongan.create') }}" class="mt-6 inline-flex rounded-lg bg-toffee-300 px-5 py-3 font-semibold text-juniper-900 transition hover:bg-toffee-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-juniper-900 focus-visible:ring-offset-2 focus-visible:ring-offset-toffee-100">Ajukan paket rombongan</a>
+                    <a href="{{ route('pesan.rombongan.create') }}" class="park-btn-lift mt-6 inline-flex rounded-lg bg-toffee-300 px-5 py-3 font-semibold text-juniper-900 transition hover:bg-toffee-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-juniper-900 focus-visible:ring-offset-2 focus-visible:ring-offset-toffee-100">Ajukan paket rombongan</a>
                 @endif
             </section>
         </div>

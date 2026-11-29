@@ -32,11 +32,11 @@
                                         <span class="rounded-full bg-juniper-50 text-juniper-700 px-2 py-1 text-xs">{{ $item->labelRole() }}</span>
                                     </td>
                                     <td class="px-4 py-3 text-right whitespace-nowrap">
-                                        <a href="{{ route('admin.kelola-admin.edit', $item) }}" class="text-juniper-700 hover:underline">Ubah</a>
+                                        <a href="{{ route('admin.kelola-admin.edit', $item) }}" class="park-action-link text-juniper-700 hover:underline">Ubah</a>
                                         <form method="POST" action="{{ route('admin.kelola-admin.destroy', $item) }}" class="inline swal-confirm" data-confirm-message="Hapus akun admin {{ $item->nama }}? Tindakan ini tidak dapat dibatalkan." data-confirm-btn="Ya, Hapus" data-confirm-danger="true">
                                             @csrf
                                             @method('delete')
-                                            <button type="submit" class="ms-3 text-red-600 hover:underline">Hapus</button>
+                                            <button type="submit" class="park-action-link ms-3 text-red-600 hover:underline">Hapus</button>
                                         </form>
                                     </td>
                                 </tr>

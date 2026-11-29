@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Diskon;
+use App\Models\Fasilitas;
 use App\Models\TiketPaket;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -40,12 +41,29 @@ class DatabaseSeeder extends Seeder
             ],
         );
 
+        $namaFasilitas = [
+            'Akses area taman',
+            'Kolam renang',
+            'Playground',
+            'Wahana air',
+            'Kursi santai',
+            'Pemandu',
+            'Area makan rombongan',
+            'Kegiatan edukasi',
+            'Tiket masuk',
+        ];
+
+        $fasilitas = [];
+        foreach ($namaFasilitas as $nama) {
+            $fasilitas[$nama] = Fasilitas::firstOrCreate(['nama' => $nama]);
+        }
+
         $tiketPaket = [
             [
                 'nama' => 'Tiket Masuk Reguler',
                 'kategori' => TiketPaket::KATEGORI_UMUM,
                 'deskripsi' => 'Tiket masuk harian untuk pengunjung umum.',
-                'fasilitas' => 'Akses area taman, kolam renang, dan playground.',
+                'fasilitas' => ['Akses area taman', 'Kolam renang', 'Playground'],
                 'harga' => 10000,
                 'kuota_harian' => 200,
                 'status_aktif' => true,
@@ -54,7 +72,7 @@ class DatabaseSeeder extends Seeder
                 'nama' => 'Tiket Terusan Keluarga',
                 'kategori' => TiketPaket::KATEGORI_UMUM,
                 'deskripsi' => 'Tiket masuk plus wahana air untuk keluarga.',
-                'fasilitas' => 'Semua fasilitas reguler, wahana air, dan kursi santai.',
+                'fasilitas' => ['Akses area taman', 'Kolam renang', 'Playground', 'Wahana air', 'Kursi santai'],
                 'harga' => 25000,
                 'kuota_harian' => 100,
                 'status_aktif' => true,
@@ -63,7 +81,7 @@ class DatabaseSeeder extends Seeder
                 'nama' => 'Paket Edukasi Sekolah',
                 'kategori' => TiketPaket::KATEGORI_ROMBONGAN,
                 'deskripsi' => 'Paket kunjungan sekolah dengan pemandu dan kegiatan edukasi.',
-                'fasilitas' => 'Pemandu, area makan rombongan, kegiatan edukasi, dan tiket masuk.',
+                'fasilitas' => ['Pemandu', 'Area makan rombongan', 'Kegiatan edukasi', 'Tiket masuk'],
                 'harga' => 15000,
                 'kuota_harian' => 150,
                 'status_aktif' => true,
@@ -72,7 +90,13 @@ class DatabaseSeeder extends Seeder
 
         $paketPerNama = [];
         foreach ($tiketPaket as $data) {
+            $pilihanFasilitas = $data['fasilitas'];
+            unset($data['fasilitas']);
+
             $paket = TiketPaket::firstOrCreate(['nama' => $data['nama']], $data);
+            $paket->fasilitas()->syncWithoutDetaching(
+                collect($pilihanFasilitas)->map(fn (string $nama): int => $fasilitas[$nama]->id)->all()
+            );
             $paketPerNama[$data['nama']] = $paket;
         }
 

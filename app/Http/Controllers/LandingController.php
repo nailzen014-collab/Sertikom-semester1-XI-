@@ -11,6 +11,7 @@ class LandingController extends Controller
     public function __invoke(): View
     {
         $tiketPaket = TiketPaket::aktif()
+            ->with('fasilitas')
             ->orderBy('harga')
             ->get()
             ->groupBy('kategori');

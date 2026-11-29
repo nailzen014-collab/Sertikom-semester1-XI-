@@ -22,9 +22,10 @@ class TiketPaketRequest extends FormRequest
             'nama' => ['required', 'string', 'max:255'],
             'kategori' => ['required', Rule::in(array_keys(TiketPaket::KATEGORI))],
             'deskripsi' => ['nullable', 'string'],
-            'fasilitas' => ['nullable', 'string'],
-            'harga' => ['required', 'integer', 'min:0'],
-            'kuota_harian' => ['required', 'integer', 'min:0'],
+            'fasilitas' => ['nullable', 'array'],
+            'fasilitas.*' => ['integer', Rule::exists('fasilitas', 'id')],
+            'harga' => ['required', 'integer', 'min:0', 'max:4294967295'],
+            'kuota_harian' => ['required', 'integer', 'min:0', 'max:4294967295'],
             'status_aktif' => ['sometimes', 'boolean'],
         ];
     }

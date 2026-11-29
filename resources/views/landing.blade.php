@@ -3,466 +3,447 @@
 @section('title', 'The Nice Park - Tiket & Paket Wisata')
 
 @section('content')
-    @php($destinasiImages = array_map(fn ($destination) => asset($destination['gambar']), $destinasi))
+    @php
+        $paketUmum = $tiketPaket->get(\App\Models\TiketPaket::KATEGORI_UMUM, collect());
+        $paketRombongan = $tiketPaket->get(\App\Models\TiketPaket::KATEGORI_ROMBONGAN, collect());
+        $paketById = $tiketPaket->flatten()->keyBy('id');
+        $diskonAktif = $diskon->flatten();
+        $heroPaket = $paketUmum->first();
+        $heroDiskon = $heroPaket ? $diskon->get($heroPaket->id, collect())->first() : null;
+        $destinasiLain = array_slice($destinasi, 1);
 
-    <section
-        class="park-hero park-entrance park-entrance--delay-1"
-        x-data="{
-            aktif: 0,
-            items: JSON.parse(document.getElementById('destinasi-data').textContent),
-            gambar: JSON.parse(document.getElementById('destinasi-images').textContent),
-            imageA: 0,
-            imageB: 0,
-            copyA: 0,
-            copyB: 0,
-            activeImage: 'a',
-            activeCopy: 'a',
-            timer: null,
-            pausedExplicit: false,
-            pointerInside: false,
-            focusStopped: false,
-            documentHidden: document.visibilityState === 'hidden',
-            reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-            reduceMedia: null,
-            visibilityHandler: null,
-            motionHandler: null,
-            clearTimer() {
-                if (this.timer !== null) {
-                    window.clearTimeout(this.timer);
-                    this.timer = null;
-                }
-            },
-            canRotate() {
-                return !this.pausedExplicit && !this.pointerInside && !this.focusStopped && !this.documentHidden;
-            },
-            schedule() {
-                this.clearTimer();
-                if (!this.canRotate()) {
-                    return;
-                }
-                this.timer = window.setTimeout(() => this.next(), 7000);
-            },
-            isPlaybackPaused() {
-                return this.pausedExplicit || this.pointerInside || this.focusStopped || this.documentHidden;
-            },
-            togglePlayback() {
-                if (this.pausedExplicit || this.focusStopped) {
-                    this.pausedExplicit = false;
-                    this.focusStopped = false;
-                    this.schedule();
-                    return;
-                }
-                this.pausedExplicit = true;
-                this.clearTimer();
-            },
-            pointerEnter() {
-                this.pointerInside = true;
-                this.clearTimer();
-            },
-            pointerLeave() {
-                this.pointerInside = false;
-                this.schedule();
-            },
-            focusEnter() {
-                this.focusStopped = true;
-                this.clearTimer();
-            },
-            focusLeave(event) {
-                if (!event.currentTarget.contains(event.relatedTarget)) {
-                    this.clearTimer();
-                }
-            },
-            visibilityChange() {
-                this.documentHidden = document.visibilityState === 'hidden';
-                this.documentHidden ? this.clearTimer() : this.schedule();
-            },
-            motionChange(event) {
-                this.reducedMotion = event.matches;
-                this.reducedMotion ? this.clearTimer() : this.schedule();
-            },
-            destroy() {
-                this.clearTimer();
-                if (this.reduceMedia && this.motionHandler) {
-                    this.reduceMedia.removeEventListener('change', this.motionHandler);
-                }
-                if (this.visibilityHandler) {
-                    document.removeEventListener('visibilitychange', this.visibilityHandler);
-                }
-            },
-            init() {
-                this.reduceMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
-                this.reducedMotion = this.reduceMedia.matches;
-                this.motionHandler = (event) => this.motionChange(event);
-                this.visibilityHandler = () => this.visibilityChange();
-                this.reduceMedia.addEventListener('change', this.motionHandler);
-                document.addEventListener('visibilitychange', this.visibilityHandler);
-                this.schedule();
-            },
-            pilih(i) {
-                i = Number(i);
-                if (i === this.aktif) {
-                    this.schedule();
-                    return;
-                }
-                const incoming = i;
-                if (this.activeImage === 'a') {
-                    this.imageB = incoming;
-                    this.activeImage = 'b';
-                } else {
-                    this.imageA = incoming;
-                    this.activeImage = 'a';
-                }
-                if (this.activeCopy === 'a') {
-                    this.copyB = incoming;
-                    this.activeCopy = 'b';
-                } else {
-                    this.copyA = incoming;
-                    this.activeCopy = 'a';
-                }
-                this.aktif = incoming;
-                const track = this.$refs.track;
-                const el = track.children[i];
-                if (el) {
-                    track.scrollTo({
-                        left: track.scrollLeft + el.getBoundingClientRect().left - track.getBoundingClientRect().left,
-                        behavior: 'auto',
-                    });
-                }
-                this.schedule();
-            },
-            next() { this.pilih((this.aktif + 1) % this.items.length); },
-            prev() { this.pilih((this.aktif - 1 + this.items.length) % this.items.length); },
-            get item() { return this.items[this.aktif]; },
-            get gambarAktif() { return this.gambar[this.aktif]; }
-        }"
-        @mouseenter="pointerEnter"
-        @mouseleave="pointerLeave"
-        @focusin="focusEnter"
-        @focusout="focusLeave($event)"
-        @alpine:destroyed="destroy"
-    >
-        <script type="application/json" id="destinasi-data">@json($destinasi)</script>
-        <script type="application/json" id="destinasi-images">@json($destinasiImages)</script>
+        $pengalaman = [
+            ['judul' => 'Playground & wahana', 'teks' => 'Area bermain indoor dan outdoor untuk berbagai usia.', 'gambar' => 'images/thenicepark.jpg', 'anchor' => '#katalog'],
+            ['judul' => 'Wahana adrenalin', 'teks' => 'Seluncuran warna-warni dan wahana yang bikin ketagihan.', 'gambar' => 'images/download (1).jpg', 'anchor' => '#katalog'],
+            ['judul' => 'Waktu keluarga', 'teks' => 'Spot foto dan area santai untuk menghabiskan hari bersama.', 'gambar' => 'images/thnicepark.jpg', 'anchor' => '#fasilitas'],
+            ['judul' => 'Suasana taman', 'teks' => 'Pemandangan hijau dan udara terbuka khas Rumpin.', 'gambar' => 'images/download (2).jpg', 'anchor' => '#fasilitas'],
+        ];
 
-        <div class="park-hero__layout">
-            <div class="park-hero__copy">
-                <div class="park-hero__copy-content">
-                    <p class="park-hero__eyebrow">Playground & Mini Zoo &middot; Rumpin</p>
-                    <div class="park-hero__copy-stack">
-                        <div class="park-hero__copy-layer is-visible" :class="{ 'is-visible': activeCopy === 'a' }" :aria-hidden="activeCopy !== 'a'">
-                            <h1 class="park-hero__title" x-text="items[copyA].nama">{{ $destinasi[0]['nama'] }}</h1>
-                            <p class="park-hero__description" x-text="items[copyA].deskripsi">{{ $destinasi[0]['deskripsi'] }}</p>
-                        </div>
-                        <div class="park-hero__copy-layer" :class="{ 'is-visible': activeCopy === 'b' }" :aria-hidden="activeCopy !== 'b'">
-                            <h1 class="park-hero__title" x-text="items[copyB].nama">{{ $destinasi[0]['nama'] }}</h1>
-                            <p class="park-hero__description" x-text="items[copyB].deskripsi">{{ $destinasi[0]['deskripsi'] }}</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="park-hero__actions">
-                    <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="park-hero__button park-hero__button--primary">Pesan Tiket</a>
-                    <a href="{{ route('pesan.kategori', ['kategori' => 'rombongan']) }}" class="park-hero__button park-hero__button--secondary">Ajukan Paket Rombongan</a>
-                </div>
-            </div>
+        $keunggulan = [
+            ['judul' => 'Tiket online', 'teks' => 'Pesan dari mana saja, tanpa antre di loket.', 'ikon' => 'ticket'],
+            ['judul' => 'E-tiket QR', 'teks' => 'Langsung tersedia di akun setelah lunas.', 'ikon' => 'qr'],
+            ['judul' => 'Pembayaran aman', 'teks' => 'Diproses melalui Midtrans.', 'ikon' => 'shield'],
+            ['judul' => 'Bantuan admin', 'teks' => 'Untuk kendala pesanan dan rombongan.', 'ikon' => 'chat'],
+        ];
 
-            <div class="park-hero__media">
-                <figure class="park-hero__photo">
-                    <img
-                        class="is-visible"
-                        :class="{ 'is-visible': activeImage === 'a' }"
-                        src="{{ $destinasiImages[0] }}"
-                        :src="gambar[imageA]"
-                        :alt="item.nama"
-                        :aria-hidden="activeImage !== 'a'"
-                        width="1200"
-                        height="800"
-                        fetchpriority="high"
-                    >
-                    <img
-                        :class="{ 'is-visible': activeImage === 'b' }"
-                        src="{{ $destinasiImages[0] }}"
-                        :src="gambar[imageB]"
-                        :alt="item.nama"
-                        :aria-hidden="activeImage !== 'b'"
-                        width="1200"
-                        height="800"
-                        loading="lazy"
-                        fetchpriority="low"
-                    >
-                </figure>
+        $alur = [
+            ['Pilih paket & tanggal', 'Tentukan tanggal kunjungan dan jumlah tiket, lalu buat pesanan.'],
+            ['Bayar via Midtrans', 'Selesaikan pembayaran dengan metode yang tersedia.'],
+            ['Tunjukkan e-tiket', 'E-tiket QR terbit setelah pembayaran terverifikasi.'],
+        ];
 
-                <div class="park-hero__controls">
-                    <span aria-live="polite" x-text="String(aktif + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0')"></span>
-                    <div class="park-hero__arrows">
-                        <button type="button" @click="togglePlayback" :disabled="reducedMotion" :aria-pressed="isPlaybackPaused()" :aria-label="reducedMotion ? 'Pemutaran otomatis dinonaktifkan oleh preferensi gerak' : (isPlaybackPaused() ? 'Lanjutkan pemutaran otomatis' : 'Jeda pemutaran otomatis')"
-                            class="park-hero__pause" x-text="reducedMotion ? 'Dinonaktifkan' : (isPlaybackPaused() ? 'Lanjutkan' : 'Jeda')">Jeda</button>
-                        <button type="button" @click="prev" aria-label="Destinasi sebelumnya"
-                            class="park-hero__arrow">&larr;</button>
-                        <button type="button" @click="next" aria-label="Destinasi berikutnya"
-                            class="park-hero__arrow">&rarr;</button>
-                    </div>
-                </div>
+        $faq = [
+            ['q' => 'Kapan e-tiket terbit?', 'a' => 'Setelah status pembayaran berhasil diverifikasi oleh sistem. Tiket dapat dilihat dari riwayat pesanan.'],
+            ['q' => 'Bagaimana jika pengajuan rombongan ditolak?', 'a' => 'Alasan penolakan admin tampil di detail pesanan pada halaman riwayat. Pesanan yang ditolak tidak dapat dibayar.'],
+            ['q' => 'Bisakah saya mengganti nama peserta?', 'a' => 'Perubahan nama mandiri belum tersedia. Hubungi kanal resmi The Nice Park sebelum hari kunjungan.'],
+            ['q' => 'Berapa jumlah tiket per pesanan?', 'a' => 'Tiket umum maksimal 10 orang per pesanan. Untuk 11 peserta atau lebih, gunakan pengajuan paket rombongan.'],
+        ];
+    @endphp
 
-                <div x-ref="track" class="park-destination-track no-scrollbar" role="group" aria-label="Pilih destinasi">
-                    @foreach ($destinasi as $i => $d)
-                        <button type="button" @click="pilih({{ $i }})" :aria-pressed="aktif === {{ $i }}"
-                            class="park-destination-card">
-                            <img src="{{ asset($d['gambar']) }}" alt="" width="300" height="200" loading="lazy" fetchpriority="low">
-                            <span>
-                                {{ $d['nama'] }}
-                            </span>
-                        </button>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="relative overflow-hidden bg-white">
+        <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-gradient-to-b from-sky-100/80 via-sky-50/40 to-transparent" aria-hidden="true"></div>
 
-    <section id="tentang" class="scroll-mt-20 bg-cream-50 text-green-900 park-entrance park-entrance--delay-2">
-        <div class="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
-            <div>
-                <p class="text-sm font-semibold text-bordo-700">The Nice Park Rumpin</p>
-                <h2 class="mt-2 text-3xl font-bold text-green-900">Satu hari untuk <span class="park-highlight">bermain dan belajar</span></h2>
-                <p class="mt-4 max-w-2xl text-sm leading-7 text-green-500">
-                    Nikmati playground indoor dan outdoor, mini zoo edukatif, serta area kuliner. Taman keluarga di Rumpin ini cocok untuk liburan bersama maupun kegiatan sekolah.
+        <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-20 xl:py-24">
+            <div class="hero-enter">
+                <p class="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/80 px-3 py-1 text-xs font-semibold text-neutral-600 shadow-sm">
+                    <span class="h-1.5 w-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>
+                    The Nice Park &middot; Rumpin, Bogor
                 </p>
-                <ul class="mt-5 flex flex-wrap gap-2 text-sm text-green-800">
-                    <li class="rounded-full bg-green-100 px-3 py-1.5">Playground</li>
-                    <li class="rounded-full bg-green-100 px-3 py-1.5">Mini zoo</li>
-                    <li class="rounded-full bg-green-100 px-3 py-1.5">Foodcourt</li>
-                    <li class="rounded-full bg-green-100 px-3 py-1.5">Musholla</li>
+
+                <h1 class="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl xl:text-6xl">
+                    Main sepuasnya, cukup
+                    <span class="font-display font-medium italic text-sky-500">sekali bayar</span>.
+                </h1>
+
+                <p class="mt-5 max-w-xl text-base leading-7 text-neutral-600">
+                    Playground indoor &amp; outdoor, mini zoo edukatif, dan foodcourt dalam satu taman keluarga di Rumpin. Pesan tiket online, tunjukkan e-tiket saat masuk.
+                </p>
+
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2">
+                        Pesan tiket
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                    <a href="#katalog" class="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2">
+                        Lihat paket
+                    </a>
+                </div>
+
+                <ul class="mt-8 flex flex-wrap gap-2 text-xs font-medium text-neutral-600">
+                    <li class="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1.5">Playground indoor &amp; outdoor</li>
+                    <li class="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1.5">Mini zoo edukatif</li>
+                    <li class="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1.5">Foodcourt &amp; musholla</li>
                 </ul>
             </div>
-            <div class="rounded-xl border border-green-200 bg-white p-6">
-                <h3 class="font-semibold text-green-900">Rencanakan kunjungan</h3>
-                <dl class="mt-4 space-y-4 text-sm text-green-500">
-                    <div>
-                        <dt class="text-green-400">Lokasi</dt>
-                        <dd class="mt-1 text-green-900">Kp Cisirung, RT.003/RW.001, Rabak, Kec. Rumpin, Kabupaten Bogor, Jawa Barat 16350</dd>
-                    </div>
-                    <div>
-                        <dt class="text-green-400">Jam operasional</dt>
-                        <dd class="mt-1 text-green-900">Jadwal dapat berubah; periksa kanal resmi sebelum berkunjung.</dd>
-                    </div>
-                </dl>
-                <a href="https://www.google.com/maps/dir/?api=1&destination=-6.4708883,106.6457887" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex font-semibold text-bordo-700 underline underline-offset-4 hover:text-bordo-900">Lihat petunjuk arah</a>
-            </div>
-        </div>
-    </section>
 
-    <section id="ketentuan" class="scroll-mt-20 bg-green-50 text-green-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-            <h2 class="text-2xl font-bold text-green-900">Ketentuan <span class="park-highlight">Pemilihan Tiket</span></h2>
-            <p class="mt-2 max-w-2xl text-sm text-green-500">Pilih kategori berdasarkan jumlah peserta. Diskon hanya berlaku sesuai kategori dan periode yang ditetapkan.</p>
+            <div class="hero-enter hero-enter-delay-1 relative">
+                <div class="relative overflow-hidden rounded-[2rem] border border-neutral-200 bg-neutral-100 shadow-2xl shadow-ink/10">
+                    <img
+                        src="{{ asset('images/destinasi/opt/park-rumpin.jpg') }}"
+                        alt="Suasana The Nice Park Rumpin dari udara"
+                        class="aspect-[4/3] w-full object-cover"
+                        width="1200"
+                        height="900"
+                        fetchpriority="high"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent" aria-hidden="true"></div>
 
-            <div class="mt-6 grid gap-4 sm:grid-cols-2">
-                <div class="rounded-lg border border-green-200 bg-white p-6">
-                    <h3 class="font-semibold text-green-800">Tiket <span class="park-highlight">Umum</span></h3>
-                    <p class="mt-2 text-sm text-green-500">
-                        Untuk pengunjung perorangan atau keluarga. Jumlah tiket <strong class="park-highlight">maksimal 10</strong> per pesanan.
-                        Tidak memerlukan persetujuan admin. Diskon umum aktif diterapkan otomatis.
-                    </p>
-                    <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="mt-5 inline-flex rounded-md bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700">Pilih tiket umum</a>
-                </div>
-                <div id="rombongan" class="scroll-mt-24 rounded-lg border border-green-200 bg-white p-6">
-                    <h3 class="font-semibold text-green-800">Paket <span class="park-highlight">Rombongan</span></h3>
-                    <p class="mt-2 text-sm text-green-500">
-                        Untuk kunjungan sekolah atau rombongan dengan jumlah <strong class="park-highlight">lebih dari 10</strong> tiket.
-                        Pengajuan harus disetujui admin sebelum pembayaran. Diskon rombongan aktif terpisah dari diskon umum.
-                    </p>
-                    <a href="{{ route('pesan.kategori', ['kategori' => 'rombongan']) }}" class="mt-5 inline-flex rounded-md bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700">Ajukan paket rombongan</a>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Rumpin, Bogor
+                    </span>
 
-    <section id="katalog" class="bg-cream-50 py-14 scroll-mt-16 text-green-900 park-entrance park-entrance--delay-3">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl font-bold text-green-900">Katalog <span class="park-highlight">Tiket &amp; Paket</span></h2>
-
-            @foreach ($kategori as $kategoriKey => $kategoriLabel)
-                <div class="mt-10">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-green-200 pb-3">
-                        <h3 class="text-xl font-semibold text-green-800">
-                            <span class="park-highlight">{{ $kategoriLabel }}</span>
-                            <span class="text-sm font-normal text-green-500">
-                                ({{ $kategoriKey === \App\Models\TiketPaket::KATEGORI_UMUM ? 'maksimal 10 tiket' : 'lebih dari 10 tiket' }})
-                            </span>
-                        </h3>
-                    </div>
-
-                    @php($diskonPaket = fn ($tiket) => $diskon->get($tiket->id, collect()))
-
-                    <div class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                        @forelse ($tiketPaket->get($kategoriKey, collect()) as $tiket)
-                            <div class="park-card-hover reveal-on-scroll rounded-xl border border-green-200 bg-white p-6 flex flex-col">
-                                <p class="text-xs font-semibold text-bordo-700">{{ $kategoriLabel }}</p>
-                                <h4 class="mt-1 font-semibold text-green-900">{{ $tiket->nama }}</h4>
-
-                                <p class="mt-1 text-2xl font-bold text-green-700">
-                                    Rp {{ number_format($tiket->harga, 0, ',', '.') }}
-                                    <span class="text-sm font-normal text-green-400">/ orang</span>
-                                </p>
-
-                                @if ($tiket->deskripsi)
-                                    <p class="mt-3 text-sm text-green-500">{{ $tiket->deskripsi }}</p>
+                    @if ($heroPaket)
+                        <div class="absolute inset-x-4 bottom-4 rounded-2xl border border-white/40 bg-white/95 p-4 shadow-lg backdrop-blur sm:inset-x-auto sm:left-4 sm:w-72">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">Paket favorit</p>
+                                @if ($heroDiskon)
+                                    <span class="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-700">Promo</span>
                                 @endif
-
-                                @if ($tiket->fasilitas)
-                                    <p class="mt-3 text-sm text-green-500">
-                                        <span class="font-medium text-green-600">Fasilitas:</span> {{ $tiket->fasilitas }}
-                                    </p>
-                                @endif
-
-                                <p class="mt-3 text-sm text-green-400">Kuota harian: {{ $tiket->kuota_harian }} tiket</p>
-
-                                @php($diskonTiket = $diskonPaket($tiket))
-
-                                <div class="mt-auto pt-5">
-                                    @if ($diskonTiket->isNotEmpty())
-                                        <ul class="mb-3 flex flex-wrap gap-2">
-                                            @foreach ($diskonTiket as $item)
-                                                <li class="rounded-full bg-bordo-100 px-3 py-1 text-xs font-semibold text-bordo-800">
-                                                    {{ $item->nama }}:
-                                                    @if ($item->tipe === \App\Models\Diskon::TIPE_PERSEN)
-                                                        hemat {{ $item->nilai }}%
-                                                    @else
-                                                        hemat Rp {{ number_format($item->nilai, 0, ',', '.') }}
-                                                    @endif
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    @endif
-
-                                    <div class="flex flex-wrap gap-2">
-                                        <a href="{{ route('katalog.show', $tiket) }}" class="park-button-magnetic inline-flex rounded-lg border border-green-600 px-4 py-2 text-sm font-semibold text-green-700 hover:bg-green-50">
-                                            Lihat detail
-                                        </a>
-                                       
-                                    </div>
-                                </div>
                             </div>
-                        @empty
-                            <p class="text-sm text-green-500">Belum ada tiket/paket aktif untuk kategori ini.</p>
-                        @endforelse
+                            <p class="mt-1.5 text-sm font-bold text-ink">{{ $heroPaket->nama }}</p>
+                            <div class="mt-1 flex items-baseline gap-1">
+                                <span class="text-2xl font-extrabold tracking-tight text-ink">Rp {{ number_format($heroPaket->harga, 0, ',', '.') }}</span>
+                                <span class="text-xs text-neutral-500">/ orang</span>
+                            </div>
+                            <a href="{{ route('pesan.create', $heroPaket) }}" class="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-neutral-800">
+                                Pesan sekarang
+                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-y border-neutral-200 bg-neutral-50" aria-label="Keunggulan">
+        <div class="mx-auto grid max-w-7xl gap-px px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+            @foreach ($keunggulan as $item)
+                <div class="flex items-start gap-3 py-6 sm:px-4 lg:px-6">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-sky-500 ring-1 ring-neutral-200">
+                        @switch($item['ikon'])
+                            @case('ticket')
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4Z"/><path d="M13 7v2M13 15v2"/></svg>
+                                @break
+                            @case('qr')
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-4"/></svg>
+                                @break
+                            @case('shield')
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                                @break
+                            @default
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2Z"/></svg>
+                        @endswitch
+                    </span>
+                    <div>
+                        <p class="text-sm font-semibold text-ink">{{ $item['judul'] }}</p>
+                        <p class="mt-0.5 text-xs leading-5 text-neutral-500">{{ $item['teks'] }}</p>
                     </div>
                 </div>
             @endforeach
         </div>
     </section>
 
-    <section id="cara-memesan" class="scroll-mt-20 bg-cream-50 py-14 text-green-900">
+    <section id="fasilitas" class="scroll-mt-24 bg-white py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p class="text-sm font-semibold text-bordo-700">Alur pemesanan</p>
-            <h2 class="mt-2 text-3xl font-bold">Dari pilih tiket sampai <span class="park-highlight">masuk taman</span></h2>
-            <div class="mt-8 grid gap-6 lg:grid-cols-2">
-                <article class="park-card-hover reveal-on-scroll rounded-xl border border-green-200 bg-white p-6">
-                    <h3 class="text-xl font-semibold">Tiket <span class="park-highlight">umum</span></h3>
-                    <ol class="mt-5 grid gap-3 text-sm sm:grid-cols-3">
-                        <li class="rounded-lg bg-green-50 p-4 transition-colors hover:bg-green-100"><span class="font-semibold text-bordo-700">1. Pilih</span><p class="mt-1 text-green-500">Tiket, tanggal, dan jumlah 1–10 orang.</p></li>
-                        <li class="rounded-lg bg-green-50 p-4 transition-colors hover:bg-green-100"><span class="font-semibold text-bordo-700">2. Bayar</span><p class="mt-1 text-green-500">Selesaikan pembayaran melalui Midtrans.</p></li>
-                        <li class="rounded-lg bg-green-50 p-4 transition-colors hover:bg-green-100"><span class="font-semibold text-bordo-700">3. Tunjukkan</span><p class="mt-1 text-green-500">E-ticket terbit setelah pembayaran terverifikasi.</p></li>
-                    </ol>
-                </article>
-                <article class="park-card-hover reveal-on-scroll rounded-xl border border-bordo-200 bg-white p-6">
-                    <h3 class="text-xl font-semibold">Paket <span class="park-highlight">rombongan</span></h3>
-                    <ol class="mt-5 grid gap-3 text-sm sm:grid-cols-4">
-                        <li class="rounded-lg bg-cream-50 p-4 transition-colors hover:bg-bordo-50"><span class="font-semibold text-bordo-700">1. Ajukan</span><p class="mt-1 text-green-500">Isi sekolah, tanggal, jumlah >10, dan biodata.</p></li>
-                        <li class="rounded-lg bg-cream-50 p-4 transition-colors hover:bg-bordo-50"><span class="font-semibold text-bordo-700">2. Tinjau</span><p class="mt-1 text-green-500">Admin menyetujui atau menolak dengan alasan.</p></li>
-                        <li class="rounded-lg bg-cream-50 p-4 transition-colors hover:bg-bordo-50"><span class="font-semibold text-bordo-700">3. Bayar</span><p class="mt-1 text-green-500">Pembayaran terbuka setelah disetujui.</p></li>
-                        <li class="rounded-lg bg-cream-50 p-4 transition-colors hover:bg-bordo-50"><span class="font-semibold text-bordo-700">4. Tunjukkan</span><p class="mt-1 text-green-500">E-ticket terbit setelah pembayaran terverifikasi.</p></li>
-                    </ol>
-                </article>
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div class="max-w-2xl">
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600">Pengalaman</p>
+                    <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Satu tiket, banyak cara <span class="font-display font-medium italic text-sky-500">bermain</span></h2>
+                    <p class="mt-3 text-sm leading-6 text-neutral-600">Dari playground dan wahana sampai mini zoo edukatif, semua ada dalam satu kunjungan.</p>
+                </div>
+                <a href="#katalog" class="inline-flex items-center gap-2 text-sm font-semibold text-ink transition hover:text-sky-600">
+                    Lihat paket tiket
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+            </div>
+
+            <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach ($pengalaman as $item)
+                    <a href="{{ $item['anchor'] }}" class="group relative overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100">
+                        <img src="{{ asset($item['gambar']) }}" alt="" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" aria-hidden="true"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-4 text-white">
+                            <p class="text-sm font-bold">{{ $item['judul'] }}</p>
+                            <p class="mt-1 text-xs leading-5 text-white/80">{{ $item['teks'] }}</p>
+                        </div>
+                    </a>
+                @endforeach
             </div>
         </div>
     </section>
 
-    <section id="fasilitas" class="scroll-mt-20 bg-green-900 py-14 text-cream-50">
+    <section id="katalog" class="scroll-mt-24 bg-neutral-50 py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
-                <p class="text-sm font-semibold text-bordo-200">Di dalam taman</p>
-                <h1 class="mt-2 text-3xl font-bold text-cream-200">Ruang bermain untuk <span class="park-highlight">semua</span></h1>
-                <p class="mt-3 text-sm leading-6 text-cream-200">Kenali suasana The Nice Park Rumpin sebelum merencanakan kunjungan.</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600">Tiket</p>
+                <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Pilih paket <span class="font-display font-medium italic text-sky-500">favoritmu</span></h2>
+                <p class="mt-3 text-sm leading-6 text-neutral-600">Harga per orang. Diskon yang sedang berlaku diterapkan otomatis saat pesanan dibuat.</p>
             </div>
-            <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <figure class="group overflow-hidden rounded-xl border border-green-700 reveal-on-scroll">
-                    <img src="{{ asset('images/download.jpg') }}" alt="Area taman dan playground The Nice Park" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
-                    <figcaption class="bg-green-800 px-4 py-3 text-sm">Area taman dan playground</figcaption>
-                </figure>
-                <figure class="group overflow-hidden rounded-xl border border-green-700 reveal-on-scroll">
-                    <img src="{{ asset('images/thenicepark.jpg') }}" alt="Keluarga menikmati kunjungan di The Nice Park" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
-                    <figcaption class="bg-green-800 px-4 py-3 text-sm">Waktu bersama keluarga</figcaption>
-                </figure>
-                <figure class="group overflow-hidden rounded-xl border border-green-700 reveal-on-scroll">
-                    <img src="{{ asset('images/thnicepark.jpg') }}" alt="Wahana bermain di dalam taman" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
-                    <figcaption class="bg-green-800 px-4 py-3 text-sm">Wahana bermain</figcaption>
-                </figure>
+
+            <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                @forelse ($paketUmum as $tiket)
+                    @php($diskonTiket = $diskon->get($tiket->id, collect()))
+                    <article class="flex flex-col rounded-2xl border border-neutral-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-lg hover:shadow-ink/5">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="rounded-full bg-sky-100 px-2.5 py-1 text-[11px] font-bold text-sky-700">Umum</span>
+                            @if ($diskonTiket->isNotEmpty())
+                                <span class="rounded-full bg-ink px-2.5 py-1 text-[11px] font-bold text-white">Promo</span>
+                            @endif
+                        </div>
+
+                        <h3 class="mt-4 text-lg font-bold text-ink">{{ $tiket->nama }}</h3>
+
+                        <p class="mt-2 flex items-baseline gap-1">
+                            <span class="text-2xl font-extrabold tracking-tight text-ink">Rp {{ number_format($tiket->harga, 0, ',', '.') }}</span>
+                            <span class="text-xs text-neutral-500">/ orang</span>
+                        </p>
+
+                        @if ($tiket->deskripsi)
+                            <p class="mt-3 text-sm leading-6 text-neutral-600">{{ $tiket->deskripsi }}</p>
+                        @endif
+
+                        @if ($tiket->fasilitas)
+                            <p class="mt-3 text-xs leading-5 text-neutral-500"><span class="font-semibold text-ink">Fasilitas:</span> {{ $tiket->fasilitas }}</p>
+                        @endif
+
+                        <p class="mt-3 text-xs text-neutral-500">Kuota harian {{ number_format($tiket->kuota_harian, 0, ',', '.') }} tiket</p>
+
+                        @if ($diskonTiket->isNotEmpty())
+                            <ul class="mt-3 flex flex-wrap gap-1.5">
+                                @foreach ($diskonTiket as $item)
+                                    <li class="rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-sky-700">
+                                        {{ $item->nama }} &middot;
+                                        @if ($item->tipe === \App\Models\Diskon::TIPE_PERSEN)
+                                            hemat {{ $item->nilai }}%
+                                        @else
+                                            hemat Rp {{ number_format($item->nilai, 0, ',', '.') }}
+                                        @endif
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+
+                        <div class="mt-auto flex gap-2 pt-5">
+                            <a href="{{ route('pesan.create', $tiket) }}" class="flex-1 rounded-full bg-ink px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-neutral-800">Pesan</a>
+                            <a href="{{ route('katalog.show', $tiket) }}" class="rounded-full border border-neutral-300 px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-ink">Detail</a>
+                        </div>
+                    </article>
+                @empty
+                    <p class="text-sm text-neutral-500">Belum ada paket tiket aktif untuk kategori ini.</p>
+                @endforelse
+            </div>
+
+            <div class="mt-8 rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+                <h3 class="text-sm font-bold text-ink">Ketentuan Pemilihan Tiket</h3>
+                <p class="mt-1 text-sm leading-6 text-neutral-600">Tiket umum dapat dipesan untuk maksimal 10 orang per pesanan. Untuk lebih dari 10 orang, ajukan paket rombongan agar harga dan jadwal disesuaikan bersama admin.</p>
             </div>
         </div>
     </section>
 
-    <section id="ketentuan-kunjungan" class="scroll-mt-20 bg-cream-50 py-14 text-green-900">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold">Ketentuan <span class="park-highlight">kunjungan</span></h2>
-            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <article class="rounded-xl border border-green-200 bg-white p-5"><h3 class="font-semibold">Tanggal dan kuota</h3><p class="mt-2 text-sm leading-6 text-green-500">Pilih tanggal yang masih tersedia. Tanggal tutup tidak dapat dipesan dan kuota dicek sebelum pesanan dibuat.</p></article>
-                <article class="rounded-xl border border-green-200 bg-white p-5"><h3 class="font-semibold">Pembayaran</h3><p class="mt-2 text-sm leading-6 text-green-500">Pesanan umum dapat langsung dibayar. Rombongan harus disetujui admin lebih dahulu.</p></article>
-                <article class="rounded-xl border border-green-200 bg-white p-5"><h3 class="font-semibold">E-ticket</h3><p class="mt-2 text-sm leading-6 text-green-500">Tiket terbit setelah pembayaran terverifikasi dan hanya berlaku pada tanggal kunjungan.</p></article>
-                <article class="rounded-xl border border-green-200 bg-white p-5"><h3 class="font-semibold">Satu kali pakai</h3><p class="mt-2 text-sm leading-6 text-green-500">Tunjukkan QR atau kode tiket saat masuk. Tiket yang sudah digunakan tidak bisa dipakai kembali.</p></article>
-            </div>
-        </div>
-    </section>
+    @if ($diskonAktif->isNotEmpty())
+        <section id="promo" class="bg-white py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="overflow-hidden rounded-3xl bg-ink p-8 text-white sm:p-12">
+                    <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">Promo aktif</p>
+                            <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Harga lebih ringan untuk <span class="font-display font-medium italic text-sky-300">kunjunganmu</span></h2>
+                            <p class="mt-3 text-sm leading-6 text-neutral-300">Diskon berlaku sesuai periode dan paket. Potongan diterapkan otomatis saat pesanan dibuat.</p>
+                            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300">
+                                Pesan dengan promo
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
 
-    <section id="faq" class="scroll-mt-20 bg-green-50 py-14 text-green-900">
-        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold">Pertanyaan yang <span class="park-highlight">sering diajukan</span></h2>
-            <div class="mt-6 divide-y divide-green-200 rounded-xl border border-green-200 bg-white">
-                <details class="group p-5">
-                    <summary class="cursor-pointer font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700">Kapan e-ticket terbit?</summary>
-                    <p class="mt-3 text-sm leading-6 text-green-500">Setelah status pembayaran berhasil diverifikasi oleh sistem. Tiket dapat dilihat dari riwayat pesanan.</p>
-                </details>
-                <details class="group p-5">
-                    <summary class="cursor-pointer font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700">Bagaimana jika pengajuan rombongan ditolak?</summary>
-                    <p class="mt-3 text-sm leading-6 text-green-500">Alasan penolakan admin tampil di detail pesanan pada halaman riwayat. Pesanan yang ditolak tidak dapat dibayar.</p>
-                </details>
-                <details class="group p-5">
-                    <summary class="cursor-pointer font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700">Bisakah saya mengganti nama peserta?</summary>
-                    <p class="mt-3 text-sm leading-6 text-green-500">Perubahan nama mandiri belum tersedia. Hubungi kanal resmi The Nice Park sebelum hari kunjungan.</p>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <section id="video" class="scroll-mt-20 bg-cream-50 py-14 text-green-900">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p class="text-sm font-semibold text-bordo-700">Video</p>
-            <h2 class="mt-2 text-3xl font-bold">Lihat suasana <span class="park-highlight">The Nice Park</span></h2>
-            <p class="mt-2 max-w-2xl text-sm text-green-500">Cuplikan kegiatan dan suasana taman dari kanal resmi kami.</p>
-            <div class="mt-8 grid gap-6 md:grid-cols-2">
-                <div class="overflow-hidden rounded-xl border border-green-200 bg-white">
-                    <div class="aspect-video">
-                        <iframe class="h-full w-full" src="https://www.youtube.com/embed/uwJ24IUUEjk" title="The Nice Park Rumpin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        <ul class="grid gap-3 sm:grid-cols-2">
+                            @foreach ($diskonAktif as $item)
+                                <li class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                                    <p class="text-sm font-bold text-white">{{ $item->nama }}</p>
+                                    <p class="mt-1 text-xs text-neutral-400">{{ $paketById->get($item->tiket_paket_id)?->nama ?? 'Paket tiket' }}</p>
+                                    <p class="mt-3 text-lg font-extrabold text-sky-300">
+                                        @if ($item->tipe === \App\Models\Diskon::TIPE_PERSEN)
+                                            Hemat {{ $item->nilai }}%
+                                        @else
+                                            Hemat Rp {{ number_format($item->nilai, 0, ',', '.') }}
+                                        @endif
+                                    </p>
+                                    <p class="mt-1 text-[11px] text-neutral-500">Berlaku s/d {{ $item->tanggal_selesai->translatedFormat('d M Y') }}</p>
+                                </li>
+                            @endforeach
+                        </ul>
                     </div>
                 </div>
-                <div class="flex flex-col justify-center gap-3">
-                    <p class="text-sm text-green-500">Temukan lebih banyak video di kanal YouTube resmi kami.</p>
-                    <a href="https://www.youtube.com/@TheNiceParkRumpin" target="_blank" rel="noopener noreferrer" class="inline-flex w-fit rounded-md bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700">Buka kanal YouTube</a>
+            </div>
+        </section>
+    @endif
+
+    <section class="bg-neutral-50 py-16 sm:py-20">
+        <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+            <div class="relative overflow-hidden rounded-3xl border border-neutral-200">
+                <img src="{{ asset('images/download.jpg') }}" alt="Area bermain The Nice Park Rumpin" class="aspect-[4/3] w-full object-cover" loading="lazy">
+            </div>
+
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600">Sekali bayar</p>
+                <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Satu harga untuk <span class="font-display font-medium italic text-sky-500">seharian</span> bermain</h2>
+                <p class="mt-4 text-sm leading-7 text-neutral-600">
+                    Datang pagi, main sepuasnya, lalu tutup hari dengan kuliner di foodcourt. Semua area utama sudah termasuk dalam satu tiket.
+                </p>
+
+                <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+                    @foreach (['Playground indoor & outdoor', 'Mini zoo edukatif', 'Foodcourt & musholla', 'Area parkir'] as $fasilitas)
+                        <li class="flex items-start gap-2.5 rounded-xl border border-neutral-200 bg-white p-3 text-sm text-neutral-700">
+                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                            {{ $fasilitas }}
+                        </li>
+                    @endforeach
+                </ul>
+
+                <div class="mt-7 flex flex-wrap gap-3">
+                    <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300">
+                        Pesan tiket
+                    </a>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=-6.4708883,106.6457887" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink hover:bg-neutral-50">
+                        Petunjuk arah
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="bg-green-700 text-white">
-        <div id="rombongan-cta" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-            <div>
-                <h2 class="text-2xl font-bold text-cream-200">Rencanakan kunjungan <span class="park-highlight">sekolah</span> Anda</h2>
-                <p class="mt-2 text-cream-100 max-w-xl">
-                    Ajukan paket rombongan lebih dari 10 peserta, isi biodata siswa, lalu bayar setelah disetujui admin.
-                </p>
+    <section id="rombongan" class="scroll-mt-24 bg-white py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600">Rombongan</p>
+                    <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Kunjungan sekolah &amp; <span class="font-display font-medium italic text-sky-500">rombongan</span></h2>
+                    <p class="mt-3 text-sm leading-6 text-neutral-600">Untuk 11 peserta atau lebih. Ajukan data sekolah, tanggal, dan daftar peserta; pembayaran dibuka setelah disetujui admin.</p>
+
+                    <ol class="mt-6 space-y-3 text-sm text-neutral-700">
+                        @foreach (['Ajukan data sekolah dan tanggal kunjungan.', 'Admin meninjau pengajuan dan daftar peserta.', 'Bayar setelah pengajuan disetujui.', 'Tunjukkan e-tiket rombongan saat masuk.'] as $index => $step)
+                            <li class="flex items-start gap-3">
+                                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-700">{{ $index + 1 }}</span>
+                                <span class="leading-6">{{ $step }}</span>
+                            </li>
+                        @endforeach
+                    </ol>
+
+                    <a href="{{ route('pesan.kategori', ['kategori' => 'rombongan']) }}" class="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-neutral-800">
+                        Ajukan rombongan
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                    @forelse ($paketRombongan as $tiket)
+                        <article class="rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
+                            <p class="text-xs font-semibold text-sky-700">Rombongan</p>
+                            <h3 class="mt-1 text-base font-bold text-ink">{{ $tiket->nama }}</h3>
+                            <p class="mt-2 text-xl font-extrabold text-ink">Rp {{ number_format($tiket->harga, 0, ',', '.') }} <span class="text-xs font-normal text-neutral-500">/ peserta</span></p>
+                            @if ($tiket->deskripsi)
+                                <p class="mt-2 text-xs leading-5 text-neutral-600">{{ $tiket->deskripsi }}</p>
+                            @endif
+                            <a href="{{ route('pesan.kategori', ['kategori' => 'rombongan']) }}" class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-sky-700 transition hover:text-sky-800">
+                                Ajukan paket ini
+                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </article>
+                    @empty
+                        <p class="text-sm text-neutral-500">Paket rombongan akan segera tersedia.</p>
+                    @endforelse
+                </div>
             </div>
-            <a href="{{ route('pesan.kategori', ['kategori' => 'rombongan']) }}" class="shrink-0 px-6 py-3 rounded-md bg-bordo-300 text-green-900 font-semibold hover:bg-bordo-200">
-                Mulai Ajukan
-            </a>
+        </div>
+    </section>
+
+    @if (count($destinasiLain) > 0)
+        <section class="bg-neutral-50 py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl">
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600">Jaringan The Nice</p>
+                    <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Jelajahi The Nice <span class="font-display font-medium italic text-sky-500">lainnya</span></h2>
+                    <p class="mt-3 text-sm leading-6 text-neutral-600">The Nice Park Rumpin adalah bagian dari jaringan taman bermain The Nice di berbagai kota.</p>
+                </div>
+
+                <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach (array_slice($destinasiLain, 0, 8) as $d)
+                        @if (! empty($d['url']))
+                            <a href="{{ $d['url'] }}" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-2xl border border-neutral-200">
+                        @else
+                            <div class="group relative overflow-hidden rounded-2xl border border-neutral-200">
+                        @endif
+                            <img src="{{ asset($d['gambar']) }}" alt="{{ $d['nama'] }}" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" aria-hidden="true"></div>
+                            <p class="absolute inset-x-0 bottom-0 p-4 text-sm font-semibold text-white">{{ $d['nama'] }}</p>
+                        @if (! empty($d['url']))
+                            </a>
+                        @else
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    <section id="cara-memesan" class="scroll-mt-24 bg-white py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600">Alur pemesanan</p>
+                <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Dari pilih tiket sampai <span class="font-display font-medium italic text-sky-500">masuk taman</span></h2>
+            </div>
+
+            <div class="mt-8 grid gap-4 sm:grid-cols-3">
+                @foreach ($alur as $index => $step)
+                    <article class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-sky-400 text-sm font-bold text-ink">{{ $index + 1 }}</span>
+                        <h3 class="mt-4 text-base font-bold text-ink">{{ $step[0] }}</h3>
+                        <p class="mt-2 text-sm leading-6 text-neutral-600">{{ $step[1] }}</p>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="scroll-mt-24 bg-neutral-50 py-16 sm:py-20">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Pertanyaan yang <span class="font-display font-medium italic text-sky-500">sering diajukan</span></h2>
+
+            <div class="mt-8 divide-y divide-neutral-200 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+                @foreach ($faq as $item)
+                    <details class="group p-5">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+                            {{ $item['q'] }}
+                            <svg class="h-4 w-4 shrink-0 text-neutral-400 transition group-open:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m4 6 4 4 4-4"/></svg>
+                        </summary>
+                        <p class="mt-3 text-sm leading-6 text-neutral-600">{{ $item['a'] }}</p>
+                    </details>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white pb-16 sm:pb-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-white sm:px-12 sm:py-16">
+                <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-sky-400/20 blur-3xl" aria-hidden="true"></div>
+                <div class="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Siap main di <span class="font-display font-medium italic text-sky-300">The Nice Park</span>?</h2>
+                        <p class="mt-2 max-w-xl text-sm text-neutral-300">Pesan tiket online, pilih tanggal kunjungan, dan tunjukkan e-tiket saat masuk.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3 text-sm font-bold text-ink transition hover:bg-sky-300">
+                            Pesan tiket
+                        </a>
+                        <a href="{{ route('pesan.kategori', ['kategori' => 'rombongan']) }}" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                            Ajukan rombongan
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 @endsection

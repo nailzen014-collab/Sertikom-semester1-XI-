@@ -12,115 +12,101 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="site-public font-sans antialiased bg-cream-50 text-green-900 @yield('body-class')">
+    <body class="site-public bg-white font-sans text-ink antialiased @yield('body-class')">
         <a href="#main-content" class="park-skip-link">Lewati ke konten</a>
-<header x-data="{ menuOpen: false }" class="public-header sticky top-0 z-30 shadow-sm">
-    <div class="public-header__inner">
-        <a href="{{ route('landing') }}" class="public-brand">
-            <img src="{{ asset('images/tha-nice-park.jpg') }}" alt="Logo The Nice Park" class="public-brand__logo">
-            <span>The Nice Park</span>
-        </a>
 
-        <nav aria-label="Navigasi utama" class="public-nav-desktop hidden items-center gap-1 lg:flex">
-            <a href="{{ route('landing') }}" @class(['public-nav-link', 'is-current' => request()->routeIs('landing')]) @if (request()->routeIs('landing')) aria-current="page" @endif>Beranda</a>
-            <a href="{{ route('landing') }}#katalog" class="public-nav-link">Tiket</a>
-            <a href="{{ route('landing') }}#rombongan" class="public-nav-link">Paket Rombongan</a>
-            <a href="{{ route('landing') }}#ketentuan" class="public-nav-link">Ketentuan</a>
-            <a href="{{ route('landing') }}#kontak" class="public-nav-link">Kontak</a>
+        <header x-data="{ menuOpen: false }" class="public-header sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
+            <div class="mx-auto flex min-h-[4.25rem] w-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+                <a href="{{ route('landing') }}" class="flex shrink-0 items-center gap-2.5 text-ink">
+                    <img src="{{ asset('images/tha-nice-park.jpg') }}" alt="Logo The Nice Park" class="h-10 w-10 rounded-full bg-white object-contain ring-1 ring-neutral-200">
+                    <span class="flex flex-col leading-none">
+                        <span class="text-base font-bold tracking-tight">The Nice Park</span>
+                        <span class="mt-1 text-[11px] font-medium text-neutral-500">Rumpin &middot; Bogor</span>
+                    </span>
+                </a>
 
-            <span class="public-nav-divider" aria-hidden="true"></span>
+                <nav aria-label="Navigasi utama" class="public-nav-desktop hidden items-center gap-1 lg:flex">
+                    <a href="{{ route('landing') }}" @class(['rounded-full px-3 py-2 text-sm font-medium transition hover:bg-neutral-100 hover:text-ink', 'bg-neutral-100 text-ink' => request()->routeIs('landing')]) @if (request()->routeIs('landing')) aria-current="page" @endif>Beranda</a>
+                    <a href="{{ route('landing') }}#katalog" class="rounded-full px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-ink">Tiket</a>
+                    <a href="{{ route('landing') }}#rombongan" class="rounded-full px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-ink">Rombongan</a>
+                    <a href="{{ route('landing') }}#fasilitas" class="rounded-full px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-ink">Fasilitas</a>
+                    <a href="{{ route('landing') }}#faq" class="rounded-full px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-ink">FAQ</a>
 
-            @auth
-                @if (Auth::user()->isAdmin())
-                    <a href="{{ route('admin.dashboard') }}" @class(['public-nav-link', 'is-current' => request()->routeIs('admin.*')]) @if (request()->routeIs('admin.*')) aria-current="page" @endif>Admin</a>
-                @else
-                    <a href="{{ route('riwayat.index') }}" @class(['public-nav-link', 'is-current' => request()->routeIs('riwayat.*') || request()->routeIs('user.*')]) @if (request()->routeIs('riwayat.*') || request()->routeIs('user.*')) aria-current="page" @endif>Riwayat</a>
-                    <details class="public-account-menu">
-                        <summary>
-                            {{ Auth::user()->nama }}
-                            <span class="inline-flex items-center justify-center min-w-6 h-6 rounded-full bg-bordo-600 px-1.5 text-[10px] font-bold text-white leading-none shadow-sm border border-white/40">Aktif</span>
-                            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m4 6 4 4 4-4"/></svg>
-                        </summary>
-                        <div class="public-account-dropdown">
-                            <div class="public-account-summary">
-                                <p class="public-account-summary__name">{{ Auth::user()->nama }}</p>
-                                <p class="public-account-summary__role">Akun pengunjung</p>
+                    <span class="mx-2 h-5 w-px bg-neutral-200" aria-hidden="true"></span>
+
+                    @auth
+                        @if (Auth::user()->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" @class(['rounded-full px-3 py-2 text-sm font-semibold transition hover:bg-neutral-100', 'bg-neutral-100 text-ink' => request()->routeIs('admin.*'), 'text-neutral-600' => ! request()->routeIs('admin.*')]) @if (request()->routeIs('admin.*')) aria-current="page" @endif>Admin</a>
+                        @else
+                            <a href="{{ route('user.orders') }}" @class(['rounded-full px-3 py-2 text-sm font-medium transition hover:bg-neutral-100 hover:text-ink', 'bg-neutral-100 text-ink' => request()->routeIs('riwayat.*') || request()->routeIs('user.*'), 'text-neutral-600' => ! (request()->routeIs('riwayat.*') || request()->routeIs('user.*'))]) @if (request()->routeIs('riwayat.*') || request()->routeIs('user.*')) aria-current="page" @endif>Pesanan saya</a>
+                            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="ml-1 inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 px-4 py-2 text-sm font-bold text-ink transition hover:bg-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2">Pesan tiket</a>
+                            <div class="ml-1">
+                                <x-public-account-menu :user="Auth::user()" />
                             </div>
-                            <a href="{{ route('profile.edit') }}">
-                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
-                                Profil saya
-                            </a>
+                        @endif
+                    @else
+                        <a href="{{ route('login') }}" class="rounded-full px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-ink">Masuk</a>
+                        <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-full bg-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2">Daftar</a>
+                    @endauth
+                </nav>
+
+                <div class="flex items-center gap-2 lg:hidden">
+                    @auth
+                        @if (! Auth::user()->isAdmin())
+                            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="inline-flex items-center justify-center rounded-full bg-sky-400 px-3.5 py-2 text-xs font-bold text-ink">Pesan</a>
+                        @endif
+                    @endauth
+                    <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-200 bg-white text-ink transition hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400" @click="menuOpen = ! menuOpen" :aria-expanded="menuOpen" :aria-label="menuOpen ? 'Tutup navigasi' : 'Buka navigasi'" aria-controls="site-navigation">
+                        <span class="sr-only" x-text="menuOpen ? 'Tutup navigasi' : 'Buka navigasi'">Buka navigasi</span>
+                        <svg x-show="!menuOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <svg x-cloak x-show="menuOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <nav id="site-navigation" aria-label="Navigasi utama" x-cloak x-show="menuOpen" x-transition @click.away="menuOpen = false" class="public-nav border-t border-neutral-200 bg-white px-4 pb-4 pt-3 lg:hidden">
+                <div class="flex flex-col gap-1">
+                    <a href="{{ route('landing') }}" class="rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-neutral-50">Beranda</a>
+                    <a href="{{ route('landing') }}#katalog" class="rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-700 hover:bg-neutral-50">Tiket</a>
+                    <a href="{{ route('landing') }}#rombongan" class="rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-700 hover:bg-neutral-50">Rombongan</a>
+                    <a href="{{ route('landing') }}#fasilitas" class="rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-700 hover:bg-neutral-50">Fasilitas</a>
+                    <a href="{{ route('landing') }}#faq" class="rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-700 hover:bg-neutral-50">FAQ</a>
+                </div>
+
+                <div class="mt-3 border-t border-neutral-200 pt-3">
+                    @auth
+                        @if (Auth::user()->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-neutral-50">Admin</a>
+                        @else
+                            <div class="mb-2 flex items-center gap-2.5 rounded-xl bg-neutral-50 px-3 py-2.5">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-400 text-xs font-bold uppercase text-ink">{{ mb_substr(Auth::user()->nama, 0, 1) }}</span>
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-semibold text-ink">{{ Auth::user()->nama }}</p>
+                                    <p class="text-xs text-neutral-500">Akun pengunjung</p>
+                                </div>
+                            </div>
+                            <a href="{{ route('user.dashboard') }}" class="block rounded-xl px-3 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50">Ringkasan akun</a>
+                            <a href="{{ route('user.booking') }}" class="block rounded-xl px-3 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50">Pesan tiket</a>
+                            <a href="{{ route('user.orders') }}" class="block rounded-xl px-3 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50">Pesanan saya</a>
+                            <a href="{{ route('profile.edit') }}" class="block rounded-xl px-3 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50">Profil saya</a>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <button type="submit">
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
-                                    Keluar
-                                </button>
+                                <button type="submit" class="mt-1 block w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium text-rose-600 hover:bg-rose-50">Keluar</button>
                             </form>
+                        @endif
+                    @else
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-xl border border-neutral-200 px-4 py-2.5 text-sm font-semibold text-ink hover:bg-neutral-50">Masuk</a>
+                            <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800">Daftar</a>
                         </div>
-                    </details>
-                @endif
-            @else
-                <a href="{{ route('login') }}" @class(['public-nav-link', 'is-current' => request()->routeIs('login')]) @if (request()->routeIs('login')) aria-current="page" @endif>Masuk</a>
-                <a href="{{ route('register') }}" @class(['public-nav-cta', 'is-current' => request()->routeIs('register'), 'ring-2 ring-bordo-400' => request()->routeIs('register')]) @if (request()->routeIs('register')) aria-current="page" @endif>Daftar</a>
-            @endauth
-        </nav>
-
-        <div class="lg:hidden">
-            <button type="button" class="public-menu-toggle" @click="menuOpen = ! menuOpen" :aria-expanded="menuOpen" :aria-label="menuOpen ? 'Tutup navigasi' : 'Buka navigasi'" aria-controls="site-navigation">
-                <span class="sr-only" x-text="menuOpen ? 'Tutup navigasi' : 'Buka navigasi'">Buka navigasi</span>
-                <svg x-show="!menuOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                <svg x-cloak x-show="menuOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="m6 6 12 12M18 6 6 18"/></svg>
-            </button>
-        </div>
-    </div>
-
-    <nav id="site-navigation" aria-label="Navigasi utama" x-cloak x-show="menuOpen" x-transition @click.away="menuOpen = false" class="public-nav lg:hidden">
-        <a href="{{ route('landing') }}" @class(['public-nav-link', 'is-current' => request()->routeIs('landing')]) @if (request()->routeIs('landing')) aria-current="page" @endif>Beranda</a>
-        <a href="{{ route('landing') }}#katalog" class="public-nav-link">Tiket</a>
-        <a href="{{ route('landing') }}#rombongan" class="public-nav-link">Paket Rombongan</a>
-        <a href="{{ route('landing') }}#ketentuan" class="public-nav-link">Ketentuan</a>
-        <a href="{{ route('landing') }}#kontak" class="public-nav-link">Kontak</a>
-        @auth
-            @if (Auth::user()->isAdmin())
-                <a href="{{ route('admin.dashboard') }}" @class(['public-nav-link', 'is-current' => request()->routeIs('admin.*')]) @if (request()->routeIs('admin.*')) aria-current="page" @endif>Admin</a>
-            @else
-                <a href="{{ route('riwayat.index') }}" @class(['public-nav-link', 'is-current' => request()->routeIs('riwayat.*') || request()->routeIs('user.*')]) @if (request()->routeIs('riwayat.*') || request()->routeIs('user.*')) aria-current="page" @endif>Riwayat</a>
-                <details class="public-account-menu">
-                    <summary>
-                        {{ Auth::user()->nama }}
-                        <span class="inline-flex items-center justify-center min-w-6 h-6 rounded-full bg-bordo-600 px-1.5 text-[10px] font-bold text-white leading-none shadow-sm border border-white/40">Aktif</span>
-                        <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m4 6 4 4 4-4"/></svg>
-                    </summary>
-                    <div class="public-account-dropdown">
-                        <div class="public-account-summary">
-                            <p class="public-account-summary__name">{{ Auth::user()->nama }}</p>
-                            <p class="public-account-summary__role">Akun pengunjung</p>
-                        </div>
-                        <a href="{{ route('profile.edit') }}">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
-                            Profil saya
-                        </a>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit">
-                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
-                                Keluar
-                            </button>
-                        </form>
-                    </div>
-                </details>
-            @endif
-        @else
-            <a href="{{ route('login') }}" @class(['public-nav-link', 'is-current' => request()->routeIs('login')]) @if (request()->routeIs('login')) aria-current="page" @endif>Masuk</a>
-            <a href="{{ route('register') }}" @class(['public-nav-cta', 'is-current' => request()->routeIs('register'), 'ring-2 ring-bordo-400' => request()->routeIs('register')]) @if (request()->routeIs('register')) aria-current="page" @endif>Daftar</a>
-        @endauth
-    </nav>
-</header>
+                    @endauth
+                </div>
+            </nav>
+        </header>
 
         <main id="main-content" class="page-enter delay-1">
             @if (session('message'))
@@ -132,32 +118,50 @@
             @yield('content')
         </main>
 
-        <footer id="kontak" class="public-footer scroll-mt-20 bg-green-900 text-cream-100">
-            <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
+        <footer id="kontak" class="scroll-mt-24 bg-ink text-white">
+            <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
                 <div>
-                    <div class="flex items-center gap-2">
-                        <img src="{{ asset('images/tha-nice-park.jpg') }}" alt="" class="h-9 w-9 rounded-full bg-white object-contain">
-                        <span class="font-semibold">The Nice Park &middot; Rumpin</span>
+                    <div class="flex items-center gap-2.5">
+                        <img src="{{ asset('images/tha-nice-park.jpg') }}" alt="" class="h-10 w-10 rounded-full bg-white object-contain ring-1 ring-white/20">
+                        <span class="font-bold">The Nice Park</span>
                     </div>
-                    <p class="mt-4 max-w-sm text-sm leading-6 text-cream-200">Playground indoor dan outdoor, mini zoo, serta area kuliner untuk kunjungan keluarga dan rombongan sekolah.</p>
+                    <p class="mt-4 max-w-xs text-sm leading-6 text-neutral-400">Playground indoor dan outdoor, mini zoo, serta area kuliner untuk kunjungan keluarga dan rombongan sekolah.</p>
+                    <p class="mt-4 text-sm text-neutral-500">Rumpin, Kabupaten Bogor, Jawa Barat.</p>
                 </div>
+
                 <div>
-                    <h2 class="font-semibold text-cream-50">Kunjungi kami</h2>
-                    <address class="mt-3 not-italic text-sm leading-6 text-cream-200">Kp Cisirung, RT.003/RW.001, Rabak, Kec. Rumpin, Kabupaten Bogor, Jawa Barat 16350</address>
-                    <p class="mt-2 text-sm text-cream-200">Jam operasional dapat berubah. Periksa kanal resmi sebelum berkunjung.</p>
-                    <a class="mt-3 inline-flex text-sm font-semibold text-bordo-200 hover:text-bordo-100" href="https://www.google.com/maps/dir/?api=1&destination=-6.4708883,106.6457887" target="_blank" rel="noopener noreferrer">Petunjuk arah</a>
+                    <h2 class="text-sm font-semibold text-white">Jelajahi</h2>
+                    <ul class="mt-4 space-y-2.5 text-sm text-neutral-400">
+                        <li><a href="{{ route('landing') }}#katalog" class="transition hover:text-white">Katalog tiket</a></li>
+                        <li><a href="{{ route('landing') }}#rombongan" class="transition hover:text-white">Paket rombongan</a></li>
+                        <li><a href="{{ route('landing') }}#fasilitas" class="transition hover:text-white">Fasilitas</a></li>
+                        <li><a href="{{ route('landing') }}#faq" class="transition hover:text-white">Pertanyaan umum</a></li>
+                    </ul>
                 </div>
+
                 <div>
-                    <h2 class="font-semibold text-cream-50">Tautan cepat</h2>
-                    <ul class="mt-3 space-y-2 text-sm text-cream-200">
-                        <li><a href="{{ route('landing') }}#katalog" class="hover:text-bordo-200">Katalog tiket</a></li>
-                        <li><a href="{{ route('landing') }}#ketentuan" class="hover:text-bordo-200">Ketentuan kunjungan</a></li>
-                        <li><a href="https://www.instagram.com/theniceparkrumpin/" target="_blank" rel="noopener noreferrer" class="hover:text-bordo-200">Instagram The Nice Park Rumpin</a></li>
-                        <li><a href="https://www.tiktok.com/@theniceparkrumpin6" target="_blank" rel="noopener noreferrer" class="hover:text-bordo-200">TikTok The Nice Park Rumpin</a></li>
+                    <h2 class="text-sm font-semibold text-white">Kunjungi</h2>
+                    <address class="mt-4 not-italic text-sm leading-6 text-neutral-400">Kp Cisirung, RT.003/RW.001, Rabak, Kec. Rumpin, Kabupaten Bogor, Jawa Barat 16350</address>
+                    <p class="mt-2 text-sm text-neutral-500">Jam operasional dapat berubah. Periksa kanal resmi sebelum berkunjung.</p>
+                    <a class="mt-3 inline-flex text-sm font-semibold text-sky-400 transition hover:text-sky-300" href="https://www.google.com/maps/dir/?api=1&destination=-6.4708883,106.6457887" target="_blank" rel="noopener noreferrer">Petunjuk arah</a>
+                </div>
+
+                <div>
+                    <h2 class="text-sm font-semibold text-white">Ikuti</h2>
+                    <ul class="mt-4 space-y-2.5 text-sm text-neutral-400">
+                        <li><a href="https://www.instagram.com/theniceparkrumpin/" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">Instagram</a></li>
+                        <li><a href="https://www.tiktok.com/@theniceparkrumpin6" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">TikTok</a></li>
+                        <li><a href="https://www.youtube.com/@TheNiceParkRumpin" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">YouTube</a></li>
                     </ul>
                 </div>
             </div>
-            <p class="border-t border-green-700 px-4 py-4 text-center text-xs text-cream-200">&copy; {{ date('Y') }} The Nice Park. Playground & Mini Zoo.</p>
+
+            <div class="border-t border-white/10">
+                <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+                    <p>&copy; {{ date('Y') }} The Nice Park. Playground &amp; Mini Zoo.</p>
+                    <p>Pemesanan tiket online &middot; E-tiket QR</p>
+                </div>
+            </div>
         </footer>
 
         <script>

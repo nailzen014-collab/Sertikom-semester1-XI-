@@ -14,22 +14,54 @@ class DashboardController extends Controller
     public function __invoke(Request $request): View
     {
         $user = $request->user();
-        $pesanan = $user->pesanan();
+        $base = Pesanan::where('user_id', $user->id);
+
+        $perluDitindaklanjuti = $base->whereIn('status', [
+            Pesanan::STATUS_MENUNGGU_PERSETUJUAN,
+            Pesanan::STATUS_MENUNGGU_PEMBAYARAN,
+            Pesanan::STATUS_DITOLAK,
+        ])->with('tiketPaket')
+            ->orderByDesc('created_at')
+            ->get()
+            ->sortBy(fn ($p) => match ($p->status) {
+                Pesanan::STATUS_MENUNGGU_PEMBAYARAN => 0,
+                Pesanan::STATUS_MENUNGGU_PERSETUJUAN => 1,
+                Pesanan::STATUS_DITOLAK => 2,
+                default => 3,
+            }, SORT_REGULAR)
+            ->values();
+
+        $kunjunganBerikutnya = $base->where('status', Pesanan::STATUS_LUNAS)
+            ->where('tanggal_kunjungan', '>=', now()->toDateString())
+            ->with('tiketPaket')
+            ->orderBy('tanggal_kunjungan')
+            ->orderBy('created_at')
+            ->first();
+
+        $pesananUmumBulanIni = $base->where('kategori', TiketPaket::KATEGORI_UMUM)
+            ->dibuatBulanIni()
+            ->count();
+
+        $pesananTerbaru = $base->with('tiketPaket')->latest()->take(3)->get();
+
+        $totalPesanan = (clone $base)->count();
+        $tiketTerbit = Tiket::whereHas('pesanan', fn ($query) => $query
+            ->where('user_id', $user->id)
+            ->where('status', Pesanan::STATUS_LUNAS))
+            ->count();
 
         return view('user.dashboard', [
             'page' => 'dashboard',
             'pageTitle' => 'Akun Pengunjung - The Nice Park',
-            'totalPesanan' => (clone $pesanan)->count(),
-            'pesananMenunggu' => (clone $pesanan)
-                ->whereIn('status', [
-                    Pesanan::STATUS_MENUNGGU_PERSETUJUAN,
-                    Pesanan::STATUS_MENUNGGU_PEMBAYARAN,
-                ])
-                ->count(),
-            'tiketTerbit' => Tiket::whereHas('pesanan', fn ($query) => $query
-                ->where('user_id', $user->id)
-                ->where('status', Pesanan::STATUS_LUNAS))
-                ->count(),
+            'totalPesanan' => $totalPesanan,
+            'pesananMenunggu' => $perluDitindaklanjuti->count(),
+            'tiketTerbit' => $tiketTerbit,
+            'kunjunganBerikutnya' => $kunjunganBerikutnya,
+            'perluDitindaklanjuti' => $perluDitindaklanjuti,
+            'pesananUmumBulanIni' => $pesananUmumBulanIni,
+            'pesananTerbaru' => $pesananTerbaru,
+            'resetKuotaUmum' => Pesanan::resetKuotaUmum(),
+            'batasPesananUmum' => Pesanan::BATAS_PESANAN_UMUM_PER_AKUN,
         ]);
     }
 

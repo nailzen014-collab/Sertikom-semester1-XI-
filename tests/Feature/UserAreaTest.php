@@ -177,3 +177,136 @@ it('keeps the group application stages on the account page', function () {
         ->assertSee('Lengkapi daftar peserta')
         ->assertSee('Kirim pengajuan ke admin');
 });
+
+it('shows only the signed-in visitor orders on the dashboard summary', function () {
+    $user = User::factory()->create();
+    $otherUser = User::factory()->create();
+
+    $ownLunas = Pesanan::factory()->lunas()->create([
+        'user_id' => $user->id,
+        'kode_pesanan' => 'TNP-OWN-LUNAS',
+        'tanggal_kunjungan' => now()->addDays(5)->toDateString(),
+    ]);
+    $otherLunas = Pesanan::factory()->lunas()->create([
+        'user_id' => $otherUser->id,
+        'kode_pesanan' => 'TNP-OTHER-LUNAS',
+        'tanggal_kunjungan' => now()->addDays(2)->toDateString(),
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('user.dashboard'))
+        ->assertOk()
+        ->assertSee($ownLunas->kode_pesanan)
+        ->assertDontSee($otherLunas->kode_pesanan);
+});
+
+it('shows the nearest upcoming lunas visit as kunjungan berikutnya', function () {
+    $user = User::factory()->create();
+    $package = TiketPaket::factory()->create();
+
+    $far = Pesanan::factory()->lunas()->create([
+        'user_id' => $user->id,
+        'kode_pesanan' => 'TNP-FAR',
+        'tanggal_kunjungan' => now()->addDays(10)->toDateString(),
+        'tiket_paket_id' => $package->id,
+    ]);
+    $near = Pesanan::factory()->lunas()->create([
+        'user_id' => $user->id,
+        'kode_pesanan' => 'TNP-NEAR',
+        'tanggal_kunjungan' => now()->addDays(2)->toDateString(),
+        'tiket_paket_id' => $package->id,
+    ]);
+    $past = Pesanan::factory()->lunas()->create([
+        'user_id' => $user->id,
+        'kode_pesanan' => 'TNP-PAST',
+        'tanggal_kunjungan' => now()->subDays(1)->toDateString(),
+        'tiket_paket_id' => $package->id,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('user.dashboard'))
+        ->assertOk()
+        ->assertSee('TNP-NEAR')
+        ->assertSee($package->nama)
+        ->assertDontSee('TNP-FAR')
+        ->assertDontSee('TNP-PAST');
+});
+
+it('perlu ditindaklanjuti count matches the number of rows shown', function () {
+    $user = User::factory()->create();
+
+    Pesanan::factory()->create([
+        'user_id' => $user->id,
+        'status' => Pesanan::STATUS_MENUNGGU_PEMBAYARAN,
+        'kode_pesanan' => 'TNP-BAYAR',
+    ]);
+    Pesanan::factory()->create([
+        'user_id' => $user->id,
+        'status' => Pesanan::STATUS_MENUNGGU_PERSETUJUAN,
+        'kode_pesanan' => 'TNP-SETUJU',
+    ]);
+    Pesanan::factory()->create([
+        'user_id' => $user->id,
+        'status' => Pesanan::STATUS_DITOLAK,
+        'kode_pesanan' => 'TNP-DITOLAK',
+    ]);
+    Pesanan::factory()->create([
+        'user_id' => $user->id,
+        'status' => Pesanan::STATUS_LUNAS,
+        'kode_pesanan' => 'TNP-LUNAS',
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('user.dashboard'))
+        ->assertOk()
+        ->assertSee('3')
+        ->assertSee('TNP-BAYAR')
+        ->assertSee('TNP-SETUJU')
+        ->assertSee('TNP-DITOLAK')
+        ->assertDontSee('TNP-LUNAS');
+});
+
+it('shows bayar button on menunggu pembayaran order row', function () {
+    $user = User::factory()->create();
+
+    Pesanan::factory()->create([
+        'user_id' => $user->id,
+        'status' => Pesanan::STATUS_MENUNGGU_PEMBAYARAN,
+        'kode_pesanan' => 'TNP-BAYAR-BTN',
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('user.orders'))
+        ->assertOk()
+        ->assertSee('TNP-BAYAR-BTN')
+        ->assertSee('Bayar');
+});
+
+it('does not show bayar button on lunas order row', function () {
+    $user = User::factory()->create();
+
+    Pesanan::factory()->lunas()->create([
+        'user_id' => $user->id,
+        'kode_pesanan' => 'TNP-LUNAS-NO-BTN',
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('user.orders'))
+        ->assertOk()
+        ->assertSee('TNP-LUNAS-NO-BTN')
+        ->assertDontSee('Bayar');
+});
+
+it('does not allow another visitor to start payment on someone elses order', function () {
+    $user = User::factory()->create();
+    $owner = User::factory()->create();
+    $order = Pesanan::factory()->create([
+        'user_id' => $owner->id,
+        'status' => Pesanan::STATUS_MENUNGGU_PEMBAYARAN,
+        'kode_pesanan' => 'TNP-OTHER-PAY',
+    ]);
+
+    $this->actingAs($user)
+        ->post(route('pembayaran.process', $order))
+        ->assertForbidden();
+});

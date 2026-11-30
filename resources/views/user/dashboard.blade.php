@@ -82,8 +82,8 @@
             </div>
 
             @forelse ($pesanan as $item)
-                <details class="user-order-disclosure reveal-on-scroll" id="pesanan-{{ $item->id }}">
-                    <summary class="user-order-summary">
+                <details class="user-order-disclosure reveal-on-scroll" id="pesanan-{{ $item->id }}" x-data="{ open: false }" :open="open">
+                    <summary class="user-order-summary" @click.prevent>
                         <span class="user-order-main">
                             <strong>{{ $item->tiketPaket->nama }}</strong>
                             <small>{{ $item->kode_pesanan }} · {{ $item->tanggal_kunjungan->translatedFormat('d M Y') }}</small>
@@ -93,11 +93,17 @@
                             <span class="user-state user-state-{{ str_replace('_', '-', $item->status) }}">
                                 {{ \App\Models\Pesanan::STATUS[$item->status] ?? ucfirst($item->status) }}
                             </span>
+                            @if ($item->status === \App\Models\Pesanan::STATUS_MENUNGGU_PEMBAYARAN)
+                                <button type="button" class="pay-btn park-btn-lift" @click.stop="open = ! open; if (open) { $el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }" :aria-expanded="open" aria-controls="pesanan-{{ $item->id }}-detail">
+                                    <span x-text="open ? 'Tutup' : 'Bayar'"></span>
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><path d="M9 13v-6m6 6v-4m-6 6v-2"/></svg>
+                                </button>
+                            @endif
                             <a href="{{ route('riwayat.show', $item) }}" class="user-order-detail-btn">Detail</a>
                         </span>
                     </summary>
 
-                    <div class="user-order-detail">
+                    <div class="user-order-detail" id="pesanan-{{ $item->id }}-detail" x-show="open" x-transition>
                         <dl class="user-order-facts">
                             <div><dt>Tanggal kunjungan</dt><dd>{{ $item->tanggal_kunjungan->translatedFormat('d M Y') }}</dd></div>
                             <div><dt>Jumlah tiket</dt><dd>{{ $item->jumlah_tiket }} orang</dd></div>
@@ -158,10 +164,10 @@
                         </div>
 
                         @if ($item->status === \App\Models\Pesanan::STATUS_MENUNGGU_PEMBAYARAN)
-                            <form method="POST" action="{{ route('pembayaran.process', $item) }}" class="user-inline-payment swal-confirm" data-confirm-message="Lanjutkan pembayaran pesanan {{ $item->kode_pesanan }} sebesar Rp {{ number_format($item->total_bayar, 0, ',', '.') }} melalui Midtrans?" data-confirm-btn="Ya, Bayar">
+                            <form x-data="{ processing: false }" @submit="processing = true" method="POST" action="{{ route('pembayaran.process', $item) }}" class="user-inline-payment swal-confirm" data-confirm-message="Lanjutkan pembayaran pesanan {{ $item->kode_pesanan }} sebesar Rp {{ number_format($item->total_bayar, 0, ',', '.') }} melalui Midtrans?" data-confirm-btn="Ya, Bayar">
                                 @csrf
                                 <p>Pembayaran aman diproses melalui Midtrans. E-tiket terbit setelah pembayaran terverifikasi.</p>
-                                <button type="submit" class="user-primary-action">Bayar sekarang</button>
+                                <button type="submit" :disabled="processing" x-text="processing ? 'Memproses...' : 'Bayar sekarang'" class="user-primary-action">Bayar sekarang</button>
                             </form>
                         @endif
 

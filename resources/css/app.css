@@ -1626,6 +1626,48 @@ a[role="button"]:active,
     outline-offset: 3px;
 }
 
+/* ===== Bayar button on order row ===== */
+.pay-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    border-radius: 9999px;
+    background: var(--brand-gold);
+    padding: .45rem 1rem;
+    color: var(--brand-navy);
+    font-size: .82rem;
+    font-weight: 700;
+    text-decoration: none;
+    flex-shrink: 0;
+    white-space: nowrap;
+    height: 2.25rem;
+}
+
+.pay-btn:hover {
+    background: var(--brand-gold-600);
+    color: var(--brand-navy);
+}
+
+.pay-btn:focus-visible {
+    outline: 3px solid var(--brand-gold);
+    outline-offset: 3px;
+}
+
+.pay-btn[aria-expanded="true"] {
+    background: var(--brand-gold-600);
+}
+
+.pay-btn[aria-expanded="true"]:hover {
+    background: color-mix(in srgb, var(--brand-gold-600) 85%, black);
+}
+
+/* Open row marker */
+.user-order-disclosure[open] {
+    background: var(--brand-navy-50);
+    border-left: 3px solid var(--brand-gold);
+    padding-left: calc(1.5rem - 3px);
+}
+
 .user-order-toggle {
     display: grid;
     width: 1.75rem;
@@ -2097,6 +2139,17 @@ a[role="button"]:active,
         flex-direction: column;
     }
 
+    .pay-btn {
+        width: 100%;
+        justify-content: center;
+        height: 2.75rem;
+    }
+
+    .user-order-detail-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
     .user-group-invite > summary {
         align-items: flex-start;
         flex-direction: column;
@@ -2156,6 +2209,7 @@ a[role="button"]:active,
     position: sticky;
     top: 0;
     height: 100svh;
+    overflow-y: auto;
     border-right: 1px solid var(--admin-border-sidebar);
     background: var(--admin-bg-sidebar);
     padding: 1.5rem 1rem;
@@ -3227,6 +3281,7 @@ a[role="button"]:active,
         z-index: 50;
         width: 18rem;
         height: 100%;
+        overflow-y: auto;
         transform: translateX(-100%);
         transition: transform .25s ease;
         box-shadow: var(--shadow-xl);

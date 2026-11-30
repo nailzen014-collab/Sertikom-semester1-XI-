@@ -19,12 +19,44 @@
         <div class="admin-shell">
             <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
 
+            <div class="admin-mobile-menu">
+                <summary aria-label="Menu navigasi admin">Menu</summary>
+                <nav>
+                    <a href="{{ route('admin.dashboard') }}">Ringkasan</a>
+                    <a href="{{ route('admin.pengajuan.index') }}">Pengajuan</a>
+                    <a href="{{ route('admin.pesanan.index') }}">Pesanan</a>
+                    <a href="{{ route('admin.tiket.validasi') }}">Validasi tiket</a>
+                    <a href="{{ route('admin.tiket-paket.index') }}">Tiket &amp; paket</a>
+                    <a href="{{ route('admin.fasilitas.index') }}">Fasilitas</a>
+                    <a href="{{ route('admin.diskon.index') }}">Diskon</a>
+                    @if (auth()->user()->isSuperadmin())
+                        <a href="{{ route('admin.kelola-admin.index') }}">Kelola admin</a>
+                    @endif
+                </nav>
+            </div>
+
             <aside class="admin-sidebar" id="adminSidebar">
                 <a href="{{ route('admin.dashboard') }}" class="admin-brand">
                     <img src="{{ asset('images/tha-nice-park.jpg') }}" alt="" class="admin-brand-logo">
                     <span>The Nice Park</span>
                     <span class="admin-brand-label">Ruang pengelola</span>
                 </a>
+
+                <div class="admin-mobile-menu">
+                    <summary aria-label="Menu navigasi admin">Menu</summary>
+                    <nav>
+                        <a href="{{ route('admin.dashboard') }}">Ringkasan</a>
+                        <a href="{{ route('admin.pengajuan.index') }}">Pengajuan</a>
+                        <a href="{{ route('admin.pesanan.index') }}">Pesanan</a>
+                        <a href="{{ route('admin.tiket.validasi') }}">Validasi tiket</a>
+                        <a href="{{ route('admin.tiket-paket.index') }}">Tiket &amp; paket</a>
+                        <a href="{{ route('admin.fasilitas.index') }}">Fasilitas</a>
+                        <a href="{{ route('admin.diskon.index') }}">Diskon</a>
+                        @if (auth()->user()->isSuperadmin())
+                            <a href="{{ route('admin.kelola-admin.index') }}">Kelola admin</a>
+                        @endif
+                    </nav>
+                </div>
 
                 <div class="admin-profile">
                     <span class="admin-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->nama, 0, 1)) }}</span>
@@ -92,6 +124,9 @@
 
             <div class="admin-main">
                 <header class="admin-topbar">
+                    <button class="admin-mobile-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="adminSidebar">
+                        <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
                     <div class="admin-topbar-breadcrumbs">
                         <a href="{{ route('admin.dashboard') }}">Ruang pengelola</a>
                         <span>/</span>

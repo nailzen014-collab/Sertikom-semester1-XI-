@@ -2229,6 +2229,14 @@ a[role="button"]:active,
     padding: .5rem .75rem;
     border-radius: var(--radius-md);
     margin-bottom: 2rem;
+    min-width: 0;
+}
+
+.admin-brand span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
 }
 
 .admin-brand:hover {
@@ -2415,6 +2423,26 @@ a[role="button"]:active,
     border-bottom: 1px solid var(--color-border-light);
     background: white;
     color: var(--brand-black);
+    flex-wrap: wrap;
+}
+
+.admin-mobile-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    background: white;
+    color: var(--brand-black);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.admin-mobile-toggle:hover {
+    border-color: var(--brand-navy);
+    background: var(--brand-navy-50);
 }
 
 .admin-mobile-menu {
@@ -3274,6 +3302,10 @@ a[role="button"]:active,
         grid-template-columns: 1fr;
     }
 
+    .admin-mobile-toggle {
+        display: flex;
+    }
+
     .admin-sidebar {
         position: fixed;
         left: 0;
@@ -3294,16 +3326,37 @@ a[role="button"]:active,
     .admin-mobile-menu {
         display: block;
         position: relative;
+        margin-top: 1rem;
+        padding: 0 1rem;
+    }
+
+    .admin-mobile-menu summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: .75rem 1rem;
+        border: 1px solid var(--color-border-light);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        list-style: none;
+        font-weight: 600;
+        color: var(--brand-navy);
+        background: white;
+    }
+
+    .admin-mobile-menu summary::-webkit-details-marker {
+        display: none;
     }
 
     .admin-mobile-menu nav {
-        position: absolute;
-        top: calc(100% + .5rem);
-        left: 0;
-        z-index: 60;
-        width: min(16rem, 80vw);
-        margin-top: 0;
-        box-shadow: var(--shadow-lg);
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+        margin-top: .5rem;
+        padding: .5rem;
+        border: 1px solid var(--color-border-light);
+        border-radius: var(--radius-md);
+        background: white;
     }
 
     .admin-topbar {

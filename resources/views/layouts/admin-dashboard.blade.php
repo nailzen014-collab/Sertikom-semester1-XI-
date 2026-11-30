@@ -19,22 +19,6 @@
         <div class="admin-shell">
             <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
 
-            <div class="admin-mobile-menu">
-                <summary aria-label="Menu navigasi admin">Menu</summary>
-                <nav>
-                    <a href="{{ route('admin.dashboard') }}">Ringkasan</a>
-                    <a href="{{ route('admin.pengajuan.index') }}">Pengajuan</a>
-                    <a href="{{ route('admin.pesanan.index') }}">Pesanan</a>
-                    <a href="{{ route('admin.tiket.validasi') }}">Validasi tiket</a>
-                    <a href="{{ route('admin.tiket-paket.index') }}">Tiket &amp; paket</a>
-                    <a href="{{ route('admin.fasilitas.index') }}">Fasilitas</a>
-                    <a href="{{ route('admin.diskon.index') }}">Diskon</a>
-                    @if (auth()->user()->isSuperadmin())
-                        <a href="{{ route('admin.kelola-admin.index') }}">Kelola admin</a>
-                    @endif
-                </nav>
-            </div>
-
             <aside class="admin-sidebar" id="adminSidebar">
                 <a href="{{ route('admin.dashboard') }}" class="admin-brand">
                     <img src="{{ asset('images/tha-nice-park.jpg') }}" alt="" class="admin-brand-logo">
@@ -205,11 +189,11 @@
         document.addEventListener('DOMContentLoaded', function () {
             const sidebar = document.getElementById('adminSidebar');
             const overlay = document.getElementById('sidebarOverlay');
-            const toggle = document.querySelector('.admin-mobile-menu summary');
+            const toggle = document.querySelector('.admin-mobile-toggle');
 
             if (toggle && sidebar && overlay) {
-                function openSidebar() { sidebar.classList.add('is-open'); overlay.classList.add('is-visible'); document.body.style.overflow = 'hidden'; }
-                function closeSidebar() { sidebar.classList.remove('is-open'); overlay.classList.remove('is-visible'); document.body.style.overflow = ''; }
+                function openSidebar() { sidebar.classList.add('is-open'); overlay.classList.add('is-visible'); document.body.style.overflow = 'hidden'; toggle.setAttribute('aria-expanded', 'true'); }
+                function closeSidebar() { sidebar.classList.remove('is-open'); overlay.classList.remove('is-visible'); document.body.style.overflow = ''; toggle.setAttribute('aria-expanded', 'false'); }
 
                 toggle.addEventListener('click', function (e) {
                     e.preventDefault();

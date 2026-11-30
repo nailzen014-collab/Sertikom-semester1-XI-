@@ -29,6 +29,7 @@ class FasilitasRequest extends FormRequest
                 Rule::unique('fasilitas', 'nama')->ignore($fasilitas?->id),
             ],
             'deskripsi' => ['nullable', 'string'],
+            'gambar' => ['nullable', 'image', 'max:2048'],
         ];
     }
 }

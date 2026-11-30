@@ -130,4 +130,23 @@
             </div>
         </div>
     </body>
+    <script>
+        function participantList({ participants, perPage }) {
+            return {
+                participants,
+                perPage,
+                currentPage: 1,
+
+                get totalPages() {
+                    return Math.ceil(this.participants.length / this.perPage);
+                },
+
+                get visibleParticipants() {
+                    const start = (this.currentPage - 1) * this.perPage;
+                    const end = Math.min(start + this.perPage, this.participants.length);
+                    return this.participants.slice(start, end);
+                }
+            };
+        }
+    </script>
 </html>

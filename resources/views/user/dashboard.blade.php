@@ -1,4 +1,4 @@
-@extends($page === 'booking' ? 'layouts.public' : 'layouts.user-dashboard')
+@extends('layouts.user-dashboard')
 
 @section('title', $pageTitle)
 

@@ -3,7 +3,7 @@
 @section('title', 'The Nice Park - Tiket & Paket Wisata')
 
 @section('content')
-    @php
+@php
         $paketUmum = $tiketPaket->get(\App\Models\TiketPaket::KATEGORI_UMUM, collect());
         $paketRombongan = $tiketPaket->get(\App\Models\TiketPaket::KATEGORI_ROMBONGAN, collect());
         $paketById = $tiketPaket->flatten()->keyBy('id');
@@ -11,13 +11,6 @@
         $heroPaket = $paketUmum->first();
         $heroDiskon = $heroPaket ? $diskon->get($heroPaket->id, collect())->first() : null;
         $destinasiLain = array_slice($destinasi, 1);
-
-        $pengalaman = [
-            ['judul' => 'Playground & wahana', 'teks' => 'Area bermain indoor dan outdoor untuk berbagai usia.', 'gambar' => 'images/thenicepark.jpg', 'anchor' => '#katalog'],
-            ['judul' => 'Wahana adrenalin', 'teks' => 'Seluncuran warna-warni dan wahana yang bikin ketagihan.', 'gambar' => 'images/download (1).jpg', 'anchor' => '#katalog'],
-            ['judul' => 'Waktu keluarga', 'teks' => 'Spot foto dan area santai untuk menghabiskan hari bersama.', 'gambar' => 'images/thnicepark.jpg', 'anchor' => '#fasilitas'],
-            ['judul' => 'Suasana taman', 'teks' => 'Pemandangan hijau dan udara terbuka khas Rumpin.', 'gambar' => 'images/download (2).jpg', 'anchor' => '#fasilitas'],
-        ];
 
         $keunggulan = [
             ['judul' => 'Tiket online', 'teks' => 'Pesan dari mana saja, tanpa antre di loket.', 'ikon' => 'ticket'],
@@ -33,7 +26,7 @@
         ];
 
         $faq = [
-            ['q' => 'Kapan e-tiket terbit?', 'a' => 'Setelah status pembayaran berhasil diverifikasi oleh sistem. Tiket dapat dilihat dari riwayat pesanan.'],
+            ['q' => 'Kapan e-ticket terbit?', 'a' => 'Setelah status pembayaran berhasil diverifikasi oleh sistem. Tiket dapat dilihat dari riwayat pesanan.'],
             ['q' => 'Bagaimana jika pengajuan rombongan ditolak?', 'a' => 'Alasan penolakan admin tampil di detail pesanan pada halaman riwayat. Pesanan yang ditolak tidak dapat dibayar.'],
             ['q' => 'Bisakah saya mengganti nama peserta?', 'a' => 'Perubahan nama mandiri belum tersedia. Hubungi kanal resmi The Nice Park sebelum hari kunjungan.'],
             ['q' => 'Berapa jumlah tiket per pesanan?', 'a' => 'Tiket umum maksimal 10 orang per pesanan. Untuk 11 peserta atau lebih, gunakan pengajuan paket rombongan.'],
@@ -149,9 +142,9 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div class="max-w-2xl">
-                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600">Pengalaman</p>
-                    <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Satu tiket, banyak cara <span class="font-display font-medium italic text-sky-500">bermain</span></h2>
-                    <p class="mt-3 text-sm leading-6 text-neutral-600">Dari playground dan wahana sampai mini zoo edukatif, semua ada dalam satu kunjungan.</p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600">Fasilitas</p>
+                    <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Fasilitas & Wahana <span class="font-display font-medium italic text-sky-500">The Nice Park</span></h2>
+                    <p class="mt-3 text-sm leading-6 text-neutral-600">Dari playground dan wahana sampai mini zoo edukatif, semua termasuk dalam satu tiket.</p>
                 </div>
                 <a href="#katalog" class="inline-flex items-center gap-2 text-sm font-semibold text-ink transition hover:text-sky-600">
                     Lihat paket tiket
@@ -160,16 +153,40 @@
             </div>
 
             <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($pengalaman as $item)
-                    <a href="{{ $item['anchor'] }}" class="group relative overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100">
-                        <img src="{{ asset($item['gambar']) }}" alt="" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" aria-hidden="true"></div>
+                @forelse ($fasilitas as $item)
+                    <a href="{{ route('fasilitas.show', $item) }}" class="group relative overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100">
+                        @if ($item->gambar)
+                            <img src="{{ $item->gambar_url }}" alt="{{ $item->nama }}" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
+                        @else
+                            <div class="aspect-[4/5] flex items-center justify-center bg-neutral-100">
+                                <svg class="h-20 w-20 text-neutral-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M3 12h18M12 3v18"/></svg>
+                            </div>
+                        @endif
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true"></div>
+                        
+                        <!-- Hover notification -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true">
+                            <div class="text-center px-4 transform transition-transform duration-300 group-hover:scale-100 scale-95">
+                                <span class="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-ink shadow-lg backdrop-blur-sm">
+                                    <svg class="h-4 w-4 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                    Lihat detail fasilitas
+                                </span>
+                            </div>
+                        </div>
+
                         <div class="absolute inset-x-0 bottom-0 p-4 text-white">
-                            <p class="text-sm font-bold">{{ $item['judul'] }}</p>
-                            <p class="mt-1 text-xs leading-5 text-white/80">{{ $item['teks'] }}</p>
+                            <p class="text-sm font-bold">{{ $item->nama }}</p>
+                            @if ($item->deskripsi)
+                                <p class="mt-1 text-xs leading-5 text-white/80 line-clamp-2">{{ $item->deskripsi }}</p>
+                            @endif
                         </div>
                     </a>
-                @endforeach
+                @empty
+                    <div class="col-span-full text-center py-12 text-neutral-500">
+                        <svg class="mx-auto h-12 w-12 text-neutral-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M3 12h18M12 3v18"/></svg>
+                        <p class="mt-3">Belum ada data fasilitas.</p>
+                    </div>
+                @endforelse
             </div>
         </div>
     </section>

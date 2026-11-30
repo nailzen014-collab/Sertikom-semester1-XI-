@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\FasilitasRequest;
 use App\Models\Fasilitas;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class FasilitasController extends Controller
@@ -26,7 +27,13 @@ class FasilitasController extends Controller
 
     public function store(FasilitasRequest $request): RedirectResponse
     {
-        Fasilitas::create($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('gambar')) {
+            $data['gambar'] = $request->file('gambar')->store('fasilitas', 'public');
+        }
+
+        Fasilitas::create($data);
 
         return redirect()->route('admin.fasilitas.index')
             ->with('message', 'Fasilitas berhasil ditambahkan.');
@@ -41,7 +48,16 @@ class FasilitasController extends Controller
 
     public function update(FasilitasRequest $request, Fasilitas $fasilitas): RedirectResponse
     {
-        $fasilitas->update($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('gambar')) {
+            if ($fasilitas->gambar) {
+                Storage::disk('public')->delete($fasilitas->gambar);
+            }
+            $data['gambar'] = $request->file('gambar')->store('fasilitas', 'public');
+        }
+
+        $fasilitas->update($data);
 
         return redirect()->route('admin.fasilitas.index')
             ->with('message', 'Fasilitas berhasil diperbarui.');
@@ -54,9 +70,26 @@ class FasilitasController extends Controller
                 ->with('error', 'Fasilitas masih dipakai paket. Lepaskan dari paket terlebih dahulu.');
         }
 
+        if ($fasilitas->gambar) {
+            Storage::disk('public')->delete($fasilitas->gambar);
+        }
+
         $fasilitas->delete();
 
         return redirect()->route('admin.fasilitas.index')
             ->with('message', 'Fasilitas berhasil dihapus.');
+    }
+
+    public function show(Fasilitas $fasilitas): View
+    {
+        $paket = $fasilitas->tiketPaket()
+            ->aktif()
+            ->orderBy('harga')
+            ->get();
+
+        return view('fasilitas.show', [
+            'fasilitas' => $fasilitas,
+            'paket' => $paket,
+        ]);
     }
 }

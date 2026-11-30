@@ -18,8 +18,8 @@ class PengajuanRombonganController extends Controller
     {
         return view('admin.pengajuan.index', [
             'pengajuan' => PengajuanRombongan::with([
-                'pesanan.user',
                 'pesanan.tiketPaket',
+                'pesanan.user',
             ])
                 ->where('status', PengajuanRombongan::STATUS_DIAJUKAN)
                 ->latest()

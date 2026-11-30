@@ -29,4 +29,25 @@
             @yield('content')
         </main>
     </body>
+    <script>
+        function participantList({ participants, perPage, bisaUbah, orderId }) {
+            return {
+                participants,
+                perPage,
+                bisaUbah,
+                orderId,
+                currentPage: 1,
+
+                get totalPages() {
+                    return Math.ceil(this.participants.length / this.perPage);
+                },
+
+                get visibleParticipants() {
+                    const start = (this.currentPage - 1) * this.perPage;
+                    const end = Math.min(start + this.perPage, this.participants.length);
+                    return this.participants.slice(start, end);
+                }
+            };
+        }
+    </script>
 </html>

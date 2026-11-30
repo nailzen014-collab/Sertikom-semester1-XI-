@@ -87,11 +87,55 @@
 
                     <div class="mt-5">
                         <h4 class="text-sm font-semibold text-gray-800">Daftar peserta ({{ $pesanan->pesertaRombongan->count() }})</h4>
-                        <ol class="mt-2 grid gap-2 text-sm sm:grid-cols-2">
-                            @foreach ($pesanan->pesertaRombongan as $peserta)
-                                <li class="rounded-md bg-gray-50 px-3 py-2">{{ $peserta->nama }}{{ $peserta->kelas ? ' · '.$peserta->kelas : '' }}</li>
-                            @endforeach
-                        </ol>
+                        @php
+                            $participantsData = $pesanan->pesertaRombongan->map(function ($p) {
+                                return ['id' => $p->id, 'nama' => $p->nama, 'kelas' => $p->kelas];
+                            })->values()->all();
+                        @endphp
+                        <div id="admin-participants-data" data-participants="{{ json_encode($participantsData) }}" class="hidden"></div>
+                        <div x-data="participantList({
+                            participants: JSON.parse(document.getElementById('admin-participants-data').dataset.participants),
+                            perPage: 10
+                        })">
+                            <template x-if="participants.length > perPage">
+                                <div class="mb-4 flex items-center justify-between">
+                                    <p class="text-sm text-gray-500">
+                                        Menampilkan <span x-text="((currentPage - 1) * perPage) + 1"></span> -
+                                        <span x-text="Math.min(currentPage * perPage, participants.length)"></span>
+                                        dari <span x-text="participants.length"></span> peserta
+                                    </p>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" @click="currentPage--" :disabled="currentPage === 1" class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50">Sebelumnya</button>
+                                        <span class="text-sm font-medium" x-text="currentPage + ' / ' + totalPages"></span>
+                                        <button type="button" @click="currentPage++" :disabled="currentPage === totalPages" class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50">Selanjutnya</button>
+                                    </div>
+                                </div>
+                            </template>
+                            <ol class="grid gap-2 text-sm sm:grid-cols-2">
+                                <template x-for="(peserta, idx) in visibleParticipants" :key="peserta.id">
+                                    <li class="rounded-md bg-gray-50 px-3 py-2">
+                                        <span x-text="peserta.nama"></span>
+                                        <template x-if="peserta.kelas">
+                                            <span class="text-gray-500"> · <span x-text="peserta.kelas"></span></span>
+                                        </template>
+                                    </li>
+                                </template>
+                            </ol>
+                            <template x-if="participants.length > perPage">
+                                <div class="mt-4 flex items-center justify-between">
+                                    <p class="text-sm text-gray-500">
+                                        Menampilkan <span x-text="((currentPage - 1) * perPage) + 1"></span> -
+                                        <span x-text="Math.min(currentPage * perPage, participants.length)"></span>
+                                        dari <span x-text="participants.length"></span> peserta
+                                    </p>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" @click="currentPage--" :disabled="currentPage === 1" class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50">Sebelumnya</button>
+                                        <span class="text-sm font-medium" x-text="currentPage + ' / ' + totalPages"></span>
+                                        <button type="button" @click="currentPage++" :disabled="currentPage === totalPages" class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50">Selanjutnya</button>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
                     </div>
 
                     @if ($pesanan->status === \App\Models\Pesanan::STATUS_MENUNGGU_PERSETUJUAN)

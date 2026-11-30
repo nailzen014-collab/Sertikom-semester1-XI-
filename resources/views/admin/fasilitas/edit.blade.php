@@ -10,7 +10,7 @@
 @section('content')
     <div class="py-8">
         <div class="mx-auto max-w-3xl sm:px-6 lg:px-8">
-            <form method="POST" action="{{ route('admin.fasilitas.update', $fasilitas) }}">
+            <form method="POST" action="{{ route('admin.fasilitas.update', $fasilitas) }}" enctype="multipart/form-data">
                 @csrf
                 @method('put')
 

@@ -1,59 +1,117 @@
-<a href="{{ route('pesan.rombongan.create', ['tiket_paket_id' => $paket->id]) }}" class="mt-5 inline-flex text-sm font-semibold text-juniper-700 underline underline-offset-4">Ubah data kunjungan</a>
-<p class="mt-5 text-sm font-semibold text-toffee-300">Tahap biodata peserta</p>
-<h3 class="mt-2 text-2xl font-bold text-alabaster-50">Lengkapi daftar peserta</h3>
-<p class="mt-3 text-alabaster-200">Jumlah nama harus sama dengan jumlah tiket agar admin dapat meninjau pengajuan.</p>
+<a href="{{ route('pesan.rombongan.create', ['tiket_paket_id' => $paket->id]) }}" class="mt-5 inline-flex text-sm font-semibold text-sky-700 underline underline-offset-4">Ubah data kunjungan</a>
+<p class="mt-5 text-sm font-semibold text-sky-600">Tahap biodata peserta</p>
+<h3 class="mt-2 text-2xl font-bold text-ink">Lengkapi daftar peserta</h3>
+<p class="mt-3 text-neutral-600">Jumlah nama harus sama dengan jumlah tiket agar admin dapat meninjau pengajuan.</p>
 
-<dl class="mt-6 grid gap-4 rounded-2xl border border-juniper-600 bg-juniper-800 p-5 text-sm sm:grid-cols-2">
-    <div><dt class="text-alabaster-200">Sekolah</dt><dd class="mt-1 font-semibold text-alabaster-50">{{ $draft['nama_sekolah'] }}</dd></div>
-    <div><dt class="text-alabaster-200">Paket</dt><dd class="mt-1 font-semibold text-alabaster-50">{{ $paket->nama }}</dd></div>
-    <div><dt class="text-alabaster-200">Tanggal kunjungan</dt><dd class="mt-1 font-semibold text-alabaster-50">{{ \Illuminate\Support\Carbon::parse($draft['tanggal_kunjungan'])->format('d M Y') }}</dd></div>
-    <div><dt class="text-alabaster-200">Jumlah peserta</dt><dd class="mt-1 font-semibold text-alabaster-50">{{ $draft['jumlah_tiket'] }} orang</dd></div>
-    <div><dt class="text-alabaster-200">Diskon rombongan</dt><dd class="mt-1 font-semibold text-alabaster-50">{{ $draft['diskon_nama'] ?? 'Tidak ada diskon aktif' }}</dd></div>
-    <div><dt class="text-alabaster-200">Perkiraan total</dt><dd class="mt-1 font-semibold text-toffee-200">Rp {{ number_format($draft['total_bayar'], 0, ',', '.') }}</dd></div>
+<dl class="mt-6 grid gap-4 rounded-2xl border border-neutral-200 bg-white p-5 text-sm sm:grid-cols-2">
+    <div><dt class="text-neutral-500">Sekolah</dt><dd class="mt-1 font-semibold text-ink">{{ $draft['nama_sekolah'] }}</dd></div>
+    <div><dt class="text-neutral-500">Paket</dt><dd class="mt-1 font-semibold text-ink">{{ $paket->nama }}</dd></div>
+    <div><dt class="text-neutral-500">Tanggal kunjungan</dt><dd class="mt-1 font-semibold text-ink">{{ \Illuminate\Support\Carbon::parse($draft['tanggal_kunjungan'])->format('d M Y') }}</dd></div>
+    <div><dt class="text-neutral-500">Jumlah peserta</dt><dd class="mt-1 font-semibold text-ink">{{ $draft['jumlah_tiket'] }} orang</dd></div>
+    <div><dt class="text-neutral-500">Diskon rombongan</dt><dd class="mt-1 font-semibold text-ink">{{ $draft['diskon_nama'] ?? 'Tidak ada diskon aktif' }}</dd></div>
+    <div><dt class="text-neutral-500">Perkiraan total</dt><dd class="mt-1 font-semibold text-sky-600">Rp {{ number_format($draft['total_bayar'], 0, ',', '.') }}</dd></div>
 </dl>
 
-<form method="POST" action="{{ route('pesan.rombongan.simpan-peserta') }}" enctype="multipart/form-data" class="mt-6 rounded-2xl border border-juniper-600 bg-juniper-800 p-5 sm:p-7" x-data="{ sumber: '{{ old('sumber_data', 'manual') }}' }">
-            @csrf
-            <fieldset>
-                <legend class="font-semibold text-alabaster-50">Cara mengisi biodata</legend>
-                <div class="mt-4 flex flex-wrap gap-5 text-sm text-alabaster-100">
-                    <label class="inline-flex items-center gap-2">
-                        <input type="radio" name="sumber_data" value="manual" x-model="sumber" class="border-juniper-400 bg-juniper-900 text-toffee-400 focus:ring-toffee-300">
-                        Isi manual
-                    </label>
-                    <label class="inline-flex items-center gap-2">
-                        <input type="radio" name="sumber_data" value="file" x-model="sumber" class="border-juniper-400 bg-juniper-900 text-toffee-400 focus:ring-toffee-300">
-                        Impor Excel atau CSV
-                    </label>
-                </div>
-            </fieldset>
+<form method="POST" action="{{ route('pesan.rombongan.simpan-peserta') }}" enctype="multipart/form-data" class="mt-6 rounded-2xl border border-neutral-200 bg-white p-5 sm:p-7" x-data="pesertaForm({
+    jumlah: {{ (int) $draft['jumlah_tiket'] }},
+    perPage: 10,
+    sumber: '{{ old('sumber_data', 'manual') }}'
+})">
+    @csrf
+    <fieldset>
+        <legend class="font-semibold text-ink">Cara mengisi biodata</legend>
+        <div class="mt-4 flex flex-wrap gap-5 text-sm text-neutral-600">
+            <label class="inline-flex items-center gap-2">
+                <input type="radio" name="sumber_data" value="manual" x-model="sumber" class="border-sky-400 bg-white text-sky-600 focus:ring-sky-300">
+                Isi manual
+            </label>
+            <label class="inline-flex items-center gap-2">
+                <input type="radio" name="sumber_data" value="file" x-model="sumber" class="border-sky-400 bg-white text-sky-600 focus:ring-sky-300">
+                Impor Excel atau CSV
+            </label>
+        </div>
+    </fieldset>
 
-            <div x-cloak x-show="sumber === 'manual'" class="mt-6 space-y-4">
-                @for ($index = 0; $index < (int) $draft['jumlah_tiket']; $index++)
-                    <fieldset class="grid gap-3 rounded-lg border border-juniper-600 p-4 sm:grid-cols-[minmax(0,1fr)_12rem]">
-                        <legend class="px-1 text-sm font-medium text-toffee-200">Peserta {{ $index + 1 }}</legend>
-                        <div>
-                            <label for="peserta_{{ $index }}_nama" class="block text-sm text-alabaster-100">Nama lengkap</label>
-                            <input id="peserta_{{ $index }}_nama" name="peserta[{{ $index }}][nama]" type="text" value="{{ old("peserta.$index.nama") }}" maxlength="255" class="mt-1 block w-full rounded-lg border-juniper-500 bg-juniper-900 text-alabaster-50 focus:border-toffee-300 focus:ring-toffee-300">
-                        </div>
-                        <div>
-                            <label for="peserta_{{ $index }}_kelas" class="block text-sm text-alabaster-100">Kelas (opsional)</label>
-                            <input id="peserta_{{ $index }}_kelas" name="peserta[{{ $index }}][kelas]" type="text" value="{{ old("peserta.$index.kelas") }}" maxlength="100" class="mt-1 block w-full rounded-lg border-juniper-500 bg-juniper-900 text-alabaster-50 focus:border-toffee-300 focus:ring-toffee-300">
-                        </div>
-                    </fieldset>
-                @endfor
-            </div>
-
-            <div x-cloak x-show="sumber === 'file'" class="mt-6 rounded-lg border border-juniper-600 p-4">
-                <p class="text-sm leading-6 text-alabaster-200">Gunakan kolom <span class="font-mono text-alabaster-50">nama</span> dan <span class="font-mono text-alabaster-50">kelas</span>. Baris contoh tidak diperlukan.</p>
-                <a href="{{ route('pesan.rombongan.template') }}" class="mt-3 inline-flex text-sm font-semibold text-toffee-200 underline underline-offset-4">Unduh template CSV</a>
-                <div class="mt-4">
-                    <label for="file_peserta" class="block text-sm font-medium text-alabaster-100">Pilih file .xlsx, .xls, atau .csv (maks. 2 MB)</label>
-                    <input id="file_peserta" name="file_peserta" type="file" accept=".xlsx,.xls,.csv,.txt" class="mt-2 block w-full text-sm text-alabaster-100 file:mr-4 file:rounded-md file:border-0 file:bg-toffee-300 file:px-4 file:py-2 file:font-semibold file:text-juniper-900">
+    <div x-cloak x-show="sumber === 'manual'" class="mt-6">
+        <template x-if="jumlah > perPage">
+            <div class="mb-4 flex items-center justify-between">
+                <p class="text-sm text-neutral-600">
+                    Menampilkan <span x-text="((currentPage - 1) * perPage) + 1"></span> -
+                    <span x-text="Math.min(currentPage * perPage, jumlah)"></span>
+                    dari <span x-text="jumlah"></span> peserta
+                </p>
+                <div class="flex items-center gap-2">
+                    <button type="button" @click="currentPage--" :disabled="currentPage === 1" class="px-3 py-1.5 text-sm border border-neutral-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-neutral-50">Sebelumnya</button>
+                    <span class="text-sm font-medium" x-text="currentPage + ' / ' + totalPages"></span>
+                    <button type="button" @click="currentPage++" :disabled="currentPage === totalPages" class="px-3 py-1.5 text-sm border border-neutral-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-neutral-50">Selanjutnya</button>
                 </div>
             </div>
-            @error('peserta')<p class="mt-3 text-sm text-red-200">{{ $message }}</p>@enderror
-            @error('file_peserta')<p class="mt-3 text-sm text-red-200">{{ $message }}</p>@enderror
+        </template>
 
-            <button type="submit" class="mt-7 w-full rounded-lg bg-toffee-300 px-5 py-3 font-semibold text-juniper-900 transition hover:bg-toffee-200 focus:outline-none focus:ring-2 focus:ring-toffee-200 focus:ring-offset-2 focus:ring-offset-juniper-800">Kirim pengajuan ke admin</button>
+        <div class="space-y-4">
+            <template x-for="(index, i) in visibleIndices" :key="index">
+                <fieldset class="grid gap-3 rounded-lg border border-neutral-200 p-4 sm:grid-cols-[minmax(0,1fr)_12rem]">
+                    <legend class="px-1 text-sm font-medium text-sky-600">Peserta <span x-text="index + 1"></span></legend>
+                    <div>
+                        <label :for="'peserta_' + index + '_nama'" class="block text-sm text-neutral-600">Nama lengkap</label>
+                        <input :id="'peserta_' + index + '_nama'" :name="'peserta[' + index + '][nama]'" type="text" :value="oldValues[index]?.nama || ''" maxlength="255" class="mt-1 block w-full rounded-lg border border-neutral-300 bg-white text-ink focus:border-sky-400 focus:ring-2 focus:ring-sky-200">
+                    </div>
+                    <div>
+                        <label :for="'peserta_' + index + '_kelas'" class="block text-sm text-neutral-600">Kelas (opsional)</label>
+                        <input :id="'peserta_' + index + '_kelas'" :name="'peserta[' + index + '][kelas]'" type="text" :value="oldValues[index]?.kelas || ''" maxlength="100" class="mt-1 block w-full rounded-lg border border-neutral-300 bg-white text-ink focus:border-sky-400 focus:ring-sky-200">
+                    </div>
+                </fieldset>
+            </template>
+        </div>
+
+        <template x-if="jumlah > perPage">
+            <div class="mt-4 flex items-center justify-between">
+                <p class="text-sm text-neutral-600">
+                    Menampilkan <span x-text="((currentPage - 1) * perPage) + 1"></span> -
+                    <span x-text="Math.min(currentPage * perPage, jumlah)"></span>
+                    dari <span x-text="jumlah"></span> peserta
+                </p>
+                <div class="flex items-center gap-2">
+                    <button type="button" @click="currentPage--" :disabled="currentPage === 1" class="px-3 py-1.5 text-sm border border-neutral-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-neutral-50">Sebelumnya</button>
+                    <span class="text-sm font-medium" x-text="currentPage + ' / ' + totalPages"></span>
+                    <button type="button" @click="currentPage++" :disabled="currentPage === totalPages" class="px-3 py-1.5 text-sm border border-neutral-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-neutral-50">Selanjutnya</button>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <div x-cloak x-show="sumber === 'file'" class="mt-6 rounded-lg border border-neutral-200 p-4">
+        <p class="text-sm leading-6 text-neutral-600">Gunakan kolom <span class="font-mono text-ink">nama</span> dan <span class="font-mono text-ink">kelas</span>. Baris contoh tidak diperlukan.</p>
+        <a href="{{ route('pesan.rombongan.template') }}" class="mt-3 inline-flex text-sm font-semibold text-sky-600 underline underline-offset-4">Unduh template CSV</a>
+        <div class="mt-4">
+            <label for="file_peserta" class="block text-sm font-medium text-ink">Pilih file .xlsx, .xls, atau .csv (maks. 2 MB)</label>
+            <input id="file_peserta" name="file_peserta" type="file" accept=".xlsx,.xls,.csv,.txt" class="mt-2 block w-full text-sm text-neutral-600 file:mr-4 file:rounded-md file:border-0 file:bg-sky-100 file:px-4 file:py-2 file:font-semibold file:text-sky-700">
+        </div>
+    </div>
+    @error('peserta')<p class="mt-3 text-sm text-rose-600">{{ $message }}</p>@enderror
+    @error('file_peserta')<p class="mt-3 text-sm text-rose-600">{{ $message }}</p>@enderror
+
+    <button type="submit" class="mt-7 w-full rounded-lg bg-sky-500 px-5 py-3 font-semibold text-white transition hover:bg-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2">Kirim pengajuan ke admin</button>
 </form>
+
+<script>
+function pesertaForm({ jumlah, perPage, sumber }) {
+    return {
+        jumlah,
+        perPage,
+        sumber,
+        currentPage: 1,
+        oldValues: @json(old('peserta', [])),
+
+        get totalPages() {
+            return Math.ceil(this.jumlah / this.perPage);
+        },
+
+        get visibleIndices() {
+            const start = (this.currentPage - 1) * this.perPage;
+            const end = Math.min(start + this.perPage, this.jumlah);
+            return Array.from({ length: end - start }, (_, i) => start + i);
+        }
+    };
+}
+</script>

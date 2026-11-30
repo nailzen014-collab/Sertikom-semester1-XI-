@@ -42,7 +42,7 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <x-primary-button class="w-full justify-center rounded-lg bg-park-600 px-4 py-3 text-sm font-semibold text-parkText-500 hover:bg-park-700 focus:ring-park-500">
+        <x-primary-button class="w-full justify-center rounded-lg bg-brand-gold-600 px-4 py-3 text-sm font-semibold text-brand-navy hover:bg-brand-gold-700 focus:ring-brand-gold-500">
             Buat akun
         </x-primary-button>
     </form>

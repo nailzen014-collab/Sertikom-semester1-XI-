@@ -5,17 +5,17 @@
     <title>Laporan Rekap Pesanan - The Nice Park</title>
     <style>
         * { box-sizing: border-box; }
-        body { font-family: DejaVu Sans, sans-serif; color: #1f2937; margin: 0; padding: 20px; font-size: 11px; }
-        .header { border-bottom: 2px solid #1c4335; padding-bottom: 12px; margin-bottom: 16px; }
-        .header h1 { margin: 0; font-size: 18px; color: #1c4335; }
+        body { font-family: DejaVu Sans, sans-serif; color: #14213D; margin: 0; padding: 20px; font-size: 11px; }
+        .header { border-bottom: 2px solid #14213D; padding-bottom: 12px; margin-bottom: 16px; }
+        .header h1 { margin: 0; font-size: 18px; color: #14213D; }
         .header p { margin: 4px 0 0; color: #6b7280; font-size: 11px; }
-        .summary-box { margin-bottom: 16px; padding: 10px; background: #f2e8d7; border-radius: 6px; }
+        .summary-box { margin-bottom: 16px; padding: 10px; background: #E5E5E5; border-radius: 6px; }
         .summary-box table { width: 100%; border: none; }
         .summary-box td { font-size: 11px; padding: 3px 6px; }
         table.data { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        table.data th, table.data td { border: 1px solid #d1d5db; padding: 6px 8px; text-align: left; }
+        table.data th, table.data td { border: 1px solid #E5E5E5; padding: 6px 8px; text-align: left; }
         table.data th { background: #1c4335; color: #ffffff; font-weight: bold; font-size: 10px; }
-        table.data tr:nth-child(even) { background: #fbf7ef; }
+        table.data tr:nth-child(even) { background: #F5F5F5; }
         .text-right { text-align: right; }
         .text-center { text-align: center; }
         .footer { margin-top: 20px; font-size: 9px; color: #9ca3af; text-align: right; }

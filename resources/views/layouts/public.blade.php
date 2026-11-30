@@ -19,94 +19,226 @@
     <body class="site-public bg-white font-sans text-ink antialiased @yield('body-class')">
         <a href="#main-content" class="park-skip-link">Lewati ke konten</a>
 
-        <header x-data="{ menuOpen: false }" class="public-header sticky top-0 z-40 border-b border-park-600 bg-park-500">
-            <div class="mx-auto flex min-h-[4.25rem] w-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-<a href="{{ route('landing') }}" class="flex shrink-0 items-center gap-2.5 text-white">
-                    <img src="{{ asset('images/tha-nice-park.jpg') }}" alt="" class="h-10 w-10 rounded-full bg-white object-contain ring-1 ring-park-600">
-                    <span class="flex flex-col leading-none">
-                        <span class="text-base font-bold tracking-tight text-white">The Nice Park</span>
-                        <span class="mt-1 text-[11px] font-medium text-white">Rumpin &middot; Bogor</span>
-                    </span>
-                </a>
+<header
+    x-data="{ menuOpen: false, scrolled: false, activeSection: 'beranda', init() {
+        const onScroll = () => { this.scrolled = window.scrollY > 24; };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        const ids = ['beranda','katalog','rombongan','fasilitas','faq','cara-memesan'];
+        const observer = new IntersectionObserver((entries) => {
+            const visible = entries.filter(e => e.isIntersecting);
+            if (visible.length === 0) return;
+            visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+            this.activeSection = visible[0].target.id;
+        }, { rootMargin: '-80px 0% -60%', threshold: 0.1 });
+        ids.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+    } }"
+    class="public-header fixed top-0 z-50 w-full transition-colors duration-300 ease-out"
+    :class="scrolled ? 'header-scrolled' : 'header-hero'"
+    @keydown.escape="menuOpen = false"
+>
+    <div class="public-header__inner mx-auto flex min-h-[4.25rem] w-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
 
-                <nav aria-label="Navigasi utama" class="public-nav-desktop hidden items-center gap-1 lg:flex">
-                    <a href="{{ route('landing') }}" @class(['rounded-full px-3 py-2 text-sm font-medium transition hover:bg-parkGreen-50 hover:text-white', 'bg-cream-50 text-cream-900' => request()->routeIs('landing')]) @if (request()->routeIs('landing')) aria-current="page" @endif>Beranda</a>
-                    <a href="{{ route('landing') }}#katalog" class="rounded-full px-3 py-2 text-sm font-medium text-white transition hover:bg-parkGreen-50 hover:text-white">Tiket</a>
-                    <a href="{{ route('landing') }}#rombongan" class="rounded-full px-3 py-2 text-sm font-medium text-white transition hover:bg-parkGreen-50 hover:text-white">Rombongan</a>
-                    <a href="{{ route('landing') }}#fasilitas" class="rounded-full px-3 py-2 text-sm font-medium text-white transition hover:bg-parkGreen-50 hover:text-white">Fasilitas</a>
-                    <a href="{{ route('landing') }}#faq" class="rounded-full px-3 py-2 text-sm font-medium text-white transition hover:bg-parkGreen-50 hover:text-white">FAQ</a>
+        <!-- Brand -->
+        <a href="{{ route('landing') }}" class="public-brand flex shrink-0 items-center gap-2.5 text-decoration-none"
+           :class="scrolled ? 'text-brand-black' : 'text-brand-white'">
+            <img src="{{ asset('images/tha-nice-park.jpg') }}" alt="" class="public-brand__logo h-10 w-10 rounded-full bg-white object-contain ring-1 ring-brand-gray/30">
+            <span class="flex flex-col leading-none">
+                <span class="text-base font-bold tracking-tight" :class="scrolled ? 'text-brand-black' : 'text-brand-white'">The Nice Park</span>
+                <span class="mt-1 text-[11px] font-medium" :class="scrolled ? 'text-brand-navy-700' : 'text-brand-gray-300'">Rumpin &middot; Bogor</span>
+            </span>
+        </a>
 
-                    <span class="mx-2 h-5 w-px bg-park-600" aria-hidden="true"></span>
+        <!-- Desktop Nav -->
+        <nav aria-label="Navigasi utama" class="public-nav-desktop hidden items-center gap-1 lg:flex">
+            <a href="{{ route('landing') }}"
+               class="rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200"
+               @click="activeSection = 'beranda'"
+               :class="scrolled
+                   ? (request()->routeIs('landing') ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:text-brand-navy-900 hover:bg-brand-navy-50')
+                   : (request()->routeIs('landing') ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:text-brand-gold hover:bg-brand-white/10')"
+               :aria-current="request()->routeIs('landing') ? 'page' : false">Beranda</a>
+            <a href="{{ route('landing') }}#katalog"
+               class="rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200"
+               @click="activeSection = 'katalog'"
+               :class="scrolled
+                   ? (activeSection === 'katalog' ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:text-brand-navy-900 hover:bg-brand-navy-50')
+                   : (activeSection === 'katalog' ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:text-brand-gold hover:bg-brand-white/10')"
+               :aria-current="activeSection === 'katalog' ? 'page' : false">Tiket</a>
+            <a href="{{ route('landing') }}#rombongan"
+               class="rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200"
+               @click="activeSection = 'rombongan'"
+               :class="scrolled
+                   ? (activeSection === 'rombongan' ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:text-brand-navy-900 hover:bg-brand-navy-50')
+                   : (activeSection === 'rombongan' ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:text-brand-gold hover:bg-brand-white/10')"
+               :aria-current="activeSection === 'rombongan' ? 'page' : false">Rombongan</a>
+            <a href="{{ route('landing') }}#fasilitas"
+               class="rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200"
+               @click="activeSection = 'fasilitas'"
+               :class="scrolled
+                   ? (activeSection === 'fasilitas' ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:text-brand-navy-900 hover:bg-brand-navy-50')
+                   : (activeSection === 'fasilitas' ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:text-brand-gold hover:bg-brand-white/10')"
+               :aria-current="activeSection === 'fasilitas' ? 'page' : false">Fasilitas</a>
+            <a href="{{ route('landing') }}#faq"
+               class="rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200"
+               @click="activeSection = 'faq'"
+               :class="scrolled
+                   ? (activeSection === 'faq' ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:text-brand-navy-900 hover:bg-brand-navy-50')
+                   : (activeSection === 'faq' ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:text-brand-gold hover:bg-brand-white/10')"
+               :aria-current="activeSection === 'faq' ? 'page' : false">FAQ</a>
 
-                    @auth
-                        @if (Auth::user()->isAdmin())
-                            <a href="{{ route('admin.dashboard') }}" @class(['rounded-full px-3 py-2 text-sm font-semibold transition hover:bg-parkGreen-50', 'bg-cream-50 text-cream-900' => request()->routeIs('admin.*'), 'text-white' => ! request()->routeIs('admin.*')]) @if (request()->routeIs('admin.*')) aria-current="page" @endif>Admin</a>
-                        @else
-                            <a href="{{ route('user.orders') }}" @class(['rounded-full px-3 py-2 text-sm font-medium transition hover:bg-parkGreen-50 hover:text-white', 'bg-cream-50 text-cream-900' => request()->routeIs('riwayat.*') || request()->routeIs('user.*'), 'text-white' => ! (request()->routeIs('riwayat.*') || request()->routeIs('user.*'))]) @if (request()->routeIs('riwayat.*') || request()->routeIs('user.*')) aria-current="page" @endif>Pesanan saya</a>
-                            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="park-btn-lift ml-1 inline-flex items-center justify-center gap-2 rounded-full bg-cream-400 px-4 py-2 text-sm font-bold text-cream-900 transition hover:bg-cream-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-400 focus-visible:ring-offset-2">Pesan tiket</a>
-                            <div class="ml-1">
-                                <x-public-account-menu :user="Auth::user()" />
-                            </div>
-                        @endif
-                    @else
-                        <a href="{{ route('login') }}" class="rounded-full px-3 py-2 text-sm font-medium text-white transition hover:bg-parkGreen-50 hover:text-white">Masuk</a>
-                        <a href="{{ route('register') }}" class="park-btn-lift inline-flex items-center justify-center rounded-full bg-cream-500 px-4 py-2 text-sm font-bold text-cream-900 transition hover:bg-cream-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-400 focus-visible:ring-offset-2">Daftar</a>
-                    @endauth
-                </nav>
+            <span class="mx-2 h-5 w-px"
+                  :class="scrolled ? 'bg-brand-gray' : 'bg-brand-white/20'"
+                  aria-hidden="true"></span>
 
-                <div class="flex items-center gap-2 lg:hidden">
-                    @auth
-                        @if (! Auth::user()->isAdmin())
-                            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}" class="park-btn-lift inline-flex items-center justify-center rounded-full bg-cream-400 px-3.5 py-2 text-xs font-bold text-ink">Pesan</a>
-                        @endif
-                    @endauth
-                    <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cream-100 bg-white text-ink transition hover:bg-parkGreen-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-400" @click="menuOpen = ! menuOpen" :aria-expanded="menuOpen" :aria-label="menuOpen ? 'Tutup navigasi' : 'Buka navigasi'" aria-controls="site-navigation">
-                        <span class="sr-only" x-text="menuOpen ? 'Tutup navigasi' : 'Buka navigasi'">Buka navigasi</span>
-                        <svg x-show="!menuOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                        <svg x-cloak x-show="menuOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="m6 6 12 12M18 6 6 18"/></svg>
-                    </button>
-                </div>
-            </div>
+            @auth
+                @if (Auth::user()->isAdmin())
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200"
+                       :class="scrolled
+                           ? (request()->routeIs('admin.*') ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:text-brand-navy-900 hover:bg-brand-navy-50')
+                           : (request()->routeIs('admin.*') ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:text-brand-gold hover:bg-brand-white/10')"
+                       :aria-current="request()->routeIs('admin.*') ? 'page' : false">Admin</a>
+                @else
+                    <a href="{{ route('user.orders') }}"
+                       class="rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200"
+                       :class="scrolled
+                           ? (request()->routeIs('riwayat.*') || request()->routeIs('user.*') ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:text-brand-navy-900 hover:bg-brand-navy-50')
+                           : (request()->routeIs('riwayat.*') || request()->routeIs('user.*') ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:text-brand-gold hover:bg-brand-white/10')"
+                       :aria-current="request()->routeIs('riwayat.*') || request()->routeIs('user.*') ? 'page' : false">Pesanan saya</a>
+                    <div class="ml-2">
+                        <x-public-account-menu :user="Auth::user()" />
+                    </div>
+                @endif
+            @else
+                <a href="{{ route('login') }}"
+                   class="rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200"
+                   :class="scrolled
+                       ? 'border border-brand-navy text-brand-navy hover:bg-brand-navy-50 hover:text-brand-navy-900'
+                       : 'border border-white/20 text-white hover:bg-white/10 hover:text-brand-gold'"
+                >Masuk</a>
+                <a href="{{ route('register') }}" class="park-btn-lift inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold px-4 py-2 text-sm font-bold text-brand-navy transition hover:bg-brand-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2">Daftar</a>
+            @endauth
+        </nav>
 
-            <nav id="site-navigation" aria-label="Navigasi utama" x-cloak x-show="menuOpen" x-transition @click.away="menuOpen = false" class="public-nav border-t border-park-600 bg-park-500 px-4 pb-4 pt-3 lg:hidden">
-                <div class="flex flex-col gap-1">
-                    <a href="{{ route('landing') }}" class="rounded-xl px-3 py-2.5 text-sm font-medium text-white hover:bg-parkGreen-50">Beranda</a>
-                    <a href="{{ route('landing') }}#katalog" class="rounded-xl px-3 py-2.5 text-sm font-medium text-white hover:bg-parkGreen-50 hover:text-white">Tiket</a>
-                    <a href="{{ route('landing') }}#rombongan" class="rounded-xl px-3 py-2.5 text-sm font-medium text-white hover:bg-parkGreen-50 hover:text-white">Rombongan</a>
-                    <a href="{{ route('landing') }}#fasilitas" class="rounded-xl px-3 py-2.5 text-sm font-medium text-white hover:bg-parkGreen-50 hover:text-white">Fasilitas</a>
-                    <a href="{{ route('landing') }}#faq" class="rounded-xl px-3 py-2.5 text-sm font-medium text-white hover:bg-parkGreen-50 hover:text-white">FAQ</a>
-                </div>
+        <!-- Mobile toggle -->
+        <div class="flex items-center gap-2 lg:hidden">
+            @auth
+                @if (! Auth::user()->isAdmin())
+                    <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}"
+                       class="park-btn-lift inline-flex items-center justify-center rounded-full bg-brand-gold px-3.5 py-2 text-xs font-bold text-brand-navy transition hover:bg-brand-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2">Pesan</a>
+                @endif
+            @endauth
+            <button type="button"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand-gray/30 bg-brand-white/10 text-brand-white transition hover:bg-brand-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+                    :class="scrolled
+                        ? 'border-brand-gray text-brand-navy bg-brand-white hover:bg-brand-navy-50'
+                        : 'border-brand-gray/30 bg-brand-white/10 text-brand-white hover:bg-brand-white/20'"
+                    @click="menuOpen = ! menuOpen"
+                    :aria-expanded="menuOpen"
+                    :aria-label="menuOpen ? 'Tutup navigasi' : 'Buka navigasi'"
+                    aria-controls="site-navigation">
+                <span class="sr-only" x-text="menuOpen ? 'Tutup navigasi' : 'Buka navigasi'">Buka navigasi</span>
+                <svg x-show="!menuOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <svg x-cloak x-show="menuOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+        </div>
+    </div>
 
-                <div class="mt-3 border-t border-park-600 pt-3">
-                    @auth
-                        @if (Auth::user()->isAdmin())
-                            <a href="{{ route('admin.dashboard') }}" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-white hover:bg-parkGreen-50">Admin</a>
-                        @else
-                            <div class="mb-2 flex items-center gap-2.5 rounded-xl bg-park-50 px-3 py-2.5">
-                                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-park-400 text-xs font-bold uppercase text-park-900">{{ mb_substr(Auth::user()->nama, 0, 1) }}</span>
-                                <div class="min-w-0">
-                                    <p class="truncate text-sm font-semibold text-park-900">{{ Auth::user()->nama }}</p>
-                                    <p class="text-xs text-park-900">Akun pengunjung</p>
-                                </div>
-                            </div>
-                            <a href="{{ route('user.dashboard') }}" class="block rounded-xl px-3 py-2.5 text-sm text-white hover:bg-parkGreen-50 hover:text-white">Ringkasan akun</a>
-                            <a href="{{ route('user.booking') }}" class="block rounded-xl px-3 py-2.5 text-sm text-white hover:bg-parkGreen-50 hover:text-white">Pesan tiket</a>
-                            <a href="{{ route('user.orders') }}" class="block rounded-xl px-3 py-2.5 text-sm text-white hover:bg-parkGreen-50 hover:text-white">Pesanan saya</a>
-                            <a href="{{ route('profile.edit') }}" class="block rounded-xl px-3 py-2.5 text-sm text-white hover:bg-parkGreen-50 hover:text-white">Profil saya</a>
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button type="submit" class="mt-1 block w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium text-white hover:bg-parkGreen-50">Keluar</button>
-                            </form>
-                        @endif
-                    @else
-                        <div class="grid grid-cols-2 gap-2">
-                            <a href="{{ route('login') }}" class="park-btn-lift inline-flex items-center justify-center rounded-xl border border-park-300 px-4 py-2.5 text-sm font-semibold text-white hover:bg-parkGreen-50">Masuk</a>
-                            <a href="{{ route('register') }}" class="park-btn-lift inline-flex items-center justify-center rounded-xl bg-cream-500 px-4 py-2.5 text-sm font-semibold text-park-900 hover:bg-cream-600">Daftar</a>
+    <!-- Mobile Panel -->
+    <nav id="site-navigation" aria-label="Navigasi utama" x-cloak x-show="menuOpen" x-transition @click.away="menuOpen = false"
+         class="public-nav fixed inset-0 z-50 flex flex-col max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-b border-brand-gray/30 bg-brand-white py-4 px-4 lg:hidden"
+         :class="scrolled ? 'border-brand-gray text-brand-black' : 'border-brand-navy/20 bg-brand-navy text-brand-white'"
+    >
+        <div class="flex flex-col gap-1">
+            <a href="{{ route('landing') }}"
+               class="rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200 block"
+               @click="activeSection = 'beranda'; menuOpen = false"
+               :class="scrolled
+                   ? (request()->routeIs('landing') ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:bg-brand-navy-50 hover:text-brand-navy-900')
+                   : (request()->routeIs('landing') ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:bg-brand-navy/10 hover:text-brand-gold')"
+               :aria-current="request()->routeIs('landing') ? 'page' : false">Beranda</a>
+            <a href="{{ route('landing') }}#katalog"
+               class="rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200 block"
+               @click="activeSection = 'katalog'; menuOpen = false"
+               :class="scrolled
+                   ? (activeSection === 'katalog' ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:bg-brand-navy-50 hover:text-brand-navy-900')
+                   : (activeSection === 'katalog' ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:bg-brand-navy/10 hover:text-brand-gold')"
+               :aria-current="activeSection === 'katalog' ? 'page' : false" @click="menuOpen = false">Tiket</a>
+            <a href="{{ route('landing') }}#rombongan"
+               class="rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200 block"
+               @click="activeSection = 'rombongan'; menuOpen = false"
+               :class="scrolled
+                   ? (activeSection === 'rombongan' ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:bg-brand-navy-50 hover:text-brand-navy-900')
+                   : (activeSection === 'rombongan' ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:bg-brand-navy/10 hover:text-brand-gold')"
+               :aria-current="activeSection === 'rombongan' ? 'page' : false" @click="menuOpen = false">Rombongan</a>
+            <a href="{{ route('landing') }}#fasilitas"
+               class="rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200 block"
+               @click="activeSection = 'fasilitas'; menuOpen = false"
+               :class="scrolled
+                   ? (activeSection === 'fasilitas' ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:bg-brand-navy-50 hover:text-brand-navy-900')
+                   : (activeSection === 'fasilitas' ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:bg-brand-navy/10 hover:text-brand-gold')"
+               :aria-current="activeSection === 'fasilitas' ? 'page' : false" @click="menuOpen = false">Fasilitas</a>
+            <a href="{{ route('landing') }}#faq"
+               class="rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200 block"
+               @click="activeSection = 'faq'; menuOpen = false"
+               :class="scrolled
+                   ? (activeSection === 'faq' ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:bg-brand-navy-50 hover:text-brand-navy-900')
+                   : (activeSection === 'faq' ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:bg-brand-navy/10 hover:text-brand-gold')"
+               :aria-current="activeSection === 'faq' ? 'page' : false" @click="menuOpen = false">FAQ</a>
+        </div>
+
+        <div class="mt-3 border-t pt-3"
+             :class="scrolled ? 'border-brand-gray' : 'border-brand-navy/20'">
+            @auth
+                @if (Auth::user()->isAdmin())
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="block rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors duration-200"
+                       :class="scrolled
+                           ? (request()->routeIs('admin.*') ? 'bg-brand-navy-50 text-brand-navy-900 border-b-2 border-brand-gold' : 'text-brand-navy-600 hover:bg-brand-navy-50 hover:text-brand-navy-900')
+                           : (request()->routeIs('admin.*') ? 'bg-brand-white/10 text-brand-white border-b-2 border-brand-gold' : 'text-brand-white hover:bg-brand-navy/10 hover:text-brand-gold')"
+                       :aria-current="request()->routeIs('admin.*') ? 'page' : false" @click="menuOpen = false">Admin</a>
+                @else
+                    <div class="mb-2 flex items-center gap-2.5 rounded-xl bg-brand-navy-50 px-3 py-2.5"
+                         :class="scrolled ? 'bg-brand-gray-100' : 'bg-brand-navy-50'">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-gold text-xs font-bold uppercase text-brand-navy">{{ mb_substr(Auth::user()->nama, 0, 1) }}</span>
+                        <div class="min-w-0">
+                            <p class="truncate text-sm font-semibold" :class="scrolled ? 'text-brand-black' : 'text-brand-navy-900'">{{ Auth::user()->nama }}</p>
+                            <p class="text-xs" :class="scrolled ? 'text-brand-navy-500' : 'text-brand-gray-400'">Akun pengunjung</p>
                         </div>
-                    @endauth
+                    </div>
+                    <a href="{{ route('user.dashboard') }}" class="block rounded-xl px-3 py-2.5 text-sm transition-colors duration-200"
+                       :class="scrolled ? 'text-brand-navy-600 hover:bg-brand-navy-50 hover:text-brand-navy-900' : 'text-brand-white hover:bg-brand-navy/10 hover:text-brand-gold'" @click="menuOpen = false">Ringkasan akun</a>
+                    <a href="{{ route('user.booking') }}" class="block rounded-xl px-3 py-2.5 text-sm transition-colors duration-200"
+                       :class="scrolled ? 'text-brand-navy-600 hover:bg-brand-navy-50 hover:text-brand-navy-900' : 'text-brand-white hover:bg-brand-navy/10 hover:text-brand-gold'" @click="menuOpen = false">Pesan tiket</a>
+                    <a href="{{ route('user.orders') }}" class="block rounded-xl px-3 py-2.5 text-sm transition-colors duration-200"
+                       :class="scrolled ? 'text-brand-navy-600 hover:bg-brand-navy-50 hover:text-brand-navy-900' : 'text-brand-white hover:bg-brand-navy/10 hover:text-brand-gold'" @click="menuOpen = false">Pesanan saya</a>
+                    <a href="{{ route('profile.edit') }}" class="block rounded-xl px-3 py-2.5 text-sm transition-colors duration-200"
+                       :class="scrolled ? 'text-brand-navy-600 hover:bg-brand-navy-50 hover:text-brand-navy-900' : 'text-brand-white hover:bg-brand-navy/10 hover:text-brand-gold'" @click="menuOpen = false">Profil saya</a>
+                    <form method="POST" action="{{ route('logout') }}" @click="menuOpen = false">
+                        @csrf
+                        <button type="submit" class="mt-1 block w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors duration-200"
+                           :class="scrolled ? 'text-brand-navy-600 hover:bg-brand-navy-50 hover:text-brand-navy-900' : 'text-brand-white hover:bg-brand-navy/10 hover:text-brand-gold'">Keluar</button>
+                    </form>
+                @endif
+            @else
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="{{ route('login') }}"
+                       class="park-btn-lift inline-flex items-center justify-center rounded-xl border border-brand-navy px-4 py-2.5 text-sm font-semibold text-brand-navy transition hover:bg-brand-navy-50 hover:text-brand-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2">Masuk</a>
+                    <a href="{{ route('register') }}" class="park-btn-lift inline-flex items-center justify-center rounded-xl bg-brand-gold px-4 py-2.5 text-sm font-semibold text-brand-navy hover:bg-brand-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2">Daftar</a>
                 </div>
-            </nav>
-        </header>
+            @endauth
+        </div>
+
+        <div class="mt-4 flex items-center justify-center gap-2">
+            <a href="{{ route('pesan.kategori', ['kategori' => 'umum']) }}"
+               class="park-btn-lift inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold px-5 py-3 text-sm font-bold text-brand-navy transition hover:bg-brand-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2" @click="menuOpen = false">
+                Pesan tiket
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+        </div>
+    </nav>
+</header>
 
         <main id="main-content" class="page-enter delay-1">
             @if (session('message'))

@@ -4,34 +4,37 @@
 @section('page-title', 'Ubah Diskon')
 @section('page-description', 'Perbarui promo dan masa berlaku diskon.')
 @section('page-action')
-    <a href="{{ route('admin.diskon.index') }}" class="admin-heading-action">&larr; Kembali ke daftar diskon</a>
+    <a href="{{ route('admin.diskon.index') }}" class="admin-table-action">
+        &larr; Kembali ke daftar diskon
+        <svg class="h-3.5 w-3.5 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </a>
 @endsection
 
 @section('content')
-    <div class="py-8">
-        <div class="mx-auto max-w-3xl sm:px-6 lg:px-8">
+    <section aria-label="Ubah diskon">
+        <div class="admin-panel max-w-3xl mx-auto">
+            <div class="admin-panel-heading">
+                <div>
+                    <h2 class="text-lg font-semibold text-brand-black">Detail diskon</h2>
+                    <p class="mt-1 text-sm text-neutral-500">Perbarui paket sasaran, besaran potongan, atau masa berlaku promo.</p>
+                </div>
+            </div>
+
             <form method="POST" action="{{ route('admin.diskon.update', $diskon) }}">
                 @csrf
                 @method('put')
 
-                <div class="overflow-hidden rounded-2xl border border-park-200 bg-white shadow-sm">
-                    <div class="border-b border-park-200 px-6 py-5 sm:px-8">
-                        <h2 class="text-lg font-semibold text-ink-900">Detail diskon</h2>
-                        <p class="mt-1 text-sm text-ink-500">Perbarui paket sasaran, besaran potongan, atau masa berlaku promo.</p>
-                    </div>
+                <div class="px-0 py-0">
+                    @include('admin.diskon._form')
+                </div>
 
-                    <div class="px-6 py-6 sm:px-8">
-                        @include('admin.diskon._form')
-                    </div>
-
-                    <div class="flex items-center justify-end gap-3 border-t border-park-200 bg-park-50/70 px-6 py-4 sm:px-8">
-                        <a href="{{ route('admin.diskon.index') }}" class="park-btn-lift rounded-lg border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:bg-park-50">
-                            Batal
-                        </a>
-                        <x-primary-button>{{ __('Simpan perubahan') }}</x-primary-button>
-                    </div>
+                <div class="flex items-center justify-end gap-3 border-t border-neutral-200 bg-brand-navy-50 px-6 py-4 sm:px-8">
+                    <a href="{{ route('admin.diskon.index') }}" class="admin-btn-outline admin-btn-sm">
+                        Batal
+                    </a>
+                    <x-primary-button>{{ __('Simpan perubahan') }}</x-primary-button>
                 </div>
             </form>
         </div>
-    </div>
+    </section>
 @endsection

@@ -5,48 +5,59 @@
 @section('page-description', 'Tinjau data sekolah dan daftar peserta sebelum memutuskan pengajuan.')
 
 @section('content')
-    <div class="py-10">
-        <div class="mx-auto max-w-7xl space-y-4 px-4 sm:px-6 lg:px-8">
-            <p class="text-sm text-ink-600">Tinjau data sekolah dan daftar peserta sebelum memutuskan pengajuan.</p>
-            <div class="overflow-hidden rounded-lg bg-white shadow-sm">
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-park-200 text-sm">
-                        <thead class="bg-park-50 text-left text-ink-600">
-                            <tr>
-                                <th scope="col" class="px-4 py-3 font-medium">Sekolah</th>
-                                <th scope="col" class="px-4 py-3 font-medium">Penanggung jawab</th>
-                                <th scope="col" class="px-4 py-3 font-medium">Paket dan tanggal</th>
-                                <th scope="col" class="px-4 py-3 font-medium">Peserta</th>
-                                <th scope="col" class="px-4 py-3 font-medium">Diajukan</th>
-                                <th scope="col" class="px-4 py-3 font-medium"><span class="sr-only">Aksi</span></th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-park-100">
-                            @forelse ($pengajuan as $item)
-                                <tr>
-                                    <td class="px-4 py-3 font-medium text-ink-900">{{ $item->nama_sekolah }}</td>
-                                    <td class="px-4 py-3">
-                                        <div>{{ $item->penanggung_jawab }}</div>
-                                        <div class="text-xs text-ink-500">{{ $item->no_hp }}</div>
-                                    </td>
-                                    <td class="px-4 py-3">
-                                        <div>{{ $item->pesanan->tiketPaket->nama }}</div>
-                                        <div class="text-xs text-ink-500">{{ $item->pesanan->tanggal_kunjungan->format('d M Y') }}</div>
-                                    </td>
-                                    <td class="px-4 py-3">{{ $item->pesanan->jumlah_tiket }} orang</td>
-                                    <td class="px-4 py-3">{{ $item->created_at->format('d M Y') }}</td>
-                                    <td class="px-4 py-3 text-right">
-                                        <a href="{{ route('admin.pesanan.show', $item->pesanan) }}" class="park-action-link font-semibold text-park-700 hover:underline">Tinjau</a>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr><td colspan="6" class="px-4 py-8 text-center text-ink-500">Tidak ada pengajuan yang menunggu tinjauan.</td></tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+    <section aria-label="Pengajuan rombongan">
+        <div class="admin-panel">
+            <div class="admin-panel-heading">
+                <div>
+                    <h2>Pengajuan rombongan</h2>
+                    <p>Tinjau data sekolah dan daftar peserta sebelum memutuskan pengajuan.</p>
                 </div>
             </div>
-            {{ $pengajuan->links() }}
+            <div class="admin-table-wrap" role="region" aria-label="Daftar pengajuan rombongan">
+                <table class="admin-orders-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Sekolah</th>
+                            <th scope="col">Penanggung jawab</th>
+                            <th scope="col">Paket dan tanggal</th>
+                            <th scope="col" class="text-center">Peserta</th>
+                            <th scope="col" class="text-center">Diajukan</th>
+                            <th scope="col" class="text-right"><span class="sr-only">Aksi</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($pengajuan as $item)
+                            <tr>
+                                <td>
+                                    <span class="admin-order-name">{{ $item->nama_sekolah }}</span>
+                                </td>
+                                <td>
+                                    <div class="admin-order-name">{{ $item->penanggung_jawab }}</div>
+                                    <div class="admin-order-code">{{ $item->no_hp }}</div>
+                                </td>
+                                <td>
+                                    <div class="admin-order-name">{{ $item->pesanan->tiketPaket->nama }}</div>
+                                    <div class="admin-order-code">{{ $item->pesanan->tanggal_kunjungan->format('d M Y') }}</div>
+                                </td>
+                                <td class="text-center">{{ $item->pesanan->jumlah_tiket }} orang</td>
+                                <td class="text-center">{{ $item->created_at->format('d M Y') }}</td>
+                                <td class="text-right">
+                                    <a href="{{ route('admin.pesanan.show', $item->pesanan) }}" class="admin-table-action">
+                                        Tinjau
+                                        <svg class="h-3.5 w-3.5 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="6" class="admin-empty-row">Tidak ada pengajuan yang menunggu tinjauan.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-3 flex justify-end">
+                {{ $pengajuan->links() }}
+            </div>
         </div>
-    </div>
+    </section>
 @endsection

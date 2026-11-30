@@ -12,7 +12,7 @@
     <div class="grid gap-6 sm:grid-cols-2">
         <div>
             <x-input-label for="kategori" :value="__('Kategori')" />
-            <select id="kategori" name="kategori" class="mt-1 block w-full rounded-md border-ink-300 focus:border-park-500 focus:ring-park-500">
+            <select id="kategori" name="kategori" class="mt-1 block w-full rounded-md border-neutral-300 focus:border-brand-gold-600 focus:ring-brand-gold-600/20">
                 @foreach (\App\Models\TiketPaket::KATEGORI as $value => $label)
                     <option value="{{ $value }}" @selected(old('kategori', $tiket->kategori ?? \App\Models\TiketPaket::KATEGORI_UMUM) === $value)>
                         {{ $label }}
@@ -37,15 +37,15 @@
 
     <div>
         <x-input-label for="deskripsi" :value="__('Deskripsi')" />
-        <textarea id="deskripsi" name="deskripsi" rows="3" class="mt-1 block w-full rounded-md border-ink-300 focus:border-park-500 focus:ring-park-500">{{ old('deskripsi', $tiket->deskripsi) }}</textarea>
+        <textarea id="deskripsi" name="deskripsi" rows="3" class="mt-1 block w-full rounded-md border-neutral-300 focus:border-brand-gold-600 focus:ring-brand-gold-600/20">{{ old('deskripsi', $tiket->deskripsi) }}</textarea>
         <x-input-error class="mt-2" :messages="$errors->get('deskripsi')" />
     </div>
 
     <div>
         <x-input-label :value="__('Fasilitas')" />
-        <p class="mt-1 text-xs text-ink-500">
+        <p class="mt-1 text-xs text-neutral-500">
             Pilih fasilitas yang termasuk dalam paket.
-            <a href="{{ route('admin.fasilitas.index') }}" class="text-park-700 hover:underline">Kelola data fasilitas</a>.
+            <a href="{{ route('admin.fasilitas.index') }}" class="text-brand-navy-800 hover:underline">Kelola data fasilitas</a>.
         </p>
 
         @php
@@ -53,13 +53,13 @@
         @endphp
 
         @if ($semuaFasilitas->isEmpty())
-            <p class="mt-2 text-sm text-ink-500">Belum ada data fasilitas. Tambahkan terlebih dahulu melalui menu Fasilitas.</p>
+            <p class="mt-2 text-sm text-neutral-500">Belum ada data fasilitas. Tambahkan terlebih dahulu melalui menu Fasilitas.</p>
         @else
             <div class="mt-2 grid gap-2 sm:grid-cols-2">
                 @foreach ($semuaFasilitas as $item)
-                    <label class="inline-flex items-center gap-2 rounded-md border border-park-200 px-3 py-2">
-                        <input type="checkbox" name="fasilitas[]" value="{{ $item->id }}" @checked(in_array($item->id, $terpilih, true)) class="rounded border-ink-300 text-park-600 shadow-sm focus:ring-park-500">
-                        <span class="text-sm text-ink-700">{{ $item->nama }}</span>
+                    <label class="inline-flex items-center gap-2 rounded-md border border-neutral-200 px-3 py-2">
+                        <input type="checkbox" name="fasilitas[]" value="{{ $item->id }}" @checked(in_array($item->id, $terpilih, true)) class="rounded border-neutral-300 text-brand-navy-800 shadow-sm focus:ring-brand-gold-600">
+                        <span class="text-sm text-brand-navy-800">{{ $item->nama }}</span>
                     </label>
                 @endforeach
             </div>
@@ -72,8 +72,8 @@
     <div>
         <input type="hidden" name="status_aktif" value="0">
         <label class="inline-flex items-center gap-2">
-            <input type="checkbox" name="status_aktif" value="1" @checked($isAktif) class="rounded border-ink-300 text-park-600 shadow-sm focus:ring-park-500">
-            <span class="text-sm text-ink-700">{{ __('Aktif') }}</span>
+            <input type="checkbox" name="status_aktif" value="1" @checked($isAktif) class="rounded border-neutral-300 text-brand-navy-800 shadow-sm focus:ring-brand-gold-600">
+            <span class="text-sm text-brand-navy-800">{{ __('Aktif') }}</span>
         </label>
         <x-input-error class="mt-2" :messages="$errors->get('status_aktif')" />
     </div>

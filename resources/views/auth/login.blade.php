@@ -27,16 +27,16 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <label for="remember_me" class="inline-flex items-center gap-2 text-sm text-parkText-500">
-                <input id="remember_me" type="checkbox" class="rounded border-park-400 text-park-600 shadow-sm focus:ring-park-500" name="remember">
+            <label for="remember_me" class="inline-flex items-center gap-2 text-sm text-brand-gray-500">
+                <input id="remember_me" type="checkbox" class="rounded border-brand-gray-400 text-brand-navy-600 shadow-sm focus:ring-brand-gold-500" name="remember">
                 Ingat saya
             </label>
             @if (Route::has('password.request'))
-                <a class="text-sm font-medium text-parkText-500 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-park-500" href="{{ route('password.request') }}">Lupa kata sandi?</a>
+                <a class="text-sm font-medium text-brand-gray-500 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500" href="{{ route('password.request') }}">Lupa kata sandi?</a>
             @endif
         </div>
 
-        <x-primary-button class="w-full justify-center rounded-lg bg-park-600 px-4 py-3 text-sm font-semibold text-parkText-500 hover:bg-park-700 focus:ring-park-500">
+        <x-primary-button class="w-full justify-center rounded-lg bg-brand-gold-600 px-4 py-3 text-sm font-semibold text-brand-navy hover:bg-brand-gold-700 focus:ring-brand-gold-500">
             Masuk
         </x-primary-button>
     </form>

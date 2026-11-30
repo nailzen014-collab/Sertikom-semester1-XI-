@@ -118,11 +118,91 @@ Logika bisnis di Service, bukan Blade.
 ## PRIORITAS 3 (Dokumen & Proses)
 - README.md: cara jalankan (baris 77-117), tabel rute, Midtrans & testing.
 - Dokumen: Analisis_Kebutuhan_Backlog, PRD, SDLC, user_flow_jelas.png, plans/.
-- User flow: user_flow_jelas.png. ERD: belum ada file khusus (gambar dari relasi model). Matriks hak akses: user.php vs admin.php.
+- User flow & ERD: `User_flow-ERD.md` (dua alur: paket umum dan paket rombongan, lengkap dengan skema database, entitas, atribut, kunci, dan relasi)
 - Dua kategori tiket: TiketPaket::KATEGORI umum vs rombongan (TiketPaket.php:14-21). Alasan: umum langsung bayar; rombongan >10 butuh persetujuan + daftar peserta.
 - Riwayat commit: git log --oneline.
 - Laporan pengujian: Pest (tests/Feature: Sprint1Test, Sprint2Test, UserAreaTest, BacklogFiturLanjutanTest, AdminDashboardTest, Auth). `vendor/bin/pest`.
-
 ## Dua catatan kejujuran teknis (antisipasi penguji)
+
 1. Webhook memverifikasi signature yang mencakup gross_amount, tapi belum membandingkan eksplisit dengan pesanan.total_bayar.
 2. destroy() produk masih hard-delete, dijaga FK restrictOnDelete; praktik nonaktif via status_aktif yang dianjurkan.
+
+---
+
+## PRIORITAS 4 — Perubahan Warna (Palet Baru)
+
+### Latar Belakang
+Palet lama menggunakan hijau (`park`, `parkGreen`, `parkHover`, `parkText`) dengan nilai:
+- park (#2A7C13), parkGreen (#76C457), parkHover (#FFF8CF), parkText (#FBE6C2)
+
+Diganti menjadi palet baru berdasarkan input pengguna:
+- **Wine** (`#6C151E`, RGB 108,21,30) → ~60% penggunaan, primer: background, header, tombol utama
+- **Deepsea** (`#0F3D3A`, RGB 15,61,58) → ~30% penggunaan, sekunder: aksen, tombol sekunder
+- **Peach** (`#F5DABF`, RGB 245,218,191) → ~10% penggunaan, highlight: hover, garis, teks terang
+
+### File yang diubah
+
+#### tailwind.config.js
+- `park-*` → nilai Wine (`#6C151E` base, 50-900)
+- `parkGreen-*` → nilai Deepsea (`#0F3D3A` base, 50-900)
+- `parkHover-*` → nilai Peach (`#F5DABF` base, 50-900)
+- `parkText-*` → nilai Peach (`#F5DABF` base, 50-900)
+- Warna baru `wine-*`, `deepsea-*`, `peach-*` juga ditambahkan sebagai utilitas tambahan (tidak mengganti apa pun)
+- Semua class Tailwind yang sudah ada di Blade (`bg-park-500`, `text-parkGreen-600`, `border-park-200`, `hover:bg-parkHover-100`, dst.) otomatis menggunakan warna baru tanpa edit per file
+
+#### resources/css/app.css
+- `--cream-*` → diisi nilai Wine
+- `--green-*` → diisi nilai Deepsea
+- `--bordo-*` → diisi nilai Peach
+- Shadow RGB: hijau (42 124 19) → Wine (108 21 30)
+- Semantic aliases (`--color-btn-primary-bg`, `--color-input-border`, dst.) menyesuaikan
+
+#### resources/views/layouts/public.blade.php (Navbar Landing)
+- Header desktop: `bg-park-500` (maroon pekat, solid), `border-park-600`, teks `text-white`
+- Nav mobile: `bg-park-500`, teks `text-white`, hover `bg-parkGreen-50`
+- Logo: `text-white`, `ring-park-600`
+- Login/Register mobile: `text-white` / `text-park-900`
+- Active state: `bg-cream-50` + `text-cream-900` pada background maroon
+
+#### resources/views/components/public-account-menu.blade.php (Dropdown User)
+- Profil saya: `text-cream-700` (dark wine, bukan cream/peach)
+- Keluar: `text-cream-700` hover `text-cream-900`, `hover:bg-ink-50`
+
+#### resources/views/user/dashboard.blade.php
+- Background halaman (`user-portal`): diubah dari `--green-100` (hijau muda) → `#ffffff` (putih)
+- Tiga kartu summary: masing-masing highlight background berbeda
+  - Total pesanan: `bg-cream-50` (wine muda), border `cream-500`, angka `cream-700`
+  - Perlu ditindaklanjuti: `bg-green-50` (deepsea muda), border `green-600`, angka `green-700`
+  - E-tiket terbit: `bg-bordo-50` (peach muda), border `bordo-500`, angka `bordo-700`
+- Checkout section: `bg-white` / `border-ink-200`, bukan hijau
+- Indikator langkah checkout: `ink` / `parkHover` / `bg-ink`, bukan hijau
+- Tombol submit: `bg-ink-700` (dark), bukan `bg-park-500` (wine)
+- Radio paket dipilih: `border-ink-500` / `bg-ink-500`, bukan `parkGreen`
+- Badge "Umum": `bg-ink-100`, bukan `bg-park-100`
+
+#### Semua Blade Views (seluruh halaman)
+- `text-gray-*`, `bg-gray-*`, `border-gray-*`, `divide-gray-*` → `text-ink-*`, `bg-ink-*`, `border-ink-*`, `divide-ink-*`
+- `text-juniper-*`, `bg-juniper-*`, `border-juniper-*` → `text-park-*`, `bg-park-*`, `border-park-*` (otomatis wine via tailwind config)
+- `text-sky-*`, `bg-sky-*`, `border-sky-*` → `text-parkGreen-*`, `bg-parkGreen-*`, `border-parkGreen-*` (otomatis deepsea via tailwind config)
+- `text-neutral-*`, `bg-neutral-*`, `border-neutral-*` → `text-ink-*`, `bg-ink-*`, `border-ink-*`
+- `text-toffee-*`, `bg-toffee-*`, `border-toffee-*` → `text-parkHover-*`, `bg-parkHover-*`, `border-parkHover-*` (otomatis peach via tailwind config)
+- `text-indigo-*`, `bg-indigo-*`, `border-indigo-*` → `text-park-*`, `bg-park-*`, `border-park-*`
+- `text-amber-*`, `bg-amber-*`, `border-amber-*` → `text-park-*`, `bg-park-*`, `border-park-*`
+- `text-emerald-*`, `bg-emerald-*`, `border-emerald-*` → `text-parkGreen-*`, `bg-parkGreen-*`, `border-parkGreen-*`
+- `text-alabaster-*`, `bg-alabaster-*`, `border-alabaster-*` → `text-parkText-*`, `bg-parkText-*`, `border-parkText-*`
+- `text-gold-*`, `bg-gold-*`, `border-gold-*` → `text-parkHover-*`, `bg-parkHover-*`, `border-parkHover-*`
+- Warna merah (`rose`, `red`) dipertahankan untuk status error/danger (ditolak, gagal, delete)
+
+### Komponen UI yang diubah
+- `primary-button`, `secondary-button`, `text-input`, `status-badge`, `nav-link`, `responsive-nav-link`, `admin-activity-list`, `dropdown-link`, `input-label`, `modal`, `public-account-menu`
+- Layouts: `public.blade.php` (header + footer), `navigation.blade.php`, `admin-dashboard.blade.php`, `auth-session-status.blade.php`
+- Admin views: `tiket-paket/*`, `fasilitas/*`, `diskon/*`, `pesanan/*`, `pengajuan/*`, `kelola-admin/*`, `tiket/validasi.blade.php`
+- User views: `dashboard.blade.php`, `orders/show.blade.php`
+- Auth views: `login`, `register`, `forgot-password`, `verify-email`, `confirm-password`
+- Publik: `landing.blade.php`, `tiket/show.blade.php`, `katalog/show.blade.php`, `pembayaran/show.blade.php`, `pesan/*`, `riwayat/*`, `fasilitas/show.blade.php`, `demo-payment.blade.php`, `dashboard.blade.php`
+- Profile: `update-password-form`, `delete-user-form`, `update-profile-information-form`
+
+### Verifikasi
+- `vendor/bin/pint --dirty --format agent`: lolos
+- `npm run build`: berhasil
+- `php artisan test --compact`: 97 tes lolos

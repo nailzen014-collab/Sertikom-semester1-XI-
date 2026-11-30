@@ -12,8 +12,8 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-4">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-gray-200 text-sm">
-                        <thead class="bg-gray-50 text-left text-gray-500">
+                    <table class="min-w-full divide-y divide-park-200 text-sm">
+                        <thead class="bg-park-50 text-left text-ink-500">
                             <tr>
                                 <th class="px-4 py-3 font-medium">Nama</th>
                                 <th class="px-4 py-3 font-medium">Deskripsi</th>
@@ -21,16 +21,16 @@
                                 <th class="px-4 py-3 font-medium text-right">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-100">
+                        <tbody class="divide-y divide-park-200">
                             @forelse ($fasilitas as $item)
                                 <tr>
-                                    <td class="px-4 py-3 font-medium text-gray-900">{{ $item->nama }}</td>
-                                    <td class="px-4 py-3 text-gray-600">{{ $item->deskripsi ?: '-' }}</td>
+                                    <td class="px-4 py-3 font-medium text-ink-900">{{ $item->nama }}</td>
+                                    <td class="px-4 py-3 text-ink-600">{{ $item->deskripsi ?: '-' }}</td>
                                     <td class="px-4 py-3">
-                                        <span class="rounded-full bg-juniper-50 text-juniper-700 px-2 py-1 text-xs">{{ $item->tiket_paket_count }} paket</span>
+                                        <span class="rounded-full bg-park-50 text-park-700 px-2 py-1 text-xs">{{ $item->tiket_paket_count }} paket</span>
                                     </td>
                                     <td class="px-4 py-3 text-right whitespace-nowrap">
-                                        <a href="{{ route('admin.fasilitas.edit', $item) }}" class="park-action-link text-juniper-700 hover:underline">Ubah</a>
+                                        <a href="{{ route('admin.fasilitas.edit', $item) }}" class="park-action-link text-park-700 hover:underline">Ubah</a>
                                         <form method="POST" action="{{ route('admin.fasilitas.destroy', $item) }}" class="inline swal-confirm" data-confirm-message="Hapus fasilitas {{ $item->nama }}? Tindakan ini tidak dapat dibatalkan." data-confirm-btn="Ya, Hapus" data-confirm-danger="true">
                                             @csrf
                                             @method('delete')
@@ -40,7 +40,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="px-4 py-6 text-center text-gray-500">Belum ada data fasilitas.</td>
+                                    <td colspan="4" class="px-4 py-6 text-center text-ink-500">Belum ada data fasilitas.</td>
                                 </tr>
                             @endforelse
                         </tbody>

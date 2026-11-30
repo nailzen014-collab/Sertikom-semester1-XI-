@@ -14,18 +14,18 @@
                 @csrf
                 @method('put')
 
-                <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-                    <div class="border-b border-gray-100 px-6 py-5 sm:px-8">
-                        <h2 class="text-lg font-semibold text-gray-900">Detail fasilitas</h2>
-                        <p class="mt-1 text-sm text-gray-500">Perubahan nama akan ikut tampil pada semua paket yang memakainya.</p>
+                <div class="overflow-hidden rounded-2xl border border-park-200 bg-white shadow-sm">
+                    <div class="border-b border-park-200 px-6 py-5 sm:px-8">
+                        <h2 class="text-lg font-semibold text-ink-900">Detail fasilitas</h2>
+                        <p class="mt-1 text-sm text-ink-500">Perubahan nama akan ikut tampil pada semua paket yang memakainya.</p>
                     </div>
 
                     <div class="px-6 py-6 sm:px-8">
                         @include('admin.fasilitas._form')
                     </div>
 
-                    <div class="flex items-center justify-end gap-3 border-t border-gray-100 bg-gray-50/70 px-6 py-4 sm:px-8">
-                        <a href="{{ route('admin.fasilitas.index') }}" class="park-btn-lift rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50">
+                    <div class="flex items-center justify-end gap-3 border-t border-park-200 bg-park-50/70 px-6 py-4 sm:px-8">
+                        <a href="{{ route('admin.fasilitas.index') }}" class="park-btn-lift rounded-lg border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:bg-park-50">
                             Batal
                         </a>
                         <x-primary-button>{{ __('Simpan perubahan') }}</x-primary-button>

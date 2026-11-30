@@ -37,6 +37,6 @@
     </div>
 
     @if ($sedangDiubah)
-        <p class="text-xs text-gray-500">Kosongkan kata sandi jika tidak ingin mengubahnya.</p>
+        <p class="text-xs text-ink-500">Kosongkan kata sandi jika tidak ingin mengubahnya.</p>
     @endif
 </div>

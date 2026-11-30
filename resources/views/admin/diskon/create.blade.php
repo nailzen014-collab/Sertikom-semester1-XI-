@@ -13,18 +13,18 @@
             <form method="POST" action="{{ route('admin.diskon.store') }}">
                 @csrf
 
-                <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-                    <div class="border-b border-gray-100 px-6 py-5 sm:px-8">
-                        <h2 class="text-lg font-semibold text-gray-900">Detail diskon</h2>
-                        <p class="mt-1 text-sm text-gray-500">Lengkapi nama, paket sasaran, besaran potongan, dan masa berlaku promo.</p>
+                <div class="overflow-hidden rounded-2xl border border-park-200 bg-white shadow-sm">
+                    <div class="border-b border-park-200 px-6 py-5 sm:px-8">
+                        <h2 class="text-lg font-semibold text-ink-900">Detail diskon</h2>
+                        <p class="mt-1 text-sm text-ink-500">Lengkapi nama, paket sasaran, besaran potongan, dan masa berlaku promo.</p>
                     </div>
 
                     <div class="px-6 py-6 sm:px-8">
                         @include('admin.diskon._form')
                     </div>
 
-                    <div class="flex items-center justify-end gap-3 border-t border-gray-100 bg-gray-50/70 px-6 py-4 sm:px-8">
-                        <a href="{{ route('admin.diskon.index') }}" class="park-btn-lift rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50">
+                    <div class="flex items-center justify-end gap-3 border-t border-park-200 bg-park-50/70 px-6 py-4 sm:px-8">
+                        <a href="{{ route('admin.diskon.index') }}" class="park-btn-lift rounded-lg border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:bg-park-50">
                             Batal
                         </a>
                         <x-primary-button>{{ __('Simpan diskon') }}</x-primary-button>

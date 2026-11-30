@@ -12,8 +12,8 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-gray-200 text-sm">
-                        <thead class="bg-gray-50 text-left text-gray-500">
+                    <table class="min-w-full divide-y divide-park-200 text-sm">
+                        <thead class="bg-park-50 text-left text-ink-500">
                             <tr>
                                 <th class="px-4 py-3 font-medium">Nama</th>
                                 <th class="px-4 py-3 font-medium">Email</th>
@@ -22,17 +22,17 @@
                                 <th class="px-4 py-3 font-medium text-right">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-100">
+                        <tbody class="divide-y divide-park-100">
                             @forelse ($admin as $item)
                                 <tr>
-                                    <td class="px-4 py-3 font-medium text-gray-900">{{ $item->nama }}</td>
+                                    <td class="px-4 py-3 font-medium text-ink-900">{{ $item->nama }}</td>
                                     <td class="px-4 py-3">{{ $item->email }}</td>
                                     <td class="px-4 py-3">{{ $item->no_hp ?: '-' }}</td>
                                     <td class="px-4 py-3">
-                                        <span class="rounded-full bg-juniper-50 text-juniper-700 px-2 py-1 text-xs">{{ $item->labelRole() }}</span>
+                                        <span class="rounded-full bg-park-50 text-park-700 px-2 py-1 text-xs">{{ $item->labelRole() }}</span>
                                     </td>
                                     <td class="px-4 py-3 text-right whitespace-nowrap">
-                                        <a href="{{ route('admin.kelola-admin.edit', $item) }}" class="park-action-link text-juniper-700 hover:underline">Ubah</a>
+                                        <a href="{{ route('admin.kelola-admin.edit', $item) }}" class="park-action-link text-park-700 hover:underline">Ubah</a>
                                         <form method="POST" action="{{ route('admin.kelola-admin.destroy', $item) }}" class="inline swal-confirm" data-confirm-message="Hapus akun admin {{ $item->nama }}? Tindakan ini tidak dapat dibatalkan." data-confirm-btn="Ya, Hapus" data-confirm-danger="true">
                                             @csrf
                                             @method('delete')
@@ -42,7 +42,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="px-4 py-6 text-center text-gray-500">Belum ada akun admin biasa.</td>
+                                    <td colspan="5" class="px-4 py-6 text-center text-ink-500">Belum ada akun admin biasa.</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -54,8 +54,8 @@
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                 <div class="mb-4">
-                    <h2 class="text-base font-semibold text-gray-900">Riwayat pengelolaan admin</h2>
-                    <p class="text-xs text-gray-500">Badge menunjukkan siapa yang menambah, mengubah, atau menghapus akun admin.</p>
+                    <h2 class="text-base font-semibold text-ink-900">Riwayat pengelolaan admin</h2>
+                    <p class="text-xs text-ink-500">Badge menunjukkan siapa yang menambah, mengubah, atau menghapus akun admin.</p>
                 </div>
                 <x-admin-activity-list :activities="$aktivitas" />
             </div>

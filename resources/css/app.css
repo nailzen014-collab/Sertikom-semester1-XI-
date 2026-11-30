@@ -4,98 +4,98 @@
 
 :root {
     /* ===== Core Brand Colors ===== */
-    /* MAIN (60%) - CREAM #F5DABF */
-    --cream-50: #fef9f0;
-    --cream-100: #fdf0e0;
-    --cream-200: #fae1c1;
-    --cream-300: #f7d2a2;
-    --cream-400: #f5c383;
-    --cream-500: #F5DABF;
-    --cream-600: #e6c4a6;
-    --cream-700: #d4a885;
-    --cream-800: #b88a65;
-    --cream-900: #96704f;
+    /* WINE PRIMARY - DARK RED #6C151E (~60%) */
+    --cream-50: #f7edee;
+    --cream-100: #eedbdd;
+    --cream-200: #e0b6bc;
+    --cream-300: #d2929b;
+    --cream-400: #c46d79;
+    --cream-500: #6C151E;
+    --cream-600: #571119;
+    --cream-700: #420d14;
+    --cream-800: #2d090f;
+    --cream-900: #180407;
 
-    /* SECONDARY (30%) - GREEN #0F3D3A */
-    --green-50: #e8f0ef;
-    --green-100: #d1e1e0;
-    --green-200: #a3c3c1;
-    --green-300: #75a5a2;
-    --green-400: #478783;
-    --green-500: #196966;
-    --green-600: #125250;
-    --green-700: #0F3D3A;
-    --green-800: #0c312f;
-    --green-900: #092523;
+    /* WINE SECONDARY - DARK TEAL #0F3D3A (~30%) */
+    --green-50: #eaf4f3;
+    --green-100: #d5e9e8;
+    --green-200: #bcdede;
+    --green-300: #a3c3c3;
+    --green-400: #89a8a9;
+    --green-500: #0F3D3A;
+    --green-600: #0c312e;
+    --green-700: #092523;
+    --green-800: #071917;
+    --green-900: #040e0c;
 
-    /* ACCENT (10%) - BORDO #6C151E */
-    --bordo-50: #fdf0f1;
-    --bordo-100: #fbe1e3;
-    --bordo-200: #f5c3c7;
-    --bordo-300: #eda5ab;
-    --bordo-400: #e27780;
-    --bordo-500: #d64a59;
-    --bordo-600: #a83a47;
-    --bordo-700: #6C151E;
-    --bordo-800: #561118;
-    --bordo-900: #430d13;
+    /* PEACH - LIGHT #F5DABF (~10%) */
+    --bordo-50: #fdf7f3;
+    --bordo-100: #fbecea;
+    --bordo-200: #f8dedc;
+    --bordo-300: #f5d3c8;
+    --bordo-400: #f2c8b4;
+    --bordo-500: #F5DABF;
+    --bordo-600: #d4bab9;
+    --bordo-700: #b39a94;
+    --bordo-800: #927a6f;
+    --bordo-900: #715a4a;
 
     /* ===== Semantic Color Aliases ===== */
     /* Backgrounds */
-    --color-bg-primary: var(--cream-50);      /* Main page background */
-    --color-bg-secondary: var(--cream-100);   /* Section backgrounds */
-    --color-color-bg-tertiary: var(--cream-200);    /* Card backgrounds */
-    --color-bg-inverse: var(--green-700);     /* Dark sections */
-    --color-bg-accent: var(--bordo-700);      /* Accent sections */
+    --color-bg-primary: var(--cream-50);
+    --color-bg-secondary: var(--cream-100);
+    --color-color-bg-tertiary: var(--cream-200);
+    --color-bg-inverse: var(--cream-900);
+    --color-bg-accent: var(--green-700);
 
     /* Text */
-    --color-text-primary: var(--green-900);   /* Main headings */
-    --color-text-secondary: var(--green-700); /* Body text */
-    --color-text-muted: var(--green-500);     /* Muted text */
-    --color-text-inverse: var(--cream-50);    /* Text on dark bg */
-    --color-text-accent: var(--bordo-700);    /* Accent text */
+    --color-text-primary: var(--green-900);
+    --color-text-secondary: var(--green-700);
+    --color-text-muted: var(--green-500);
+    --color-text-inverse: var(--bordo-500);
+    --color-text-accent: var(--green-700);
 
     /* Borders */
-    --color-border-light: var(--cream-300);
+    --color-border-light: var(--cream-200);
     --color-border-medium: var(--cream-400);
     --color-border-dark: var(--green-300);
-    --color-border-focus: var(--bordo-500);
+    --color-border-focus: var(--green-400);
 
     /* Interactive */
-    --color-btn-primary-bg: var(--green-700);
-    --color-btn-primary-hover: var(--green-800);
-    --color-btn-primary-text: var(--cream-50);
+    --color-btn-primary-bg: var(--cream-500);
+    --color-btn-primary-hover: var(--cream-600);
+    --color-btn-primary-text: var(--bordo-500);
     --color-btn-secondary-bg: transparent;
-    --color-btn-secondary-border: var(--green-700);
+    --color-btn-secondary-border: var(--green-400);
     --color-btn-secondary-text: var(--green-700);
     --color-btn-secondary-hover: var(--green-50);
-    --color-btn-accent-bg: var(--bordo-700);
-    --color-btn-accent-hover: var(--bordo-800);
-    --color-btn-accent-text: var(--cream-50);
+    --color-btn-accent-bg: var(--green-600);
+    --color-btn-accent-hover: var(--green-700);
+    --color-btn-accent-text: var(--bordo-500);
 
     /* Form */
-    --color-input-bg: var(--cream-50);
+    --color-input-bg: #ffffff;
     --color-input-border: var(--cream-400);
-    --color-input-focus-border: var(--bordo-500);
-    --color-input-focus-ring: var(--bordo-500);
+    --color-input-focus-border: var(--cream-500);
+    --color-input-focus-ring: var(--cream-500);
     --color-input-text: var(--green-900);
-    --color-input-placeholder: var(--green-400);
+    --color-input-placeholder: var(--green-500);
 
     /* States */
-    --color-success: var(--green-600);
-    --color-success-bg: var(--green-50);
-    --color-warning: var(--bordo-600);
+    --color-success: var(--cream-600);
+    --color-success-bg: var(--cream-50);
+    --color-warning: var(--bordo-800);
     --color-warning-bg: var(--bordo-50);
-    --color-error: var(--bordo-700);
+    --color-error: var(--bordo-800);
     --color-error-bg: var(--bordo-50);
-    --color-info: var(--green-500);
+    --color-info: var(--green-600);
     --color-info-bg: var(--green-50);
 
     /* Shadows */
-    --shadow-sm: 0 1px 2px 0 rgb(15 61 58 / 0.05);
-    --shadow-md: 0 4px 6px -1px rgb(15 61 58 / 0.1), 0 2px 4px -2px rgb(15 61 58 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(15 61 58 / 0.1), 0 4px 6px -4px rgb(15 61 58 / 0.1);
-    --shadow-xl: 0 20px 25px -5px rgb(15 61 58 / 0.1), 0 8px 10px -6px rgb(15 61 58 / 0.1);
+    --shadow-sm: 0 1px 2px 0 rgb(108 21 30 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(108 21 30 / 0.1), 0 2px 4px -2px rgb(108 21 30 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(108 21 30 / 0.1), 0 4px 6px -4px rgb(108 21 30 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(108 21 30 / 0.1), 0 8px 10px -6px rgb(108 21 30 / 0.1);
 
     /* Radius */
     --radius-sm: 0.375rem;
@@ -127,58 +127,58 @@
 @media (prefers-color-scheme: dark) {
     :root {
         /* Backgrounds */
-        --color-bg-primary: var(--green-900);
-        --color-bg-secondary: var(--green-800);
-        --color-bg-tertiary: var(--green-700);
+        --color-bg-primary: var(--cream-900);
+        --color-bg-secondary: var(--cream-800);
+        --color-bg-tertiary: var(--cream-700);
         --color-bg-inverse: var(--cream-50);
-        --color-bg-accent: var(--bordo-700);
+        --color-bg-accent: var(--green-700);
 
         /* Text */
-        --color-text-primary: var(--cream-50);
-        --color-text-secondary: var(--cream-100);
-        --color-text-muted: var(--cream-400);
-        --color-text-inverse: var(--green-900);
-        --color-text-accent: var(--bordo-300);
+        --color-text-primary: var(--cream-500);
+        --color-text-secondary: var(--bordo-300);
+        --color-text-muted: var(--cream-500);
+        --color-text-inverse: var(--cream-900);
+        --color-text-accent: var(--green-300);
 
         /* Borders */
-        --color-border-light: var(--green-700);
-        --color-border-medium: var(--green-600);
-        --color-border-dark: var(--green-400);
-        --color-border-focus: var(--bordo-400);
+        --color-border-light: var(--cream-700);
+        --color-border-medium: var(--cream-600);
+        --color-border-dark: var(--green-300);
+        --color-border-focus: var(--green-400);
 
         /* Buttons - Primary */
-        --color-btn-primary-bg: var(--green-600);
-        --color-btn-primary-hover: var(--green-500);
-        --color-btn-primary-text: var(--cream-50);
+        --color-btn-primary-bg: var(--cream-600);
+        --color-btn-primary-hover: var(--cream-500);
+--color-btn-primary-text: var(--bordo-500);
 
         /* Buttons - Secondary */
         --color-btn-secondary-bg: transparent;
         --color-btn-secondary-border: var(--green-400);
-        --color-btn-secondary-text: var(--cream-100);
-        --color-btn-secondary-hover: var(--green-800);
+        --color-btn-secondary-text: var(--bordo-300);
+        --color-btn-secondary-hover: var(--cream-800);
 
         /* Buttons - Accent */
-        --color-btn-accent-bg: var(--bordo-600);
-        --color-btn-accent-hover: var(--bordo-500);
-        --color-btn-accent-text: var(--cream-50);
+        --color-btn-accent-bg: var(--green-600);
+        --color-btn-accent-hover: var(--green-500);
+--color-btn-accent-text: var(--bordo-500);
 
         /* Form */
-        --color-input-bg: var(--green-800);
-        --color-input-border: var(--green-600);
-        --color-input-focus-border: var(--bordo-400);
-        --color-input-focus-ring: var(--bordo-400);
-        --color-input-text: var(--cream-50);
-        --color-input-placeholder: var(--cream-400);
+        --color-input-bg: var(--cream-800);
+        --color-input-border: var(--cream-600);
+        --color-input-focus-border: var(--green-400);
+        --color-input-focus-ring: var(--green-400);
+        --color-input-text: var(--cream-500);
+        --color-input-placeholder: var(--cream-500);
 
         /* States */
         --color-success: var(--green-400);
-        --color-success-bg: var(--green-900);
-        --color-warning: var(--bordo-400);
+        --color-success-bg: var(--cream-900);
+        --color-warning: var(--cream-400);
         --color-warning-bg: var(--bordo-900);
-        --color-error: var(--bordo-400);
+        --color-error: var(--cream-400);
         --color-error-bg: var(--bordo-900);
         --color-info: var(--green-400);
-        --color-info-bg: var(--green-900);
+        --color-info-bg: var(--cream-900);
 
         /* Shadows */
         --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
@@ -377,7 +377,7 @@ input, textarea, select {
 
 .badge-accent {
     background-color: var(--bordo-100);
-    color: var(--bordo-700);
+    color: var(--cream-700);
 }
 
 .badge-success {
@@ -521,7 +521,7 @@ input, textarea, select {
 }
 
 .park-hero__eyebrow {
-    color: var(--bordo-700);
+    color: var(--cream-700);
     font-size: .9rem;
     font-weight: 700;
 }
@@ -672,7 +672,7 @@ input, textarea, select {
 }
 
 .park-hero__arrow:hover {
-    border-color: var(--bordo-500);
+    border-color: var(--cream-500);
     background: var(--color-bg-secondary);
 }
 
@@ -688,7 +688,7 @@ input, textarea, select {
 }
 
 .park-hero__pause:hover {
-    border-color: var(--bordo-500);
+    border-color: var(--cream-500);
     background: var(--color-bg-secondary);
 }
 
@@ -1041,19 +1041,19 @@ a[role="button"]:active,
 }
 
 .auth-card input:not([type="checkbox"]):focus {
-    border-color: var(--bordo-500);
-    --tw-ring-color: var(--bordo-500);
+    border-color: var(--cream-500);
+    --tw-ring-color: var(--cream-500);
 }
 
 .auth-card button[type="submit"] {
     min-height: 2.85rem;
     border: 0;
     color: var(--green-900);
-    background: var(--bordo-600);
+    background: var(--cream-600);
 }
 
 .auth-card button[type="submit"]:hover {
-    background: var(--bordo-500);
+    background: var(--cream-700);
 }
 
 .auth-switch {
@@ -1132,13 +1132,13 @@ a[role="button"]:active,
 /* ===== User Portal ===== */
 .user-portal {
     min-height: 100svh;
-    background: var(--green-100);
-    color: var(--green-900);
+    background: #ffffff;
+    color: var(--ink-900);
 }
 
 .user-topbar {
-    background: var(--green-700);
-    color: var(--cream-50);
+    background: var(--cream-700);
+    color: var(--bordo-500);
 }
 
 .user-topbar-inner {
@@ -1156,7 +1156,7 @@ a[role="button"]:active,
     flex-shrink: 0;
     align-items: center;
     gap: .75rem;
-    color: var(--cream-50);
+    color: var(--bordo-500);
     font-weight: 700;
     text-decoration: none;
 }
@@ -1165,14 +1165,14 @@ a[role="button"]:active,
     width: 2.8rem;
     height: 2.8rem;
     border-radius: 9999px;
-    background: var(--cream-50);
+    background: var(--bordo-500);
     object-fit: contain;
 }
 
 .user-brand small {
     display: block;
     margin-top: .12rem;
-    color: var(--cream-300);
+    color: var(--bordo-300);
     font-size: .72rem;
     font-weight: 400;
 }
@@ -1187,8 +1187,9 @@ a[role="button"]:active,
 .user-nav a,
 .user-account button,
 .user-account-menu > summary {
-    color: var(--cream-200);
+    color: var(--bordo-200);
     font-size: .875rem;
+    text-decoration: none;
     text-decoration: none;
 }
 
@@ -1199,8 +1200,8 @@ a[role="button"]:active,
 
 .user-nav a:hover,
 .user-nav a.is-active {
-    border-color: var(--bordo-600);
-    color: var(--cream-50);
+    border-color: var(--cream-500);
+    color: var(--bordo-500);
 }
 
 .user-account {
@@ -1211,19 +1212,19 @@ a[role="button"]:active,
 .user-park-link {
     display: inline-flex;
     align-items: center;
-    border: 1px solid var(--green-400);
+    border: 1px solid var(--cream-400);
     border-radius: .45rem;
     padding: .5rem .75rem;
-    color: var(--cream-200);
+    color: var(--bordo-200);
     font-size: .875rem;
     text-decoration: none;
     white-space: nowrap;
 }
 
 .user-park-link:hover {
-    border-color: var(--bordo-500);
-    background: var(--green-800);
-    color: var(--cream-50);
+    border-color: var(--cream-500);
+    background: var(--cream-800);
+    color: var(--bordo-500);
 }
 
 .user-account-menu {
@@ -1234,7 +1235,7 @@ a[role="button"]:active,
     display: flex;
     align-items: center;
     gap: .5rem;
-    border: 1px solid var(--green-400);
+    border: 1px solid var(--cream-400);
     border-radius: .45rem;
     padding: .5rem .75rem;
     cursor: pointer;
@@ -1262,7 +1263,7 @@ a[role="button"]:active,
 
 .user-account-menu > summary:hover,
 .user-account-menu[open] > summary {
-    background: var(--green-800);
+    background: var(--cream-800);
 }
 
 .user-account-dropdown {
@@ -1274,9 +1275,9 @@ a[role="button"]:active,
     overflow: hidden;
     border: 1px solid var(--color-border-light);
     border-radius: .5rem;
-    background: var(--cream-50);
+    background: #ffffff;
     padding: .3rem;
-    box-shadow: 0 .75rem 1.75rem rgb(15 61 58 / 18%);
+    box-shadow: 0 .75rem 1.75rem rgb(108 21 30 / 18%);
 }
 
 .user-account-dropdown a,
@@ -1286,7 +1287,7 @@ a[role="button"]:active,
     border: 0;
     border-radius: .3rem;
     padding: .65rem .7rem;
-    color: var(--green-900);
+    color: var(--ink-900);
     font-size: .875rem;
     text-align: left;
     text-decoration: none;
@@ -1294,7 +1295,7 @@ a[role="button"]:active,
 
 .user-account-dropdown a:hover,
 .user-account-dropdown button:hover {
-    background: var(--green-100);
+    background: var(--cream-50);
 }
 
 /* Focus visible for user portal */
@@ -1330,12 +1331,12 @@ a[role="button"]:active,
     gap: 2rem;
     padding: clamp(1.5rem, 4vw, 2.5rem);
     border-radius: 1rem;
-    background: var(--green-700);
-    color: var(--cream-50);
+    background: var(--ink-100);
+    color: var(--ink-900);
 }
 
 .user-eyebrow {
-    color: var(--bordo-300);
+    color: var(--ink-600);
     font-size: .82rem;
     font-weight: 600;
 }
@@ -1346,27 +1347,28 @@ a[role="button"]:active,
     font-weight: 700;
     letter-spacing: -.035em;
     line-height: 1.15;
+    color: var(--ink-900);
 }
 
 .user-welcome > div > p:last-child {
     margin-top: .65rem;
-    color: var(--cream-200);
+    color: var(--ink-600);
     font-size: .95rem;
 }
 
 .user-primary-action {
     flex-shrink: 0;
     border-radius: .55rem;
-    background: var(--bordo-600);
+    background: var(--ink-700);
     padding: .85rem 1.15rem;
-    color: var(--cream-50);
+    color: var(--parkText-500);
     font-size: .9rem;
     font-weight: 700;
     text-decoration: none;
 }
 
 .user-primary-action:hover {
-    background: var(--bordo-500);
+    background: var(--ink-800);
 }
 
 .user-summary {
@@ -1383,13 +1385,50 @@ a[role="button"]:active,
     gap: .75rem;
     border: 1px solid var(--color-border-light);
     border-radius: 1rem;
-    background: var(--cream-50);
+    background: #ffffff;
     padding: 1.5rem;
 }
 
+.user-summary-card-pesanan {
+    border-color: var(--cream-500);
+    background: var(--cream-50);
+}
+
+.user-summary-card-pesanan .user-summary-label,
+.user-summary-card-pesanan .user-summary-note {
+    color: var(--ink-500);
+}
+
+.user-summary-card-pesanan strong {
+    color: var(--cream-700);
+}
+
 .user-summary-card-toffee {
-    border-color: var(--bordo-600);
-    background: var(--bordo-100);
+    border-color: var(--green-600);
+    background: var(--green-50);
+}
+
+.user-summary-card-toffee .user-summary-label,
+.user-summary-card-toffee .user-summary-note {
+    color: var(--ink-500);
+}
+
+.user-summary-card-toffee strong {
+    color: var(--green-700);
+}
+
+.user-summary-card-tiket {
+    border-color: var(--bordo-500);
+    background: var(--bordo-50);
+}
+
+.user-summary-card-tiket .user-summary-label,
+.user-summary-card-tiket .user-summary-note {
+    color: var(--ink-500);
+}
+
+.user-summary-card-tiket strong {
+    color: var(--bordo-700);
 }
 
 .user-summary-label {
@@ -1414,7 +1453,7 @@ a[role="button"]:active,
     overflow: hidden;
     border: 1px solid var(--color-border-light);
     border-radius: .85rem;
-    background: var(--cream-50);
+    background: #ffffff;
 }
 
 .user-section-heading {
@@ -1427,19 +1466,19 @@ a[role="button"]:active,
 }
 
 .user-section-heading h2 {
-    color: var(--green-700);
+    color: var(--ink-900);
     font-size: 1.1rem;
     font-weight: 700;
 }
 
 .user-section-heading p {
     margin-top: .25rem;
-    color: var(--color-text-muted);
+    color: var(--ink-500);
     font-size: .82rem;
 }
 
 .user-section-heading > a {
-    color: var(--bordo-700);
+    color: var(--cream-700);
     font-size: .85rem;
     font-weight: 600;
     text-decoration: underline;
@@ -1498,7 +1537,7 @@ a[role="button"]:active,
 
 .user-order-meta > span.bg-bordo-100 {
     background: var(--bordo-100);
-    color: var(--bordo-700);
+    color: var(--cream-700);
 }
 
 .user-order-meta > span.bg-green-700 {
@@ -1550,7 +1589,7 @@ a[role="button"]:active,
 }
 
 .user-notice-error {
-    border-color: var(--bordo-500);
+    border-color: var(--cream-500);
     background: var(--bordo-50);
     color: var(--bordo-800);
 }
@@ -1591,7 +1630,7 @@ a[role="button"]:active,
 }
 
 .user-order-summary:hover {
-    background: var(--green-50);
+    background: var(--ink-50);
 }
 
 .user-order-summary:focus-visible,
@@ -1600,7 +1639,7 @@ a[role="button"]:active,
 .user-booking button:focus-visible,
 .user-download-link:focus-visible,
 .user-pagination a:focus-visible {
-    outline: 3px solid var(--bordo-600);
+    outline: 3px solid var(--ink-500);
     outline-offset: 3px;
 }
 
@@ -1608,11 +1647,11 @@ a[role="button"]:active,
     display: inline-flex;
     align-items: center;
     gap: .4rem;
-    border: 1px solid var(--color-border-medium);
+    border: 1px solid var(--ink-200);
     border-radius: .5rem;
-    background: var(--cream-50);
+    background: var(--ink-50);
     padding: .35rem .85rem;
-    color: var(--green-900);
+    color: var(--ink-700);
     font-size: .82rem;
     font-weight: 600;
     text-decoration: none;
@@ -1621,13 +1660,13 @@ a[role="button"]:active,
 }
 
 .user-order-detail-btn:hover {
-    background: var(--color-border-light);
-    border-color: var(--green-700);
-    color: var(--green-700);
+    background: var(--ink-100);
+    border-color: var(--ink-500);
+    color: var(--ink-700);
 }
 
 .user-order-detail-btn:focus-visible {
-    outline: 3px solid var(--bordo-600);
+    outline: 3px solid var(--ink-500);
     outline-offset: 3px;
 }
 
@@ -1637,9 +1676,9 @@ a[role="button"]:active,
     height: 1.75rem;
     flex-shrink: 0;
     place-items: center;
-    border: 1px solid var(--color-border-medium);
+    border: 1px solid var(--ink-300);
     border-radius: 9999px;
-    color: var(--green-700);
+    color: var(--ink-700);
 }
 
 .user-order-toggle::before {
@@ -1682,7 +1721,7 @@ a[role="button"]:active,
     display: grid;
     gap: 1.25rem;
     border-top: 1px solid var(--color-border-light);
-    background: var(--cream-100);
+    background: #ffffff;
     padding: 1.25rem 1.5rem 1.5rem;
 }
 
@@ -1713,21 +1752,21 @@ a[role="button"]:active,
 }
 
 .user-inline-section h3 {
-    color: var(--green-700);
+    color: var(--ink-900);
     font-size: .95rem;
     font-weight: 700;
 }
 
 .user-admin-note {
-    border-left: 3px solid var(--bordo-600);
-    background: var(--bordo-100);
+    border-left: 3px solid var(--ink-500);
+    background: var(--ink-50);
     padding: .75rem .9rem;
-    color: var(--bordo-800);
+    color: var(--ink-700);
     font-size: .85rem;
 }
 
 .user-participant-list {
-    color: var(--green-900);
+    color: var(--ink-900);
     font-size: .85rem;
 }
 
@@ -1762,7 +1801,7 @@ a[role="button"]:active,
 }
 
 .user-order-total strong {
-    color: var(--green-700);
+    color: var(--ink-800);
     font-size: 1.2rem;
 }
 
@@ -1771,9 +1810,9 @@ a[role="button"]:active,
     align-items: center;
     justify-content: space-between;
     gap: 1.25rem;
-    border: 1px solid var(--bordo-500);
+    border: 1px solid var(--ink-300);
     border-radius: .75rem;
-    background: var(--bordo-50);
+    background: #ffffff;
     padding: 1rem;
 }
 
@@ -1814,7 +1853,7 @@ a[role="button"]:active,
 
 .user-download-link {
     flex-shrink: 0;
-    color: var(--bordo-700);
+    color: var(--cream-700);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: .2rem;
@@ -1913,7 +1952,7 @@ a[role="button"]:active,
 }
 
 .user-booking-form input:focus-visible {
-    outline: 2px solid var(--bordo-600);
+    outline: 2px solid var(--cream-600);
     outline-offset: 2px;
 }
 
@@ -1949,7 +1988,7 @@ a[role="button"]:active,
 
 .user-group-invite {
     display: block;
-    border-left: 4px solid var(--bordo-600);
+    border-left: 4px solid var(--cream-600);
     border-radius: .5rem;
     background: var(--bordo-100);
     padding: 1rem 1.1rem;
@@ -2003,7 +2042,7 @@ a[role="button"]:active,
 .user-group-invite p {
     max-width: 42rem;
     margin-top: .3rem;
-    color: var(--bordo-700);
+    color: var(--cream-700);
     font-size: .82rem;
     line-height: 1.5;
 }
@@ -2130,7 +2169,7 @@ a[role="button"]:active,
 .admin-dashboard {
     min-height: 100svh;
     background: var(--cream-50);
-    color: var(--green-900);
+    color: var(--ink-900);
 }
 
 .admin-shell {
@@ -2154,7 +2193,7 @@ a[role="button"]:active,
     display: flex;
     align-items: center;
     gap: .75rem;
-    color: var(--green-900);
+    color: var(--ink-900);
     font-weight: 700;
     font-size: 1.1rem;
     text-decoration: none;
@@ -2164,7 +2203,7 @@ a[role="button"]:active,
 }
 
 .admin-brand:hover {
-    background: var(--green-50);
+    background: var(--cream-50);
 }
 
 .admin-brand-logo {
@@ -2181,7 +2220,7 @@ a[role="button"]:active,
     gap: .75rem;
     padding: .75rem;
     border-radius: var(--radius-md);
-    background: var(--green-50);
+    background: var(--cream-50);
     margin-bottom: 1.5rem;
 }
 
@@ -2189,8 +2228,8 @@ a[role="button"]:active,
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 50%;
-    background: var(--green-700);
-    color: var(--cream-50);
+    background: var(--cream-700);
+    color: var(--bordo-500);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2201,7 +2240,7 @@ a[role="button"]:active,
 .admin-profile-name {
     display: block;
     font-weight: 600;
-    color: var(--green-900);
+    color: var(--ink-900);
 }
 
 .admin-profile-role {
@@ -2225,7 +2264,7 @@ a[role="button"]:active,
     gap: .75rem;
     padding: .7rem 1rem;
     border-radius: var(--radius-md);
-    color: var(--green-700);
+    color: var(--cream-700);
     font-size: .9rem;
     font-weight: 500;
     text-decoration: none;
@@ -2233,13 +2272,13 @@ a[role="button"]:active,
 }
 
 .admin-sidebar-nav a:hover {
-    background: var(--green-50);
-    color: var(--green-900);
+    background: var(--cream-50);
+    color: var(--ink-900);
 }
 
 .admin-sidebar-nav a.is-active {
-    background: var(--green-700);
-    color: var(--cream-50);
+    background: var(--cream-700);
+    color: var(--bordo-500);
 }
 
 .admin-sidebar-nav a.is-active .admin-nav-icon {
@@ -2250,7 +2289,7 @@ a[role="button"]:active,
     flex-shrink: 0;
     width: 1.25rem;
     height: 1.25rem;
-    stroke: var(--green-500);
+    stroke: var(--cream-500);
     transition: stroke var(--transition-fast);
 }
 
@@ -2267,7 +2306,7 @@ a[role="button"]:active,
     min-width: 1.25rem;
     height: 1.25rem;
     border-radius: 9999px;
-    background: var(--bordo-600);
+    background: var(--cream-600);
     color: white;
     font-size: .7rem;
     font-weight: 700;
@@ -2278,7 +2317,7 @@ a[role="button"]:active,
     padding: .75rem 1rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border-light);
-    color: var(--green-700);
+    color: var(--cream-700);
     font-size: .85rem;
     font-weight: 500;
     text-align: center;
@@ -2287,9 +2326,9 @@ a[role="button"]:active,
 }
 
 .admin-sidebar-home:hover {
-    background: var(--green-50);
-    border-color: var(--green-300);
-    color: var(--green-900);
+    background: var(--cream-50);
+    border-color: var(--cream-300);
+    color: var(--ink-900);
 }
 
 .admin-main {
@@ -2309,7 +2348,7 @@ a[role="button"]:active,
     padding: 1rem 1.5rem;
     border-bottom: 1px solid var(--color-border-light);
     background: white;
-    color: var(--green-900);
+    color: var(--ink-900);
 }
 
 .admin-mobile-menu {
@@ -2399,7 +2438,7 @@ a[role="button"]:active,
 }
 
 .admin-eyebrow {
-    color: var(--bordo-700);
+    color: var(--cream-700);
     font-size: .85rem;
     font-weight: 700;
     margin-bottom: .25rem;
@@ -2518,7 +2557,7 @@ a[role="button"]:active,
 }
 
 .admin-stat-trend.negative {
-    color: var(--bordo-600);
+    color: var(--cream-600);
 }
 
 /* Admin forms */
@@ -2548,14 +2587,14 @@ a[role="button"]:active,
 
 .admin-form-input:focus {
     outline: none;
-    border-color: var(--bordo-500);
+    border-color: var(--cream-500);
     box-shadow: 0 0 0 3px var(--bordo-100);
 }
 
 .admin-form-error {
     margin-top: .35rem;
     font-size: .8rem;
-    color: var(--bordo-700);
+    color: var(--cream-700);
 }
 
 .admin-form-actions {
@@ -2675,7 +2714,7 @@ a[role="button"]:active,
 }
 
 .admin-metric > span a {
-    color: var(--bordo-700);
+    color: var(--cream-700);
     font-weight: 600;
 }
 
@@ -2713,7 +2752,7 @@ a[role="button"]:active,
 }
 
 .admin-panel-heading > a {
-    color: var(--bordo-700);
+    color: var(--cream-700);
     font-size: .8rem;
     font-weight: 600;
     text-decoration: none;
@@ -3222,7 +3261,7 @@ a[role="button"]:active,
         height: .75rem;
         border-top: 1px solid var(--color-border-light);
         border-left: 1px solid var(--color-border-light);
-        background: var(--cream-50);
+background: var(--ink-50);
         content: "";
         transform: rotate(45deg);
     }
@@ -3234,7 +3273,7 @@ a[role="button"]:active,
     bottom: 4px;
     left: .7rem;
     height: 1px;
-    background: var(--bordo-600);
+    background: var(--cream-600);
     content: "";
     opacity: 0;
     transform: scaleX(0);
@@ -3253,7 +3292,7 @@ a[role="button"]:active,
 }
 
 .public-nav-link[aria-current="page"] {
-    border-bottom: 2px solid var(--bordo-600);
+    border-bottom: 2px solid var(--cream-600);
 }
 
 .public-nav-link:active,
@@ -3277,7 +3316,7 @@ a[role="button"]:active,
 .public-nav-link[aria-current="page"],
 .public-nav-link.is-current {
     background: var(--green-50);
-    border-bottom: 2px solid var(--bordo-600);
+    border-bottom: 2px solid var(--cream-600);
     color: var(--green-800);
 }
 
@@ -3287,7 +3326,7 @@ a[role="button"]:active,
     align-items: center;
     justify-content: center;
     border-radius: .5rem;
-    background: var(--bordo-600);
+    background: var(--cream-600);
     padding: .55rem 1rem;
     color: white;
     font-size: .9rem;
@@ -3296,18 +3335,18 @@ a[role="button"]:active,
 }
 
 .public-nav-cta:hover {
-    background: var(--bordo-700);
+    background: var(--cream-700);
     color: white;
 }
 
 .public-nav-cta:active {
-    background: var(--bordo-700);
+    background: var(--cream-700);
     transform: scale(.985);
     transition: transform 90ms var(--ease-out), color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .public-nav-cta[aria-current="page"] {
-    box-shadow: 0 0 0 2px var(--bordo-400);
+    box-shadow: 0 0 0 2px var(--cream-400);
 }
 
 .public-account-menu {
@@ -3466,7 +3505,7 @@ a[role="button"]:active,
 }
 
 [data-flash-error] {
-    background: var(--bordo-700);
+    background: var(--cream-700);
 }
 
 /* ===== Easing ===== */

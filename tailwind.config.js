@@ -12,48 +12,61 @@ export default {
     theme: {
         extend: {
             colors: {
-                // MAIN (60%) - CREAM #F5DABF - backgrounds, cards, large surfaces
-                cream: {
-                    50: '#fef9f0',
-                    100: '#fdf0e0',
-                    200: '#fae1c1',
-                    300: '#f7d2a2',
-                    400: '#f5c383',
-                    500: '#F5DABF',  // Base CREAM
-                    600: '#e6c4a6',
-                    700: '#d4a885',
-                    800: '#b88a65',
-                    900: '#96704f',
+                // WINE PRIMARY - DARK RED #6C151E - backgrounds, headers, navs (~60%)
+                park: {
+                    50: '#f7edee',
+                    100: '#eedbdd',
+                    200: '#e0b6bc',
+                    300: '#d2929b',
+                    400: '#c46d79',
+                    500: '#6C151E',  // Base WINE DARK RED
+                    600: '#571119',
+                    700: '#420d14',
+                    800: '#2d090f',
+                    900: '#180407',
                 },
-                // SECONDARY (30%) - GREEN #0F3D3A - primary actions, navigation, headings, buttons
-                green: {
-                    50: '#e8f0ef',
-                    100: '#d1e1e0',
-                    200: '#a3c3c1',
-                    300: '#75a5a2',
-                    400: '#478783',
-                    500: '#196966',
-                    600: '#125250',
-                    700: '#0F3D3A',  // Base GREEN
-                    800: '#0c312f',
-                    900: '#092523',
+                // WINE SECONDARY - DARK TEAL #0F3D3A - secondary actions, accents (~30%)
+                parkGreen: {
+                    50: '#eaf4f3',
+                    100: '#d5e9e8',
+                    200: '#bcdede',
+                    300: '#a3c3c3',
+                    400: '#89a8a9',
+                    500: '#0F3D3A',  // Base DEEPSEA DARK TEAL
+                    600: '#0c312e',
+                    700: '#092523',
+                    800: '#071917',
+                    900: '#040e0c',
                 },
-                // ACCENT (10%) - BORDO #6C151E - CTAs, highlights, focus rings, special elements
-                bordo: {
-                    50: '#fdf0f1',
-                    100: '#fbe1e3',
-                    200: '#f5c3c7',
-                    300: '#eda5ab',
-                    400: '#e27780',
-                    500: '#d64a59',
-                    600: '#a83a47',
-                    700: '#6C151E',  // Base BORDO
-                    800: '#561118',
-                    900: '#430d13',
+                // PEACH - LIGHT #F5DABF - hover states, highlight (~10%)
+                parkHover: {
+                    50: '#fdf7f3',
+                    100: '#fbecea',
+                    200: '#f8dedc',
+                    300: '#f5d3c8',
+                    400: '#f2c8b4',
+                    500: '#F5DABF',  // Base PEACH LIGHT
+                    600: '#d4bab9',
+                    700: '#b39a94',
+                    800: '#927a6f',
+                    900: '#715a4a',
                 },
-                // NEW PUBLIC UI - HYBRID LIGHT #FFFFFF + INK #03060B + SKY #38BDF8
+                // PEACH TEXT - LIGHT PEACH #F5DABF - text on dark backgrounds (readable)
+                parkText: {
+                    50: '#fdf7f3',
+                    100: '#fbecea',
+                    200: '#f8dedc',
+                    300: '#f5d3c8',
+                    400: '#f2c8b4',
+                    500: '#F5DABF',  // Base PEACH LIGHT
+                    600: '#d4bab9',
+                    700: '#b39a94',
+                    800: '#927a6f',
+                    900: '#715a4a',
+                },
+                // Supporting dark text for light backgrounds
                 ink: {
-                    DEFAULT: '#03060B',
+                    DEFAULT: '#1a1a1a',
                     50: '#f6f6f7',
                     100: '#e7e7e9',
                     200: '#d1d1d4',
@@ -66,30 +79,30 @@ export default {
                     900: '#03060B',
                     950: '#020408',
                 },
-                // Legacy aliases used by existing inner pages, remapped to the new palette.
+                // Legacy aliases kept for compatibility
                 juniper: {
-                    50: '#f6f6f7',
-                    100: '#e7e7e9',
-                    200: '#d1d1d4',
-                    300: '#b0b0b5',
-                    400: '#a3a3a3',
-                    500: '#737373',
-                    600: '#525252',
-                    700: '#2a2a2d',
-                    800: '#111114',
-                    900: '#03060B',
+                    50: '#f0f7ee',
+                    100: '#dcefd8',
+                    200: '#bce0b1',
+                    300: '#8ccc7f',
+                    400: '#5ab55d',
+                    500: '#2A7C13',
+                    600: '#22660f',
+                    700: '#1b4f0c',
+                    800: '#133a09',
+                    900: '#0c2506',
                 },
                 toffee: {
-                    50: '#f0f9ff',
-                    100: '#e0f2fe',
-                    200: '#bae6fd',
-                    300: '#7dd3fc',
-                    400: '#38BDF8',
-                    500: '#0ea5e9',
-                    600: '#0284c7',
-                    700: '#0369a1',
-                    800: '#075985',
-                    900: '#0c4a6e',
+                    50: '#f0f7ee',
+                    100: '#dcefd8',
+                    200: '#bce0b1',
+                    300: '#8ccc7f',
+                    400: '#5ab55d',
+                    500: '#2A7C13',
+                    600: '#22660f',
+                    700: '#1b4f0c',
+                    800: '#133a09',
+                    900: '#0c2506',
                 },
                 alabaster: {
                     50: '#ffffff',
@@ -102,6 +115,45 @@ export default {
                     700: '#525252',
                     800: '#404040',
                     900: '#262626',
+                },
+                // WINE - DARK RED #6C151E - prominent backgrounds/elements (~60% usage)
+                wine: {
+                    50: '#f7edee',
+                    100: '#eedbdd',
+                    200: '#e0b6bc',
+                    300: '#d2929b',
+                    400: '#c46d79',
+                    500: '#6C151E',  // Base WINE DARK RED
+                    600: '#571119',
+                    700: '#420d14',
+                    800: '#2d090f',
+                    900: '#180407',
+                },
+                // DEEPSEA - DARK TEAL #0F3D3A - secondary elements (~30% usage)
+                deepsea: {
+                    50: '#eaf4f3',
+                    100: '#d5e9e8',
+                    200: '#bcdede',
+                    300: '#a3c3c3',
+                    400: '#89a8a9',
+                    500: '#0F3D3A',  // Base DEEPSEA DARK TEAL
+                    600: '#0c312e',
+                    700: '#092523',
+                    800: '#071917',
+                    900: '#040e0c',
+                },
+                // PEACH - LIGHT #F5DABF - highlight text, hover, lines (~10% usage)
+                peach: {
+                    50: '#fdf7f3',
+                    100: '#fbecea',
+                    200: '#f8dedc',
+                    300: '#f5d3c8',
+                    400: '#f2c8b4',
+                    500: '#F5DABF',  // Base PEACH LIGHT
+                    600: '#d4bab9',
+                    700: '#b39a94',
+                    800: '#927a6f',
+                    900: '#715a4a',
                 },
             },
             fontFamily: {

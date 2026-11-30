@@ -6,30 +6,30 @@
 
 @section('content')
     <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-        <a href="{{ route('riwayat.show', $pesanan) }}" class="text-sm text-toffee-200 hover:text-toffee-100">
+        <a href="{{ route('riwayat.show', $pesanan) }}" class="text-sm text-parkHover-500 hover:text-parkHover-400">
             &larr; Kembali ke detail pesanan
         </a>
 
-        <div class="mt-5 rounded-lg border border-juniper-600 bg-juniper-800 p-6 sm:p-8">
-            <p class="text-sm text-alabaster-200">Pesanan {{ $pesanan->kode_pesanan }}</p>
-            <h1 class="mt-2 text-2xl font-bold text-alabaster-50">Selesaikan Pembayaran</h1>
+        <div class="mt-5 rounded-lg border border-park-600 bg-park-800 p-6 sm:p-8">
+            <p class="text-sm text-parkText-500">Pesanan {{ $pesanan->kode_pesanan }}</p>
+            <h1 class="mt-2 text-2xl font-bold text-parkText-500">Selesaikan Pembayaran</h1>
 
-            <dl class="mt-6 grid gap-4 border-t border-juniper-600 pt-6 sm:grid-cols-2">
+            <dl class="mt-6 grid gap-4 border-t border-park-600 pt-6 sm:grid-cols-2">
                 <div>
-                    <dt class="text-sm text-alabaster-200">Tiket atau paket</dt>
-                    <dd class="mt-1 font-medium text-alabaster-50">{{ $pesanan->tiketPaket->nama }}</dd>
+                    <dt class="text-sm text-parkText-500">Tiket atau paket</dt>
+                    <dd class="mt-1 font-medium text-parkText-500">{{ $pesanan->tiketPaket->nama }}</dd>
                 </div>
                 <div>
-                    <dt class="text-sm text-alabaster-200">Tanggal kunjungan</dt>
-                    <dd class="mt-1 font-medium text-alabaster-50">{{ $pesanan->tanggal_kunjungan->format('d M Y') }}</dd>
+                    <dt class="text-sm text-parkText-500">Tanggal kunjungan</dt>
+                    <dd class="mt-1 font-medium text-parkText-500">{{ $pesanan->tanggal_kunjungan->format('d M Y') }}</dd>
                 </div>
                 <div>
-                    <dt class="text-sm text-alabaster-200">Jumlah tiket</dt>
-                    <dd class="mt-1 font-medium text-alabaster-50">{{ $pesanan->jumlah_tiket }}</dd>
+                    <dt class="text-sm text-parkText-500">Jumlah tiket</dt>
+                    <dd class="mt-1 font-medium text-parkText-500">{{ $pesanan->jumlah_tiket }}</dd>
                 </div>
                 <div>
-                    <dt class="text-sm text-alabaster-200">Total pembayaran</dt>
-                    <dd class="mt-1 text-xl font-bold text-toffee-200">Rp {{ number_format($pesanan->total_bayar, 0, ',', '.') }}</dd>
+                    <dt class="text-sm text-parkText-500">Total pembayaran</dt>
+                    <dd class="mt-1 text-xl font-bold text-parkHover-500">Rp {{ number_format($pesanan->total_bayar, 0, ',', '.') }}</dd>
                 </div>
             </dl>
 
@@ -41,12 +41,12 @@
 
             <form method="POST" action="{{ route('pembayaran.process', $pesanan) }}" class="mt-8">
                 @csrf
-                <button type="submit" class="w-full rounded-md bg-toffee-500 px-5 py-3 font-semibold text-juniper-900 transition hover:bg-toffee-400 focus:outline-none focus:ring-2 focus:ring-toffee-200 focus:ring-offset-2 focus:ring-offset-juniper-800">
+                <button type="submit" class="w-full rounded-md bg-park-500 px-5 py-3 font-semibold text-parkText-500 transition hover:bg-park-600 focus:outline-none focus:ring-2 focus:ring-parkHover-200 focus:ring-offset-2 focus:ring-offset-park-800">
                     Lanjut ke pembayaran aman
                 </button>
             </form>
 
-            <p class="mt-4 text-center text-xs text-alabaster-200">
+            <p class="mt-4 text-center text-xs text-parkText-500">
                 Pembayaran diproses melalui Midtrans. Tiket elektronik diterbitkan setelah pembayaran berhasil.
             </p>
         </div>

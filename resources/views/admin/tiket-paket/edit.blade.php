@@ -16,7 +16,7 @@
 
                     <div class="mt-6 flex items-center gap-3">
                         <x-primary-button>{{ __('Simpan') }}</x-primary-button>
-                        <a href="{{ route('admin.tiket-paket.index') }}" class="park-action-link text-sm text-gray-600 hover:underline">Batal</a>
+                        <a href="{{ route('admin.tiket-paket.index') }}" class="park-action-link text-sm text-ink-600 hover:underline">Batal</a>
                     </div>
                 </form>
             </div>

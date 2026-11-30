@@ -118,7 +118,7 @@
                         @endif
                     </div>
                     @if (session('message'))
-                        <div role="status" class="mb-5 rounded-md border border-juniper-200 bg-juniper-50 px-4 py-3 text-sm text-juniper-800">{{ session('message') }}</div>
+                        <div role="status" class="mb-5 rounded-md border border-park-200 bg-park-50 px-4 py-3 text-sm text-park-800">{{ session('message') }}</div>
                     @endif
                     @if ($errors->any())
                         <div role="alert" class="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">

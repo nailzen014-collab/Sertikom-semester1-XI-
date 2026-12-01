@@ -18,6 +18,8 @@ class Tiket extends Model
 
     public const STATUS_DIPAKAI = 'dipakai';
 
+    public const STATUS_KEDALUWARSA = 'kedaluwarsa';
+
     protected $table = 'tiket';
 
     protected $fillable = [

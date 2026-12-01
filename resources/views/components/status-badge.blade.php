@@ -19,4 +19,4 @@
     [$label, $class] = $map[$status] ?? [ucfirst(str_replace('_', ' ', $status)), 'bg-brand-gray-100 text-brand-gray-500 ring-brand-gray-300'];
 @endphp
 
-<span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset {{ $class }}">{{ $label }}</span>
+<span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset whitespace-nowrap {{ $class }}">{{ $label }}</span>

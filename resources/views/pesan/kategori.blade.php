@@ -11,10 +11,6 @@
             <p class="mt-3 text-neutral-500">Pilih sesuai jumlah peserta. Harga dan diskon dihitung otomatis saat Anda mengisi pesanan.</p>
         </div>
 
-        @if (session('message'))
-            <p class="mt-6 rounded-xl border border-neutral-200 bg-brand-navy-50 px-4 py-3 text-sm text-brand-navy-800">{{ session('message') }}</p>
-        @endif
-
         <div class="mt-8 grid gap-5 lg:grid-cols-2">
             <section class="rounded-xl border border-brand-gray bg-brand-navy p-6 sm:p-8">
                 <p class="text-sm font-semibold text-brand-gray-100">1–10 orang</p>

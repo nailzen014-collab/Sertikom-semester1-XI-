@@ -61,7 +61,7 @@ class PesananController extends Controller
                 ->with('message', 'Pesanan lebih dari 10 tiket harus diajukan sebagai rombongan.');
         }
 
-        $pesanan = DB::transaction(function () use ($request, $tiketPaket, $data, $jumlah, $harga, $kuota, $generator) {
+        $pesanan = DB::transaction(function () use ($request, $tiketPaket, $data, $jumlah, $namaPengunjung, $harga, $kuota, $generator) {
             User::query()->whereKey($request->user()->id)->lockForUpdate()->firstOrFail();
 
             if ($request->user()->pesanan()->kategori(TiketPaket::KATEGORI_UMUM)->dibuatBulanIni()->count() >= Pesanan::BATAS_PESANAN_UMUM_PER_AKUN) {

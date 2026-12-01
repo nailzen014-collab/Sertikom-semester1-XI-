@@ -26,22 +26,6 @@
                     <span class="admin-brand-label">Ruang pengelola</span>
                 </a>
 
-                <div class="admin-mobile-menu">
-                    <summary aria-label="Menu navigasi admin">Menu</summary>
-                    <nav>
-                        <a href="{{ route('admin.dashboard') }}">Ringkasan</a>
-                        <a href="{{ route('admin.pengajuan.index') }}">Pengajuan</a>
-                        <a href="{{ route('admin.pesanan.index') }}">Pesanan</a>
-                        <a href="{{ route('admin.tiket.validasi') }}">Validasi tiket</a>
-                        <a href="{{ route('admin.tiket-paket.index') }}">Tiket &amp; paket</a>
-                        <a href="{{ route('admin.fasilitas.index') }}">Fasilitas</a>
-                        <a href="{{ route('admin.diskon.index') }}">Diskon</a>
-                        @if (auth()->user()->isSuperadmin())
-                            <a href="{{ route('admin.kelola-admin.index') }}">Kelola admin</a>
-                        @endif
-                    </nav>
-                </div>
-
                 <div class="admin-profile">
                     <span class="admin-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->nama, 0, 1)) }}</span>
                     <span>
@@ -121,7 +105,7 @@
                         <a href="{{ route('landing') }}" class="admin-topbar-link" target="_blank" rel="noopener noreferrer">Lihat situs</a>
 
                         <details class="admin-topbar-profile" aria-label="Profil admin">
-                            <summary style="display: block">
+                            <summary style="display: flex; align-items: center; gap: .5rem; list-style: none;">
                                 <span class="admin-topbar-profile-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->nama, 0, 1)) }}</span>
                                 <span class="admin-topbar-profile-name">{{ auth()->user()->nama }}</span>
                                 <svg class="admin-topbar-profile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -154,9 +138,6 @@
                             <div class="admin-page-actions">@yield('page-action')</div>
                         @endif
                     </div>
-                    @if (session('message'))
-                        <div role="status" class="mb-5 rounded-md border border-brand-gray bg-brand-navy-50 px-4 py-3 text-sm text-brand-navy-800">{{ session('message') }}</div>
-                    @endif
                     @if ($errors->any())
                         <div role="alert" class="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                             @foreach ($errors->all() as $error)<p>{{ $error }}</p>@endforeach

@@ -3,12 +3,6 @@
 @section('title', $pageTitle)
 
 @section('content')
-    @if (session('message'))
-        <p class="user-notice" role="status">{{ session('message') }}</p>
-    @endif
-    @if (session('error'))
-        <p class="user-notice user-notice-error" role="alert">{{ session('error') }}</p>
-    @endif
     @if ($errors->any())
         <div class="user-notice user-notice-error" role="alert">
             <p class="font-semibold">Data belum dapat diproses.</p>
@@ -95,7 +89,7 @@
 
             @forelse ($pesanan as $item)
                 <div class="user-order-disclosure reveal-on-scroll" id="pesanan-{{ $item->id }}" x-data="{ open: false }" :class="{ 'is-open': open }">
-                    <div class="user-order-summary" @click="open = ! open">
+                    <div class="user-order-summary">
                         <span class="user-order-main">
                             <strong>{{ $item->tiketPaket->nama }}</strong>
                             <small>{{ $item->kode_pesanan }} · Kunjungan {{ $item->tanggal_kunjungan->translatedFormat('d M Y') }} · Dipesan {{ $item->created_at->translatedFormat('d M Y') }}@if ($item->kategori === \App\Models\TiketPaket::KATEGORI_UMUM) · {{ $item->labelDistribusi() }}@endif</small>
@@ -107,9 +101,11 @@
                             @endif
                             <span class="user-order-total-inline">Rp {{ number_format($item->total_bayar, 0, ',', '.') }}</span>
                             <x-status-badge :status="$item->status" />
-                            <button type="button" class="user-order-detail-btn" @click.stop="open = ! open" :aria-expanded="open" aria-controls="pesanan-{{ $item->id }}-detail">
-                                <span x-text="open ? 'Tutup' : 'Rincian'"></span>
-                            </button>
+                            @if ($item->status === \App\Models\Pesanan::STATUS_LUNAS)
+                                <button type="button" class="user-order-detail-btn" @click.stop="open = ! open" :aria-expanded="open" aria-controls="pesanan-{{ $item->id }}-detail">
+                                    <span x-text="open ? 'Tutup' : 'Rincian'"></span>
+                                </button>
+                            @endif
                             @if ($item->status === \App\Models\Pesanan::STATUS_MENUNGGU_PEMBAYARAN)
                                 <button type="button" class="pay-btn park-btn-lift" @click.stop="open = true; $nextTick(() => $refs.detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))" :aria-expanded="open" aria-controls="pesanan-{{ $item->id }}-detail">
                                     Bayar
@@ -360,15 +356,16 @@
                             selectedId: {{ (int) old('tiket_paket_id', $paketUmum->first()->id) }},
                             jumlah: {{ (int) old('jumlah_tiket', 1) }},
                             tanggal: '',
-                            distribusi: @json(old('distribusi_token', 'per_tiket')),
-                            identitas: @json(old('identitas_mode', 'otomatis')),
-                            namaPengunjung: @json(array_values(old('nama_pengunjung', []))),
+                            distribusi: @js(old('distribusi_token', 'per_tiket')),
+                            identitas: @js(old('identitas_mode', 'otomatis')),
+                            namaPengunjung: @js(array_values(old('nama_pengunjung', []))),
                             init() {
                                 this.tanggal = JSON.parse(document.getElementById('checkout-tanggal-data').textContent);
                                 const match = window.location.hash.match(/^#paket-(\d+)/);
                                 if (match && this.paket.some((item) => String(item.id) === match[1])) {
                                     this.selectedId = Number(match[1]);
                                 }
+                                this.pastikanNama();
                                 if (Number(this.jumlah) <= 1) {
                                     this.distribusi = 'per_tiket';
                                 }
@@ -376,6 +373,7 @@
                                     if (Number(this.jumlah) <= 1) {
                                         this.distribusi = 'per_tiket';
                                     }
+                                    this.pastikanNama();
                                 });
                             },
                             get selected() {
@@ -398,6 +396,14 @@
                             },
                             rupiah(value) {
                                 return 'Rp ' + new Intl.NumberFormat('id-ID').format(value);
+                            },
+                            pastikanNama() {
+                                const total = Math.max(1, Number(this.jumlah) || 1);
+                                const arr = Array.isArray(this.namaPengunjung) ? this.namaPengunjung.slice(0, total) : [];
+                                while (arr.length < total) {
+                                    arr.push('');
+                                }
+                                this.namaPengunjung = arr;
                             },
                             step(delta) {
                                 this.jumlah = Math.min(10, Math.max(1, (Number(this.jumlah) || 1) + delta));
@@ -458,6 +464,104 @@
 
                                 <p class="mt-3 text-xs leading-5 text-neutral-500">Diskon yang tersedia diterapkan otomatis saat pesanan dibuat. Untuk 11 peserta atau lebih, gunakan pengajuan rombongan di bawah.</p>
                             </section>
+
+                            <template x-if="jumlah > 1">
+                                <section class="rounded-2xl border border-brand-gray bg-brand-white p-5 sm:p-6">
+                                    <h2 class="text-base font-bold text-brand-black">Pengaturan tiket</h2>
+                                    <p class="mt-1 text-xs leading-5 text-neutral-500">Atur pembagian token dan identitas pengunjung untuk tiket yang kamu beli.</p>
+
+                                    <fieldset class="mt-5">
+                                        <legend class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-navy">Metode distribusi tiket</legend>
+                                        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                                            <label class="relative flex cursor-pointer gap-3 rounded-xl border p-4 transition" :class="distribusi === 'grup' ? 'border-brand-gold-600 bg-brand-gold/5 ring-1 ring-brand-gold' : 'border-brand-gray bg-brand-white hover:border-brand-gray'">
+                                                <input type="radio" name="distribusi_token" value="grup" class="sr-only" x-model="distribusi">
+                                                <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-navy-50 text-brand-navy">
+                                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
+                                                </span>
+                                                <span class="min-w-0">
+                                                    <span class="flex items-center gap-2 text-sm font-bold text-brand-black">
+                                                        Satu token untuk semua tiket
+                                                        <span class="h-3.5 w-3.5 shrink-0 rounded-full border" :class="distribusi === 'grup' ? 'border-brand-gold-600 bg-brand-navy' : 'border-brand-gray bg-brand-white'"></span>
+                                                    </span>
+                                                    <span class="mt-1 block text-xs leading-5 text-neutral-500">Satu QR code utama mewakili seluruh tiket dalam pesanan ini.</span>
+                                                </span>
+                                            </label>
+
+                                            <label class="relative flex cursor-pointer gap-3 rounded-xl border p-4 transition" :class="distribusi === 'per_tiket' ? 'border-brand-gold-600 bg-brand-gold/5 ring-1 ring-brand-gold' : 'border-brand-gray bg-brand-white hover:border-brand-gray'">
+                                                <input type="radio" name="distribusi_token" value="per_tiket" class="sr-only" x-model="distribusi">
+                                                <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-navy-50 text-brand-navy">
+                                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-4"/></svg>
+                                                </span>
+                                                <span class="min-w-0">
+                                                    <span class="flex items-center gap-2 text-sm font-bold text-brand-black">
+                                                        Token terpisah per tiket
+                                                        <span class="h-3.5 w-3.5 shrink-0 rounded-full border" :class="distribusi === 'per_tiket' ? 'border-brand-gold-600 bg-brand-navy' : 'border-brand-gray bg-brand-white'"></span>
+                                                    </span>
+                                                    <span class="mt-1 block text-xs leading-5 text-neutral-500">Setiap tiket punya QR code sendiri dan bisa divalidasi terpisah.</span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </fieldset>
+
+                                    <fieldset class="mt-6">
+                                        <legend class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-navy">Identitas pengunjung</legend>
+                                        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                                            <label class="relative flex cursor-pointer gap-3 rounded-xl border p-4 transition" :class="identitas === 'manual' ? 'border-brand-gold-600 bg-brand-gold/5 ring-1 ring-brand-gold' : 'border-brand-gray bg-brand-white hover:border-brand-gray'">
+                                                <input type="radio" name="identitas_mode" value="manual" class="sr-only" x-model="identitas">
+                                                <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-navy-50 text-brand-navy">
+                                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+                                                </span>
+                                                <span class="min-w-0">
+                                                    <span class="flex items-center gap-2 text-sm font-bold text-brand-black">
+                                                        Isi nama pengunjung
+                                                        <span class="h-3.5 w-3.5 shrink-0 rounded-full border" :class="identitas === 'manual' ? 'border-brand-gold-600 bg-brand-navy' : 'border-brand-gray bg-brand-white'"></span>
+                                                    </span>
+                                                    <span class="mt-1 block text-xs leading-5 text-neutral-500">Tulis nama tiap pengunjung sesuai jumlah tiket.</span>
+                                                </span>
+                                            </label>
+
+                                            <label class="relative flex cursor-pointer gap-3 rounded-xl border p-4 transition" :class="identitas === 'otomatis' ? 'border-brand-gold-600 bg-brand-gold/5 ring-1 ring-brand-gold' : 'border-brand-gray bg-brand-white hover:border-brand-gray'">
+                                                <input type="radio" name="identitas_mode" value="otomatis" class="sr-only" x-model="identitas">
+                                                <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-navy-50 text-brand-navy">
+                                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/></svg>
+                                                </span>
+                                                <span class="min-w-0">
+                                                    <span class="flex items-center gap-2 text-sm font-bold text-brand-black">
+                                                        Gunakan nama otomatis
+                                                        <span class="h-3.5 w-3.5 shrink-0 rounded-full border" :class="identitas === 'otomatis' ? 'border-brand-gold-600 bg-brand-navy' : 'border-brand-gray bg-brand-white'"></span>
+                                                    </span>
+                                                    <span class="mt-1 block text-xs leading-5 text-neutral-500">Sistem membuat nama Tamu-1 sampai Tamu-N.</span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </fieldset>
+
+                                    <template x-if="identitas === 'manual'">
+                                        <div class="mt-5">
+                                            <p class="text-xs font-semibold text-neutral-500">Nama pengunjung</p>
+                                            <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                                                <template x-for="(slot, index) in slotPengunjung" :key="index">
+                                                    <label class="block">
+                                                        <span class="text-xs text-neutral-500">Tiket <span x-text="index + 1"></span></span>
+                                                        <input type="text" name="nama_pengunjung[]" x-model="namaPengunjung[index]" maxlength="100" required placeholder="Nama pengunjung" class="mt-1.5 w-full rounded-xl border border-neutral-300 bg-brand-white px-3 py-2.5 text-sm text-brand-black focus:border-brand-gold-600 focus:ring-2 focus:ring-brand-gold-600/20">
+                                                    </label>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <template x-if="identitas === 'otomatis'">
+                                        <div class="mt-5">
+                                            <p class="text-xs font-semibold text-neutral-500">Pratinjau nama otomatis</p>
+                                            <ul class="mt-3 flex flex-wrap gap-2">
+                                                <template x-for="(slot, index) in slotPengunjung" :key="index">
+                                                    <li class="rounded-lg bg-brand-navy-50 px-3 py-1.5 text-xs font-semibold text-brand-navy">Tamu-<span x-text="index + 1"></span></li>
+                                                </template>
+                                            </ul>
+                                        </div>
+                                    </template>
+                                </section>
+                            </template>
                         </form>
 
                         <aside class="lg:sticky lg:top-24">
@@ -480,6 +584,18 @@
                                         <dt class="text-neutral-500">Jumlah</dt>
                                         <dd class="text-right font-semibold text-brand-black"><span x-text="jumlah"></span> tiket</dd>
                                     </div>
+                                    <template x-if="jumlah > 1">
+                                        <div class="space-y-3">
+                                            <div class="flex items-start justify-between gap-3">
+                                                <dt class="text-neutral-500">Distribusi token</dt>
+                                                <dd class="text-right font-semibold text-brand-black" x-text="distribusiLabel"></dd>
+                                            </div>
+                                            <div class="flex items-start justify-between gap-3">
+                                                <dt class="text-neutral-500">Identitas</dt>
+                                                <dd class="text-right font-semibold text-brand-black" x-text="identitasLabel"></dd>
+                                            </div>
+                                        </div>
+                                    </template>
                                     <div class="flex items-start justify-between gap-3">
                                         <dt class="text-neutral-500">Harga per orang</dt>
                                         <dd class="text-right font-semibold text-brand-black" x-text="selected ? rupiah(selected.harga) : '&mdash;'"></dd>

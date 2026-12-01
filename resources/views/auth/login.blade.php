@@ -36,7 +36,7 @@
             @endif
         </div>
 
-        <x-primary-button class="w-full justify-center rounded-lg bg-brand-gold-600 px-4 py-3 text-sm font-semibold text-brand-navy hover:bg-brand-gold-700 focus:ring-brand-gold-500">
+        <x-primary-button class="w-full justify-center rounded-lg bg-brand-gold-600 px-4 py-3 text-sm font-semibold text-brand-navy focus:ring-brand-gold-500">
             Masuk
         </x-primary-button>
     </form>

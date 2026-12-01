@@ -56,7 +56,7 @@
                     </div>
                     <a href="{{ route('admin.pesanan.index') }}" class="admin-panel-action">Semua pesanan</a>
                 </div>
-                <div class="admin-table-wrap" role="region" aria-label="Pesanan terbaru">
+                <div class="admin-table-wrap hidden md:block" role="region" aria-label="Pesanan terbaru">
                     <table class="admin-orders-table">
                         <thead>
                             <tr>
@@ -86,6 +86,27 @@
                             @endforelse
                         </tbody>
                     </table>
+                </div>
+                <div class="md:hidden space-y-3 mt-2">
+                    @forelse ($pesananTerbaru as $pesanan)
+                        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <p class="text-sm font-semibold text-brand-navy">{{ $pesanan->user->nama }}</p>
+                                    <p class="text-xs text-gray-500 break-all">{{ $pesanan->kode_pesanan }}</p>
+                                </div>
+                                <x-status-badge :status="$pesanan->status" />
+                            </div>
+                            <div class="mt-3 space-y-1 text-sm">
+                                <p><span class="text-gray-500">Tiket:</span> {{ $pesanan->tiketPaket->nama }}</p>
+                                <p><span class="text-gray-500">Tanggal:</span> {{ $pesanan->tanggal_kunjungan->format('d M Y') }}</p>
+                                <p><span class="text-gray-500">Jumlah:</span> {{ $pesanan->jumlah_tiket }}</p>
+                                <p><span class="text-gray-500">Total:</span> Rp {{ number_format($pesanan->total_bayar, 0, ',', '.') }}</p>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-sm text-gray-500">Belum ada pesanan. Pesanan baru akan tampil di sini.</p>
+                    @endforelse
                 </div>
             </section>
 

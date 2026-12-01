@@ -6,7 +6,7 @@
         @click="open = ! open"
         :aria-expanded="open"
         aria-haspopup="true"
-        class="flex items-center gap-2 rounded-full border-brand-gray-200 bg-brand-white py-1.5 pl-1.5 pr-3 text-sm font-semibold text-brand-black transition hover:border-brand-gray-300 hover:bg-brand-navy-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy-500 focus-visible:ring-offset-2"
+        class="flex items-center gap-2 rounded-full border border-brand-gray/30 bg-white py-1.5 pl-1.5 pr-3 text-sm font-semibold text-brand-navy transition hover:border-brand-navy/30 hover:bg-brand-navy-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy-500 focus-visible:ring-offset-2"
     >
         <span class="flex h-7 w-7 items-center justify-center rounded-full bg-brand-gold-400 text-[11px] font-bold uppercase text-brand-black">
             {{ mb_substr($user->nama, 0, 1) }}

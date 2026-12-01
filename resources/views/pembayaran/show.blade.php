@@ -31,12 +31,6 @@
                 </div>
             </dl>
 
-            @if (session('error'))
-                <p class="mt-6 rounded-md border border-status-error/20 bg-status-error/10 px-4 py-3 text-sm text-status-error">
-                    {{ session('error') }}
-                </p>
-            @endif
-
             <form method="POST" action="{{ route('pembayaran.process', $pesanan) }}" class="mt-8">
                 @csrf
                 <button type="submit" class="w-full rounded-xl bg-brand-gold px-5 py-3 font-semibold text-brand-navy transition hover:bg-brand-gold-600 focus:outline-none focus:ring-2 focus:ring-brand-gold-600 focus:ring-offset-2">

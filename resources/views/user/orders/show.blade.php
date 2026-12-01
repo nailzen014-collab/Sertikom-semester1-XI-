@@ -32,14 +32,6 @@
             </div>
         </header>
 
-        @if (session('message'))
-            <p class="user-notice" role="status">{{ session('message') }}</p>
-        @endif
-
-        @if (session('error'))
-            <p class="user-notice user-notice-error" role="alert">{{ session('error') }}</p>
-        @endif
-
         @if ($pesanan->status === \App\Models\Pesanan::STATUS_LUNAS)
             <div class="rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800" role="status">
                 <p class="font-semibold">Pembayaran berhasil</p>

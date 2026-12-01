@@ -2,16 +2,16 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <title>E-Ticket {{ $tiket->kode_tiket }}</title>
+    <title>E-Ticket {{ $kode }}</title>
     <style>
         * { box-sizing: border-box; }
         body { font-family: DejaVu Sans, sans-serif; color: #1f2937; margin: 0; padding: 24px; }
-        .ticket { border: 2px solid #1f3d33; border-radius: 10px; overflow: hidden; }
-        .head { background: #1f3d33; color: #f5edde; padding: 18px 24px; }
+        .ticket { border: 2px solid #14213d; border-radius: 10px; overflow: hidden; }
+        .head { background: #14213d; color: #ffffff; padding: 18px 24px; }
         .head h1 { margin: 0; font-size: 22px; }
-        .head p { margin: 4px 0 0; font-size: 12px; }
+        .head p { margin: 4px 0 0; font-size: 12px; color: #fca311; }
         .body { padding: 24px; text-align: center; }
-        .kode { font-family: DejaVu Sans Mono, monospace; font-size: 20px; font-weight: bold; color: #173028; margin: 12px 0; }
+        .kode { font-family: DejaVu Sans Mono, monospace; font-size: 20px; font-weight: bold; color: #14213d; margin: 12px 0; }
         table { width: 100%; border-collapse: collapse; margin-top: 12px; text-align: left; font-size: 13px; }
         td { padding: 6px 0; vertical-align: top; }
         td.label { color: #6b7280; width: 42%; }
@@ -26,19 +26,19 @@
         </div>
 
         <div class="body">
-            <img src="{{ $qr }}" alt="QR {{ $tiket->kode_tiket }}" width="200" height="200">
-            <div class="kode">{{ $tiket->kode_tiket }}</div>
+            <img src="{{ $qr }}" alt="QR {{ $kode }}" width="200" height="200">
+            <div class="kode">{{ $kode }}</div>
 
             <table>
                 <tr>
-                    <td class="label">{{ $tiket->jenis === \App\Models\Tiket::JENIS_ROMBONGAN ? 'Sekolah' : ($tiket->peserta ? 'Peserta' : 'Nama pemesan') }}</td>
+                    <td class="label">{{ $tiket->jenis === \App\Models\Tiket::JENIS_ROMBONGAN ? 'Sekolah' : ($tiket->peserta ? 'Peserta' : ($tiket->nama_pengunjung ? 'Nama pengunjung' : 'Nama pemesan')) }}</td>
                     <td>
                         @if ($tiket->jenis === \App\Models\Tiket::JENIS_ROMBONGAN)
                             {{ $tiket->pesanan->pengajuanRombongan->nama_sekolah }}
                         @elseif ($tiket->peserta)
                             {{ $tiket->peserta->nama }}{{ $tiket->peserta->kelas ? ' · '.$tiket->peserta->kelas : '' }}
                         @else
-                            {{ $tiket->pesanan->user->nama }}
+                            {{ $tiket->nama_pengunjung ?: $tiket->pesanan->user->nama }}
                         @endif
                     </td>
                 </tr>

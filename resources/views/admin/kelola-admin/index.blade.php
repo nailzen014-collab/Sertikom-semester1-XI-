@@ -43,7 +43,8 @@
                                         {{ $item->labelRole() }}
                                     </span>
                                 </td>
-                                <td class="text-right whitespace-nowrap">
+                                <td class="text-right">
+                                    <div class="admin-table-actions">
                                     <a href="{{ route('admin.kelola-admin.edit', $item) }}" class="admin-table-action">
                                         Ubah
                                         <svg class="h-3.5 w-3.5 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -51,11 +52,12 @@
                                     <form method="POST" action="{{ route('admin.kelola-admin.destroy', $item) }}" class="inline swal-confirm" data-confirm-message="Hapus akun admin {{ $item->nama }}? Tindakan ini tidak dapat dibatalkan." data-confirm-btn="Ya, Hapus" data-confirm-danger="true">
                                         @csrf
                                         @method('delete')
-                                        <button type="submit" class="admin-table-action text-red-600">
+                                        <button type="submit" class="admin-table-action admin-table-action-danger">
                                             Hapus
-                                            <svg class="h-3.5 w-3.5 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
                                         </button>
                                     </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
@@ -65,12 +67,12 @@
                 </table>
             </div>
 
-            <div class="mt-3 flex justify-end">
+            <div class="admin-table-footer">
                 {{ $admin->links() }}
             </div>
         </div>
 
-        <div class="admin-panel mt-4">
+        <div class="admin-panel mt-6">
             <div class="admin-panel-heading">
                 <div>
                     <h2>Riwayat Pengelolaan Admin</h2>

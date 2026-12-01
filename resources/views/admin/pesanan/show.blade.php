@@ -4,9 +4,9 @@
 @section('page-title', 'Detail Pesanan')
 @section('page-description', 'Rincian pesanan, pengajuan, pembayaran, dan tiket.')
 @section('page-action')
-    <a href="{{ route('admin.pesanan.index') }}" class="admin-table-action">
-        &larr; Daftar pesanan
-        <svg class="h-3.5 w-3.5 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    <a href="{{ route('admin.pesanan.index') }}" class="admin-btn-outline admin-btn-sm">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        Daftar pesanan
     </a>
 @endsection
 
@@ -44,6 +44,16 @@
                     <dt class="text-neutral-500">Jumlah tiket</dt>
                     <dd class="font-medium text-brand-black">{{ $pesanan->jumlah_tiket }}</dd>
                 </div>
+                @if ($pesanan->kategori === \App\Models\TiketPaket::KATEGORI_UMUM)
+                    <div>
+                        <dt class="text-neutral-500">Distribusi token</dt>
+                        <dd class="font-medium text-brand-black">{{ $pesanan->labelDistribusi() }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-neutral-500">Identitas pengunjung</dt>
+                        <dd class="font-medium text-brand-black">{{ $pesanan->labelIdentitas() }}</dd>
+                    </div>
+                @endif
                 <div>
                     <dt class="text-neutral-500">Harga satuan</dt>
                     <dd class="font-medium text-brand-black">Rp {{ number_format($pesanan->harga_satuan, 0, ',', '.') }}</dd>
@@ -65,7 +75,7 @@
         </div>
 
         @if ($pesanan->pengajuanRombongan)
-            <div class="admin-panel mt-4">
+            <div class="admin-panel mt-6">
                 <div class="admin-panel-heading">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
@@ -164,7 +174,7 @@
             </div>
         @endif
 
-        <div class="admin-panel mt-4">
+        <div class="admin-panel mt-6">
             <div class="admin-panel-heading">
                 <div>
                     <h3 class="font-semibold text-brand-navy-800">Pembayaran</h3>
@@ -187,7 +197,7 @@
             @endif
         </div>
 
-        <div class="admin-panel mt-4">
+        <div class="admin-panel mt-6">
             <div class="admin-panel-heading">
                 <div>
                     <h3 class="font-semibold text-brand-navy-800">Tiket</h3>
@@ -195,6 +205,43 @@
             </div>
             @if ($pesanan->tiket->isEmpty())
                 <p class="mt-2 text-sm text-neutral-500">E-ticket belum terbit.</p>
+            @elseif ($pesanan->tokenTiket->isNotEmpty())
+                <div class="mt-3 space-y-3">
+                    @foreach ($pesanan->tokenTiket as $token)
+                        <div class="rounded-md border border-neutral-200 p-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="break-all font-mono text-sm font-semibold text-brand-navy-800">{{ $token->kode_token }}</span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <x-status-badge :status="$token->status" />
+                                    <span class="text-xs text-neutral-500">{{ $token->terpakai }}/{{ $token->kuota }} tiket dipakai</span>
+                                </div>
+                            </div>
+                            <ul class="mt-2 divide-y divide-neutral-200 text-sm">
+                                @foreach ($pesanan->tiket->where('token_id', $token->id) as $ticket)
+                                    <li class="flex flex-wrap items-center justify-between gap-2 py-1.5">
+                                        <span>{{ $ticket->nama_pengunjung ?? '-' }}</span>
+                                        <div class="flex items-center gap-2">
+                                            <span class="break-all font-mono text-xs text-neutral-500">{{ $ticket->kode_tiket }}</span>
+                                            <x-status-badge :status="$ticket->status" />
+                                        </div>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endforeach
+
+                    @php($tiketTanpaToken = $pesanan->tiket->whereNull('token_id'))
+                    @if ($tiketTanpaToken->isNotEmpty())
+                        <div class="flex flex-wrap gap-2">
+                            @foreach ($tiketTanpaToken as $item)
+                                <span class="inline-flex items-center gap-2 rounded-md border border-neutral-200 px-3 py-1.5 text-sm">
+                                    <span class="font-mono text-brand-navy-800">{{ $item->kode_tiket }}</span>
+                                    <x-status-badge :status="$item->status" />
+                                </span>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
             @else
                 <div class="mt-3 flex flex-wrap gap-2">
                     @foreach ($pesanan->tiket as $item)

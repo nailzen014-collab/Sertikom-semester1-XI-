@@ -37,6 +37,24 @@ class Pesanan extends Model
         self::STATUS_KEDALUWARSA => 'Kedaluwarsa',
     ];
 
+    public const DISTRIBUSI_TOKEN_GRUP = 'grup';
+
+    public const DISTRIBUSI_TOKEN_PER_TIKET = 'per_tiket';
+
+    public const DISTRIBUSI_TOKEN = [
+        self::DISTRIBUSI_TOKEN_GRUP => 'Satu token untuk semua tiket',
+        self::DISTRIBUSI_TOKEN_PER_TIKET => 'Token terpisah per tiket',
+    ];
+
+    public const IDENTITAS_MANUAL = 'manual';
+
+    public const IDENTITAS_OTOMATIS = 'otomatis';
+
+    public const IDENTITAS_MODE = [
+        self::IDENTITAS_MANUAL => 'Isi nama pengunjung',
+        self::IDENTITAS_OTOMATIS => 'Gunakan nama otomatis',
+    ];
+
     protected $table = 'pesanan';
 
     protected $fillable = [
@@ -47,6 +65,9 @@ class Pesanan extends Model
         'kategori',
         'tanggal_kunjungan',
         'jumlah_tiket',
+        'distribusi_token',
+        'identitas_mode',
+        'pengunjung',
         'harga_satuan',
         'potongan_diskon',
         'total_bayar',
@@ -58,6 +79,7 @@ class Pesanan extends Model
         return [
             'tanggal_kunjungan' => 'date',
             'jumlah_tiket' => 'integer',
+            'pengunjung' => 'array',
             'harga_satuan' => 'integer',
             'potongan_diskon' => 'integer',
             'total_bayar' => 'integer',
@@ -89,6 +111,11 @@ class Pesanan extends Model
         return $this->hasMany(Tiket::class);
     }
 
+    public function tokenTiket(): HasMany
+    {
+        return $this->hasMany(TokenTiket::class);
+    }
+
     public function pengajuanRombongan(): HasOne
     {
         return $this->hasOne(PengajuanRombongan::class);
@@ -97,6 +124,42 @@ class Pesanan extends Model
     public function pesertaRombongan(): HasMany
     {
         return $this->hasMany(PesertaRombongan::class);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function daftarPengunjung(): array
+    {
+        $daftar = collect($this->pengunjung ?? [])
+            ->filter(fn ($nama) => is_string($nama) && trim($nama) !== '')
+            ->values();
+
+        if ($daftar->isEmpty()) {
+            $daftar = $this->tiket
+                ->pluck('nama_pengunjung')
+                ->filter(fn ($nama) => is_string($nama) && trim($nama) !== '')
+                ->values();
+        }
+
+        if ($daftar->isEmpty()) {
+            $daftar = collect(range(1, max(1, $this->jumlah_tiket)))
+                ->map(fn (int $nomor): string => 'Tamu-'.$nomor);
+        }
+
+        return $daftar->all();
+    }
+
+    public function labelDistribusi(): string
+    {
+        return self::DISTRIBUSI_TOKEN[$this->distribusi_token]
+            ?? self::DISTRIBUSI_TOKEN[self::DISTRIBUSI_TOKEN_PER_TIKET];
+    }
+
+    public function labelIdentitas(): string
+    {
+        return self::IDENTITAS_MODE[$this->identitas_mode]
+            ?? self::IDENTITAS_MODE[self::IDENTITAS_OTOMATIS];
     }
 
     public function scopeLunas(Builder $query): Builder

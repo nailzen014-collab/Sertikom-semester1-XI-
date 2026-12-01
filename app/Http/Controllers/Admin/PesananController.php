@@ -29,7 +29,7 @@ class PesananController extends Controller
 
     public function show(Pesanan $pesanan): View
     {
-        $pesanan->load(['user', 'tiketPaket', 'diskon', 'pembayaran', 'tiket']);
+        $pesanan->load(['user', 'tiketPaket', 'diskon', 'pembayaran', 'tiket.token', 'tokenTiket']);
 
         return view('admin.pesanan.show', [
             'pesanan' => $pesanan,

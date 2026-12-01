@@ -48,6 +48,9 @@ class PesananController extends Controller
 
         $data = $request->validated();
         $jumlah = (int) $data['jumlah_tiket'];
+        $namaPengunjung = $data['identitas_mode'] === Pesanan::IDENTITAS_MANUAL
+            ? array_values($data['nama_pengunjung'])
+            : $this->namaPengunjungOtomatis($jumlah);
 
         if ($jumlah > 10) {
             return to_route('pesan.rombongan.create')
@@ -97,12 +100,26 @@ class PesananController extends Controller
                 'kategori' => $paket->kategori,
                 'tanggal_kunjungan' => $data['tanggal_kunjungan'],
                 'jumlah_tiket' => $jumlah,
+                'distribusi_token' => $data['distribusi_token'],
+                'identitas_mode' => $data['identitas_mode'],
+                'pengunjung' => $namaPengunjung,
                 ...$harga->hitung($paket, $jumlah, $diskon),
                 'status' => Pesanan::STATUS_MENUNGGU_PEMBAYARAN,
             ]);
         });
 
         return to_route('user.orders', ['pesanan' => $pesanan->id]);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function namaPengunjungOtomatis(int $jumlah): array
+    {
+        return array_map(
+            fn (int $nomor): string => 'Tamu-'.$nomor,
+            range(1, $jumlah),
+        );
     }
 
     private function pastikanUmum(TiketPaket $tiketPaket): ?RedirectResponse

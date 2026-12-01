@@ -4,7 +4,7 @@
 @section('page-title', 'Dashboard Admin')
 @section('page-description', 'Ringkasan pesanan, pendapatan, dan aktivitas kunjungan.')
 @section('page-action')
-    <a href="{{ route('admin.pengajuan.index') }}" class="park-btn-lift inline-flex items-center justify-center gap-2 rounded-lg bg-brand-gold px-4 py-2.5 text-sm font-bold text-brand-navy transition hover:bg-brand-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2">
+    <a href="{{ route('admin.pengajuan.index') }}" class="admin-btn-primary">
         Tinjau pengajuan
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>

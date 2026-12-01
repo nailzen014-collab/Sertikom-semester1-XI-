@@ -18,6 +18,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('pengajuan/{pesanan}/tolak', [PengajuanRombonganController::class, 'reject'])->name('pengajuan.reject');
     Route::get('validasi-tiket', [ValidasiTiketController::class, 'show'])->name('tiket.validasi');
     Route::post('validasi-tiket', [ValidasiTiketController::class, 'store'])->name('tiket.validasi.store');
+    Route::post('validasi-tiket/proses', [ValidasiTiketController::class, 'proses'])->name('tiket.validasi.proses');
 
     Route::resource('tiket-paket', TiketPaketController::class)
         ->parameters(['tiket-paket' => 'tiketPaket'])

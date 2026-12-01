@@ -14,7 +14,7 @@
         .summary-box td { font-size: 11px; padding: 3px 6px; }
         table.data { width: 100%; border-collapse: collapse; margin-top: 10px; }
         table.data th, table.data td { border: 1px solid #E5E5E5; padding: 6px 8px; text-align: left; }
-        table.data th { background: #1c4335; color: #ffffff; font-weight: bold; font-size: 10px; }
+        table.data th { background: #14213D; color: #ffffff; font-weight: bold; font-size: 10px; }
         table.data tr:nth-child(even) { background: #F5F5F5; }
         .text-right { text-align: right; }
         .text-center { text-align: center; }

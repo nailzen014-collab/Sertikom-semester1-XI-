@@ -13,6 +13,7 @@
         'gagal' => ['Gagal', 'bg-red-50 text-red-700 ring-red-200'],
         'aktif' => ['Aktif', 'bg-green-50 text-green-700 ring-green-200'],
         'dipakai' => ['Dipakai', 'bg-brand-gray-100 text-brand-gray-500 ring-brand-gray-300'],
+        'habis' => ['Habis', 'bg-brand-gray-100 text-brand-gray-500 ring-brand-gray-300'],
     ];
 
     [$label, $class] = $map[$status] ?? [ucfirst(str_replace('_', ' ', $status)), 'bg-brand-gray-100 text-brand-gray-500 ring-brand-gray-300'];

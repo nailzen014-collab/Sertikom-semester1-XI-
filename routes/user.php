@@ -34,4 +34,5 @@ Route::middleware(['auth', 'pengunjung'])->group(function () {
     Route::get('/tiket/{tiket}', [TiketController::class, 'show'])->name('tiket.show');
     Route::get('/tiket/{tiket}/pdf', [TiketController::class, 'pdf'])->name('tiket.pdf');
     Route::get('/riwayat/{pesanan}/pdf-rombongan', [TiketController::class, 'pdfRombongan'])->name('pesanan.pdf-rombongan');
+    Route::get('/riwayat/{pesanan}/pdf-grup', [TiketController::class, 'pdfGrup'])->name('pesanan.pdf-grup');
 });

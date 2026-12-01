@@ -5,13 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\Pesanan;
 use App\Models\Tiket;
 use App\Models\TiketPaket;
+use App\Models\TokenTiket;
+use App\Services\QrCodeService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class TiketController extends Controller
 {
+    public function __construct(
+        private QrCodeService $qrCode,
+    ) {}
+
     public function show(Tiket $tiket): RedirectResponse
     {
         $tiket->load('pesanan.user');
@@ -36,14 +41,18 @@ class TiketController extends Controller
             'pesanan.pesertaRombongan',
             'pesanan.pengajuanRombongan',
             'peserta',
+            'token',
         ]);
+
+        $kode = $tiket->token?->kode_token ?? $tiket->kode_tiket;
 
         $pdf = Pdf::loadView('tiket.pdf', [
             'tiket' => $tiket,
-            'qr' => $this->qrDataUri($tiket->kode_tiket),
+            'kode' => $kode,
+            'qr' => $this->qrCode->dataUri($kode),
         ]);
 
-        return $pdf->download('tiket-'.$tiket->kode_tiket.'.pdf');
+        return $pdf->download('tiket-'.$kode.'.pdf');
     }
 
     public function pdfRombongan(Pesanan $pesanan): Response
@@ -54,7 +63,6 @@ class TiketController extends Controller
 
         $pesanan->load(['tiketPaket', 'user', 'pesertaRombongan', 'pengajuanRombongan', 'tiket']);
 
-        // Cari tiket utama jenis rombongan, atau tiket pertama
         $tiketUtama = $pesanan->tiket->firstWhere('jenis', Tiket::JENIS_ROMBONGAN) ?? $pesanan->tiket->first();
 
         abort_unless($tiketUtama !== null, 404);
@@ -62,20 +70,31 @@ class TiketController extends Controller
         $pdf = Pdf::loadView('tiket.pdf-rombongan', [
             'pesanan' => $pesanan,
             'tiket' => $tiketUtama,
-            'qr' => $this->qrDataUri($tiketUtama->kode_tiket),
+            'qr' => $this->qrCode->dataUri($tiketUtama->kode_tiket),
         ]);
 
         return $pdf->download('tiket-rombongan-'.$pesanan->kode_pesanan.'.pdf');
     }
 
-    private function qrDataUri(string $kode): string
+    public function pdfGrup(Pesanan $pesanan): Response
     {
-        $hasil = QrCode::format('svg')
-            ->size(300)
-            ->margin(10)
-            ->generate($kode);
+        abort_unless($pesanan->user_id === auth()->id(), 404);
+        abort_unless($pesanan->status === Pesanan::STATUS_LUNAS, 404);
+        abort_unless($pesanan->kategori === TiketPaket::KATEGORI_UMUM, 404);
 
-        return 'data:image/svg+xml;base64,'.base64_encode((string) $hasil);
+        $pesanan->load(['tiketPaket', 'user', 'tiket.token', 'tokenTiket']);
+
+        $token = $pesanan->tokenTiket->firstWhere('jenis', TokenTiket::JENIS_GRUP);
+
+        abort_unless($token !== null, 404);
+
+        $pdf = Pdf::loadView('tiket.pdf-grup', [
+            'pesanan' => $pesanan,
+            'token' => $token,
+            'qr' => $this->qrCode->dataUri($token->kode_token),
+        ]);
+
+        return $pdf->download('tiket-grup-'.$pesanan->kode_pesanan.'.pdf');
     }
 
     private function pastikanPemilik(Tiket $tiket): void

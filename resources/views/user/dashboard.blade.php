@@ -65,7 +65,7 @@
     @endif
 
     @if ($page === 'orders')
-        <section class="user-orders reveal-on-scroll" id="pesanan">
+        <section class="user-orders reveal-on-scroll" id="pesanan" x-data="{ loading: false }">
             <div class="user-section-heading">
                 <div>
                     <h2>Pesanan saya</h2>
@@ -74,42 +74,80 @@
                 <span class="user-section-count">{{ $pesanan->total() }} pesanan</span>
             </div>
 
-            <!-- Filter status -->
-            <div class="mt-4 flex flex-wrap gap-2">
-                <a href="{{ route('user.orders') }}" class="px-3 py-1.5 rounded-lg border border-neutral-200 text-sm font-medium text-brand-navy hover:bg-brand-navy-50 transition">Semua</a>
-                <a href="{{ route('user.orders', ['status' => 'menunggu_pembayaran']) }}" class="px-3 py-1.5 rounded-lg border border-neutral-200 text-sm font-medium text-brand-navy hover:bg-brand-navy-50 transition">Menunggu pembayaran</a>
-                <a href="{{ route('user.orders', ['status' => 'lunas']) }}" class="px-3 py-1.5 rounded-lg border border-neutral-200 text-sm font-medium text-brand-navy hover:bg-brand-navy-50 transition">Lunas</a>
+            <nav class="user-order-tabs" aria-label="Filter status pesanan">
+                @foreach ($statusTabs as $tab)
+                    @php($isActive = $tab['value'] === $activeStatus)
+                    <a href="{{ $tab['value'] ? route('user.orders', ['status' => $tab['value']]) : route('user.orders') }}"
+                       class="user-order-tab {{ $isActive ? 'is-active' : '' }}"
+                       @if ($isActive) aria-current="page" @endif
+                       @click="loading = true">
+                        {{ $tab['label'] }}
+                        <span class="user-order-tab-count">{{ number_format($tab['count'], 0, ',', '.') }}</span>
+                    </a>
+                @endforeach
+            </nav>
+
+            <div class="user-order-skeleton" x-show="loading" x-cloak aria-hidden="true">
+                <div class="user-order-skeleton-row"></div>
+                <div class="user-order-skeleton-row"></div>
+                <div class="user-order-skeleton-row"></div>
             </div>
 
             @forelse ($pesanan as $item)
-                <details class="user-order-disclosure reveal-on-scroll" id="pesanan-{{ $item->id }}" x-data="{ open: false }" :open="open">
-                    <summary class="user-order-summary" @click.prevent>
+                <div class="user-order-disclosure reveal-on-scroll" id="pesanan-{{ $item->id }}" x-data="{ open: false }" :class="{ 'is-open': open }">
+                    <div class="user-order-summary" @click="open = ! open">
                         <span class="user-order-main">
                             <strong>{{ $item->tiketPaket->nama }}</strong>
-                            <small>{{ $item->kode_pesanan }} · {{ $item->tanggal_kunjungan->translatedFormat('d M Y') }}</small>
+                            <small>{{ $item->kode_pesanan }} · Kunjungan {{ $item->tanggal_kunjungan->translatedFormat('d M Y') }} · Dipesan {{ $item->created_at->translatedFormat('d M Y') }}@if ($item->kategori === \App\Models\TiketPaket::KATEGORI_UMUM) · {{ $item->labelDistribusi() }}@endif</small>
                         </span>
                         <span class="user-order-meta">
                             <span>{{ $item->jumlah_tiket }} tiket</span>
-                            <span class="user-state user-state-{{ str_replace('_', '-', $item->status) }}">
-                                {{ \App\Models\Pesanan::STATUS[$item->status] ?? ucfirst($item->status) }}
-                            </span>
+                            @if ($item->tiket->isNotEmpty())
+                                <span>{{ $item->tiket->where('status', \App\Models\Tiket::STATUS_DIPAKAI)->count() }}/{{ $item->jumlah_tiket }} dipakai</span>
+                            @endif
+                            <span class="user-order-total-inline">Rp {{ number_format($item->total_bayar, 0, ',', '.') }}</span>
+                            <x-status-badge :status="$item->status" />
+                            <button type="button" class="user-order-detail-btn" @click.stop="open = ! open" :aria-expanded="open" aria-controls="pesanan-{{ $item->id }}-detail">
+                                <span x-text="open ? 'Tutup' : 'Rincian'"></span>
+                            </button>
                             @if ($item->status === \App\Models\Pesanan::STATUS_MENUNGGU_PEMBAYARAN)
-                                <button type="button" class="pay-btn park-btn-lift" @click.stop="open = ! open; if (open) { $el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }" :aria-expanded="open" aria-controls="pesanan-{{ $item->id }}-detail">
-                                    <span x-text="open ? 'Tutup' : 'Bayar'"></span>
+                                <button type="button" class="pay-btn park-btn-lift" @click.stop="open = true; $nextTick(() => $refs.detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))" :aria-expanded="open" aria-controls="pesanan-{{ $item->id }}-detail">
+                                    Bayar
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><path d="M9 13v-6m6 6v-4m-6 6v-2"/></svg>
                                 </button>
                             @endif
-                            <a href="{{ route('riwayat.show', $item) }}" class="user-order-detail-btn">Detail</a>
+                            <a href="{{ route('riwayat.show', $item) }}" class="user-order-detail-btn" @click.stop>Detail</a>
                         </span>
-                    </summary>
+                    </div>
 
-                    <div class="user-order-detail" id="pesanan-{{ $item->id }}-detail" x-show="open" x-transition>
+                    <div class="user-order-detail" id="pesanan-{{ $item->id }}-detail" x-ref="detail" x-show="open" x-transition x-cloak>
                         <dl class="user-order-facts">
                             <div><dt>Tanggal kunjungan</dt><dd>{{ $item->tanggal_kunjungan->translatedFormat('d M Y') }}</dd></div>
                             <div><dt>Jumlah tiket</dt><dd>{{ $item->jumlah_tiket }} orang</dd></div>
                             <div><dt>Harga per tiket</dt><dd>Rp {{ number_format($item->harga_satuan, 0, ',', '.') }}</dd></div>
                             <div><dt>Potongan</dt><dd>Rp {{ number_format($item->potongan_diskon, 0, ',', '.') }}</dd></div>
+                            @if ($item->kategori === \App\Models\TiketPaket::KATEGORI_UMUM)
+                                <div><dt>Distribusi token</dt><dd>{{ $item->labelDistribusi() }}</dd></div>
+                                <div><dt>Identitas pengunjung</dt><dd>{{ $item->labelIdentitas() }}</dd></div>
+                            @endif
                         </dl>
+
+                        @if ($item->kategori === \App\Models\TiketPaket::KATEGORI_UMUM)
+                            <section class="user-inline-section">
+                                <h3>Daftar pengunjung</h3>
+                                <ol class="mt-2 grid gap-2 text-sm sm:grid-cols-2">
+                                    @foreach ($item->daftarPengunjung() as $nomor => $nama)
+                                        <li class="flex items-center justify-between gap-2 rounded-md bg-brand-navy-50 px-3 py-2">
+                                            <span class="break-words"><span class="mr-2 text-xs font-semibold text-neutral-500">{{ $nomor + 1 }}.</span>{{ $nama }}</span>
+                                            @php($tiketPengunjung = $item->tiket->sortBy('id')->values()->get($nomor))
+                                            @if ($tiketPengunjung)
+                                                <x-status-badge :status="$tiketPengunjung->status" />
+                                            @endif
+                                        </li>
+                                    @endforeach
+                                </ol>
+                            </section>
+                        @endif
 
                         @if ($item->pengajuanRombongan)
                             <section class="user-inline-section">
@@ -189,11 +227,18 @@
                         @endif
 
                         @if ($item->tiket->isNotEmpty())
+                            @php($tokenGrupItem = $item->tokenTiket->firstWhere('jenis', \App\Models\TokenTiket::JENIS_GRUP))
                             <section class="user-inline-section">
                                 <div class="flex items-center justify-between flex-wrap gap-2">
                                     <div>
                                         <h3>E-tiket</h3>
-                                        <p class="user-section-help">Tunjukkan kode ini saat masuk atau unduh PDF untuk menyimpan QR.</p>
+                                        <p class="user-section-help">
+                                            @if ($tokenGrupItem)
+                                                Satu token grup untuk {{ $tokenGrupItem->kuota }} tiket. Tunjukkan QR utama saat masuk.
+                                            @else
+                                                Tunjukkan kode ini saat masuk atau unduh PDF untuk menyimpan QR.
+                                            @endif
+                                        </p>
                                     </div>
                                     @if ($item->kategori === \App\Models\TiketPaket::KATEGORI_ROMBONGAN)
                                         <div>
@@ -202,28 +247,45 @@
                                                 Unduh E-Tiket Rombongan (Induk)
                                             </a>
                                         </div>
+                                    @elseif ($tokenGrupItem)
+                                        <div>
+                                            <a href="{{ route('pesanan.pdf-grup', $item) }}" class="park-btn-lift inline-flex items-center gap-1.5 rounded-md bg-brand-gold px-3 py-1.5 text-xs font-semibold text-brand-navy hover:bg-brand-gold-600">
+                                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4-4m0 0l-4-4m4 4V4"/></svg>
+                                                Unduh e-tiket grup
+                                            </a>
+                                        </div>
                                     @endif
                                 </div>
+                                @if ($tokenGrupItem)
+                                    <p class="mt-3 break-all font-mono text-sm font-bold text-brand-navy-800">{{ $tokenGrupItem->kode_token }}</p>
+                                @endif
                                 <ul class="user-ticket-list mt-3">
-                                    @foreach ($item->tiket as $ticket)
+                                    @foreach ($item->tiket->sortBy('id')->values() as $nomor => $ticket)
                                         <li>
-                                            <span class="user-ticket-code">{{ $ticket->kode_tiket }}</span>
-                                            <span class="user-state user-state-{{ $ticket->status === 'aktif' ? 'aktif' : 'dipakai' }}">
-                                                {{ $ticket->status === 'aktif' ? 'Belum dipakai' : 'Sudah dipakai' }}
-                                            </span>
-                                            <a href="{{ route('tiket.pdf', $ticket) }}" class="user-download-link">Unduh PDF</a>
+                                            <span class="user-ticket-code">{{ $ticket->nama_pengunjung ?? 'Tamu-'.($nomor + 1) }}</span>
+                                            <span class="font-mono text-xs text-neutral-500">{{ $ticket->token?->kode_token ?? $ticket->kode_tiket }}</span>
+                                            <x-status-badge :status="$ticket->status" />
+                                            @unless ($tokenGrupItem)
+                                                <a href="{{ route('tiket.pdf', $ticket) }}" class="user-download-link">Unduh PDF</a>
+                                            @endunless
                                         </li>
                                     @endforeach
                                 </ul>
                             </section>
                         @endif
                     </div>
-                </details>
+                </div>
             @empty
                 <div class="user-empty-state">
-                    <h3>Belum ada pesanan</h3>
-                    <p>Pilih tiket untuk merencanakan kunjungan pertama Anda.</p>
-                    <a href="{{ route('user.booking') }}" class="user-primary-action" style="display:inline-flex; margin-top: 1rem;">Pilih tiket</a>
+                    @if ($activeStatus)
+                        <h3>Tidak ada pesanan pada kategori ini</h3>
+                        <p>Belum ada pesanan dengan status {{ \App\Models\Pesanan::STATUS[$activeStatus] ?? $activeStatus }}.</p>
+                        <a href="{{ route('user.orders') }}" class="user-primary-action" style="display:inline-flex; margin-top: 1rem;">Lihat semua pesanan</a>
+                    @else
+                        <h3>Belum ada pesanan</h3>
+                        <p>Pilih tiket untuk merencanakan kunjungan pertama Anda.</p>
+                        <a href="{{ route('user.booking') }}" class="user-primary-action" style="display:inline-flex; margin-top: 1rem;">Pilih tiket</a>
+                    @endif
                 </div>
             @endforelse
 
@@ -298,15 +360,35 @@
                             selectedId: {{ (int) old('tiket_paket_id', $paketUmum->first()->id) }},
                             jumlah: {{ (int) old('jumlah_tiket', 1) }},
                             tanggal: '',
+                            distribusi: @json(old('distribusi_token', 'per_tiket')),
+                            identitas: @json(old('identitas_mode', 'otomatis')),
+                            namaPengunjung: @json(array_values(old('nama_pengunjung', []))),
                             init() {
                                 this.tanggal = JSON.parse(document.getElementById('checkout-tanggal-data').textContent);
                                 const match = window.location.hash.match(/^#paket-(\d+)/);
                                 if (match && this.paket.some((item) => String(item.id) === match[1])) {
                                     this.selectedId = Number(match[1]);
                                 }
+                                if (Number(this.jumlah) <= 1) {
+                                    this.distribusi = 'per_tiket';
+                                }
+                                this.$watch('jumlah', () => {
+                                    if (Number(this.jumlah) <= 1) {
+                                        this.distribusi = 'per_tiket';
+                                    }
+                                });
                             },
                             get selected() {
                                 return this.paket.find((item) => item.id === Number(this.selectedId)) || this.paket[0] || null;
+                            },
+                            get distribusiLabel() {
+                                return this.distribusi === 'grup' ? 'Satu token grup' : 'Satu token per tiket';
+                            },
+                            get identitasLabel() {
+                                return this.identitas === 'manual' ? 'Nama diisi manual' : 'Nama otomatis (Tamu-1 s.d. Tamu-N)';
+                            },
+                            get slotPengunjung() {
+                                return Array.from({ length: Math.max(1, Number(this.jumlah) || 1) }, (_, index) => index);
                             },
                             get subtotal() {
                                 return this.selected ? this.selected.harga * Math.max(1, Number(this.jumlah) || 1) : 0;

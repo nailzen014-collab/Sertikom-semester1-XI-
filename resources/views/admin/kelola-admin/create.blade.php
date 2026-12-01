@@ -3,6 +3,9 @@
 @section('title', 'Tambah Admin - Admin')
 @section('page-title', 'Tambah Admin')
 @section('page-description', 'Buat akun admin biasa baru.')
+@section('page-action')
+    <a href="{{ route('admin.kelola-admin.index') }}" class="admin-btn-outline admin-btn-sm">&larr; Kembali ke daftar</a>
+@endsection
 
 @section('content')
     <section aria-label="Tambah admin">
@@ -21,12 +24,11 @@
                     @include('admin.kelola-admin._form')
                 </div>
 
-                <div class="mt-6 flex items-center gap-3 border-t border-neutral-200 bg-brand-navy-50 px-6 py-4 sm:px-8">
-                    <x-primary-button>{{ __('Simpan') }}</x-primary-button>
-                    <a href="{{ route('admin.kelola-admin.index') }}" class="admin-table-action">
+                <div class="admin-form-footer">
+                    <a href="{{ route('admin.kelola-admin.index') }}" class="admin-btn-outline admin-btn-sm">
                         Batal
-                        <svg class="h-3.5 w-3.5 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                     </a>
+                    <button type="submit" class="admin-btn-primary">{{ __('Simpan') }}</button>
                 </div>
             </form>
         </div>

@@ -151,7 +151,7 @@
                             <p>@yield('page-description', 'Ruang pengelolaan The Nice Park.')</p>
                         </div>
                         @hasSection('page-action')
-                            <div>@yield('page-action')</div>
+                            <div class="admin-page-actions">@yield('page-action')</div>
                         @endif
                     </div>
                     @if (session('message'))

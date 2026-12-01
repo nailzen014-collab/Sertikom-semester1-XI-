@@ -23,6 +23,8 @@ class Tiket extends Model
     protected $fillable = [
         'pesanan_id',
         'peserta_id',
+        'token_id',
+        'nama_pengunjung',
         'divalidasi_oleh',
         'kode_tiket',
         'jenis',
@@ -45,6 +47,11 @@ class Tiket extends Model
     public function peserta(): BelongsTo
     {
         return $this->belongsTo(PesertaRombongan::class, 'peserta_id');
+    }
+
+    public function token(): BelongsTo
+    {
+        return $this->belongsTo(TokenTiket::class, 'token_id');
     }
 
     public function divalidasiOleh(): BelongsTo

@@ -42,6 +42,8 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
+        <x-captcha />
+
         <x-primary-button class="w-full justify-center rounded-lg bg-brand-gold-600 px-4 py-3 text-sm font-semibold text-brand-navy focus:ring-brand-gold-500">
             Buat akun
         </x-primary-button>

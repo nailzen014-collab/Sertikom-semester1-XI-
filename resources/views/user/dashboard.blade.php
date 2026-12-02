@@ -293,12 +293,22 @@
 
     @if ($page === 'booking')
         <?php
-            $paketUmumData = $paketUmum->map(fn ($paket) => [
-                'id' => $paket->id,
-                'nama' => $paket->nama,
-                'harga' => (int) $paket->harga,
-                'deskripsi' => $paket->deskripsi,
-            ])->values();
+            $paketUmumData = $paketUmum->map(function ($paket) use ($ketersediaan) {
+                $info = $ketersediaan[$paket->id] ?? [
+                    'sisa' => $paket->kuota_harian,
+                    'status' => $paket->statusPenjualan($paket->kuota_harian),
+                ];
+
+                return [
+                    'id' => $paket->id,
+                    'nama' => $paket->nama,
+                    'harga' => (int) $paket->harga,
+                    'deskripsi' => $paket->deskripsi,
+                    'sisa' => $info['sisa'],
+                    'status' => $info['status'],
+                    'status_label' => \App\Models\TiketPaket::STATUS_PENJUALAN[$info['status']],
+                ];
+            })->values();
         ?>
 
         <section class="bg-brand-navy-50">
@@ -438,6 +448,10 @@
                                             </span>
                                             <span class="text-lg font-extrabold text-brand-black" x-text="rupiah(item.harga)"></span>
                                             <span class="text-xs leading-5 text-neutral-500" x-text="item.deskripsi || 'Tiket masuk seharian.'"></span>
+                                            <span class="text-[11px] font-semibold text-neutral-500">
+                                                <span x-text="item.status_label"></span>
+                                                &middot; sisa <span x-text="item.sisa"></span> tiket hari ini
+                                            </span>
                                         </label>
                                     </template>
                                 </div>

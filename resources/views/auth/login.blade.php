@@ -26,6 +26,8 @@
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
+        <x-captcha />
+
         <div class="flex flex-wrap items-center justify-between gap-3">
             <label for="remember_me" class="inline-flex items-center gap-2 text-sm text-brand-gray-500">
                 <input id="remember_me" type="checkbox" class="rounded border-brand-gray-400 text-brand-navy-600 shadow-sm focus:ring-brand-gold-500" name="remember">

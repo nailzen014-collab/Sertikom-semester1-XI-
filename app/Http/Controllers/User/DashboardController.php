@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Pesanan;
 use App\Models\Tiket;
 use App\Models\TiketPaket;
+use App\Services\KuotaService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -65,10 +66,24 @@ class DashboardController extends Controller
         ]);
     }
 
-    public function booking(Request $request): View
+    public function booking(Request $request, KuotaService $kuota): View
     {
         $user = $request->user();
         $rombonganDraft = $request->session()->get('pengajuan_rombongan_draft');
+
+        $hariIni = today();
+        $ketersediaan = TiketPaket::aktif()
+            ->get()
+            ->mapWithKeys(function (TiketPaket $tiket) use ($kuota, $hariIni): array {
+                $sisa = $kuota->sisa($tiket, $hariIni);
+
+                return [
+                    $tiket->id => [
+                        'sisa' => $sisa,
+                        'status' => $tiket->statusPenjualan($sisa),
+                    ],
+                ];
+            });
 
         return view('user.dashboard', [
             'page' => 'booking',
@@ -82,6 +97,7 @@ class DashboardController extends Controller
                 ->kategori(TiketPaket::KATEGORI_ROMBONGAN)
                 ->orderBy('nama')
                 ->get(),
+            'ketersediaan' => $ketersediaan,
             'rombonganDraft' => $rombonganDraft,
             'rombonganDraftPaket' => $rombonganDraft
                 ? TiketPaket::findOrFail($rombonganDraft['tiket_paket_id'])

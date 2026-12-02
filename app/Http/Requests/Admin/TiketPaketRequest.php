@@ -26,7 +26,21 @@ class TiketPaketRequest extends FormRequest
             'fasilitas.*' => ['integer', Rule::exists('fasilitas', 'id')],
             'harga' => ['required', 'integer', 'min:0', 'max:4294967295'],
             'kuota_harian' => ['required', 'integer', 'min:0', 'max:4294967295'],
+            'tanggal_mulai_penjualan' => ['nullable', 'date'],
+            'tanggal_berakhir_penjualan' => ['nullable', 'date', 'after_or_equal:tanggal_mulai_penjualan'],
             'status_aktif' => ['sometimes', 'boolean'],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'tanggal_mulai_penjualan.date' => 'Tanggal mulai penjualan tidak valid.',
+            'tanggal_berakhir_penjualan.date' => 'Tanggal berakhir penjualan tidak valid.',
+            'tanggal_berakhir_penjualan.after_or_equal' => 'Tanggal berakhir penjualan tidak boleh sebelum tanggal mulai.',
         ];
     }
 }

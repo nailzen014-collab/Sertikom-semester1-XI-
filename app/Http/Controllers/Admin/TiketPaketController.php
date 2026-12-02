@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TiketPaketRequest;
 use App\Models\Fasilitas;
 use App\Models\TiketPaket;
+use App\Services\KuotaService;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
@@ -13,10 +14,33 @@ use Illuminate\View\View;
 
 class TiketPaketController extends Controller
 {
-    public function index(): View
+    public function index(KuotaService $kuota): View
     {
+        $tiketPaket = TiketPaket::latest()->paginate(5);
+        $hariIni = today();
+
+        $statistik = $tiketPaket->getCollection()->mapWithKeys(function (TiketPaket $tiket) use ($kuota, $hariIni): array {
+            $sisa = $kuota->sisa($tiket, $hariIni);
+            $status = $tiket->statusPenjualan($sisa);
+
+            return [
+                $tiket->id => [
+                    'terjual' => $kuota->terjual($tiket, $hariIni),
+                    'sisa' => $sisa,
+                    'label' => TiketPaket::STATUS_PENJUALAN[$status],
+                    'badge' => match ($status) {
+                        TiketPaket::STATUS_TERSEDIA => 'bg-brand-navy-50 text-brand-navy border-brand-navy/20',
+                        TiketPaket::STATUS_HABIS => 'bg-status-error/10 text-status-error border-status-error/20',
+                        TiketPaket::STATUS_BELUM_DIBUKA => 'bg-brand-gold/10 text-brand-gold-600 border-brand-gold/30',
+                        default => 'bg-brand-gray-100 text-neutral-500 border-neutral-300/50',
+                    },
+                ],
+            ];
+        });
+
         return view('admin.tiket-paket.index', [
-            'tiketPaket' => TiketPaket::latest()->paginate(5),
+            'tiketPaket' => $tiketPaket,
+            'statistik' => $statistik,
         ]);
     }
 

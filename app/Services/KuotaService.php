@@ -14,26 +14,24 @@ class KuotaService
         return TanggalTutup::whereDate('tanggal', $tanggal)->first();
     }
 
-    public function terpakai(TiketPaket $tiketPaket, CarbonInterface|string $tanggal, ?int $userId = null): int
+    public function terpakai(TiketPaket $tiketPaket, CarbonInterface|string $tanggal): int
     {
-        $query = Pesanan::where('tiket_paket_id', $tiketPaket->id)
+        return (int) Pesanan::where('tiket_paket_id', $tiketPaket->id)
             ->whereDate('tanggal_kunjungan', $tanggal)
-            ->lunas();
-
-        if ($userId !== null) {
-            $query->where('user_id', $userId);
-        }
-
-        return (int) $query->sum('jumlah_tiket');
+            ->whereIn('status', Pesanan::STATUS_MENAHAN_KUOTA)
+            ->sum('jumlah_tiket');
     }
 
-    public function sisa(TiketPaket $tiketPaket, CarbonInterface|string $tanggal, ?int $userId = null): int
+    public function terjual(TiketPaket $tiketPaket, CarbonInterface|string $tanggal): int
     {
-        return max(0, $tiketPaket->kuota_harian - $this->terpakai($tiketPaket, $tanggal, $userId));
+        return (int) Pesanan::where('tiket_paket_id', $tiketPaket->id)
+            ->whereDate('tanggal_kunjungan', $tanggal)
+            ->lunas()
+            ->sum('jumlah_tiket');
     }
 
-    public function cukup(TiketPaket $tiketPaket, CarbonInterface|string $tanggal, int $jumlahTiket, ?int $userId = null): bool
+    public function sisa(TiketPaket $tiketPaket, CarbonInterface|string $tanggal): int
     {
-        return $this->sisa($tiketPaket, $tanggal, $userId) >= $jumlahTiket;
+        return max(0, $tiketPaket->kuota_harian - $this->terpakai($tiketPaket, $tanggal));
     }
 }

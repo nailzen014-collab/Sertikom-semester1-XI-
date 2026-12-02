@@ -115,6 +115,13 @@
                                 <span class="text-2xl font-extrabold tracking-tight text-brand-navy">Rp {{ number_format($heroPaket->harga, 0, ',', '.') }}</span>
                                 <span class="text-xs text-neutral-500">/ orang</span>
                             </div>
+                            @php($heroInfo = $ketersediaan[$heroPaket->id] ?? null)
+                            @if ($heroInfo)
+                                <p class="mt-2 text-xs font-semibold text-neutral-600">
+                                    {{ \App\Models\TiketPaket::STATUS_PENJUALAN[$heroInfo['status']] }} &middot;
+                                    sisa {{ number_format($heroInfo['sisa'], 0, ',', '.') }} tiket hari ini
+                                </p>
+                            @endif
                             <a href="{{ route('pesan.create', $heroPaket) }}" class="park-btn-lift mt-4 flex w-full items-center justify-center gap-2 rounded-md bg-brand-navy px-4 py-2.5 text-sm font-semibold text-brand-white transition hover:bg-brand-navy-800">
                                 Pesan sekarang
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -288,6 +295,13 @@
                         @endif
                         <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-500">
                             <span>Kuota harian {{ number_format($tiket->kuota_harian, 0, ',', '.') }} tiket</span>
+                            @php($infoKetersediaan = $ketersediaan[$tiket->id] ?? null)
+                            @if ($infoKetersediaan)
+                                <span class="font-semibold text-brand-navy">
+                                    {{ \App\Models\TiketPaket::STATUS_PENJUALAN[$infoKetersediaan['status']] }}
+                                    &middot; sisa {{ number_format($infoKetersediaan['sisa'], 0, ',', '.') }} hari ini
+                                </span>
+                            @endif
                             @if ($diskonTiket->isNotEmpty())
                                 @foreach ($diskonTiket as $item)
                                     <span class="font-semibold text-brand-gold-600">

@@ -107,7 +107,7 @@ class PembayaranService
             if ($status === Pembayaran::STATUS_BERHASIL) {
                 $pesanan->update(['status' => Pesanan::STATUS_LUNAS]);
                 $this->tiketGenerator->buatUntukPesanan($pesanan);
-            } elseif ($status === Pembayaran::STATUS_KEDALUWARSA) {
+            } elseif (in_array($status, [Pembayaran::STATUS_KEDALUWARSA, Pembayaran::STATUS_GAGAL], true)) {
                 $pesanan->update(['status' => Pesanan::STATUS_KEDALUWARSA]);
             }
 

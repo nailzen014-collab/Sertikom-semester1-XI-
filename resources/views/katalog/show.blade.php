@@ -29,6 +29,20 @@
                 @endif
                 <dl class="mt-6 grid gap-4 border-t border-brand-gray pt-6 sm:grid-cols-2">
                     <div><dt class="text-sm text-neutral-500">Kuota harian</dt><dd class="mt-1 font-semibold text-brand-black">{{ number_format($tiket->kuota_harian, 0, ',', '.') }} peserta</dd></div>
+                    <div><dt class="text-sm text-neutral-500">Sisa untuk hari ini</dt><dd class="mt-1 font-semibold text-brand-black">{{ number_format($sisa, 0, ',', '.') }} peserta</dd></div>
+                    <div><dt class="text-sm text-neutral-500">Status penjualan</dt><dd class="mt-1 font-semibold text-brand-black">{{ \App\Models\TiketPaket::STATUS_PENJUALAN[$status] }}</dd></div>
+                    <div>
+                        <dt class="text-sm text-neutral-500">Periode penjualan</dt>
+                        <dd class="mt-1 font-semibold text-brand-black">
+                            @if ($tiket->tanggal_mulai_penjualan || $tiket->tanggal_berakhir_penjualan)
+                                {{ $tiket->tanggal_mulai_penjualan?->format('d M Y') ?? 'Sekarang' }}
+                                &ndash;
+                                {{ $tiket->tanggal_berakhir_penjualan?->format('d M Y') ?? 'Seterusnya' }}
+                            @else
+                                Tanpa batas
+                            @endif
+                        </dd>
+                    </div>
                     <div><dt class="text-sm text-neutral-500">Ketentuan kategori</dt><dd class="mt-1 font-semibold text-brand-black">{{ $tiket->kategori === \App\Models\TiketPaket::KATEGORI_UMUM ? '1–10 peserta, tanpa persetujuan admin' : 'Minimal 11 peserta, perlu persetujuan admin' }}</dd></div>
                 </dl>
             </article>

@@ -32,7 +32,24 @@
     <div>
         <x-input-label for="kuota_harian" :value="__('Kuota Harian')" />
         <x-text-input id="kuota_harian" name="kuota_harian" type="number" min="0" max="4294967295" class="mt-1 block w-full" :value="old('kuota_harian', $tiket->kuota_harian)" required />
+        <p class="mt-1 text-xs text-neutral-500">Jumlah tiket maksimum per tanggal kunjungan.</p>
         <x-input-error class="mt-2" :messages="$errors->get('kuota_harian')" />
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+            <x-input-label for="tanggal_mulai_penjualan" :value="__('Mulai Penjualan')" />
+            <x-text-input id="tanggal_mulai_penjualan" name="tanggal_mulai_penjualan" type="date" class="mt-1 block w-full" :value="old('tanggal_mulai_penjualan', $tiket->tanggal_mulai_penjualan?->toDateString())" />
+            <p class="mt-1 text-xs text-neutral-500">Kosongkan jika tiket langsung dijual.</p>
+            <x-input-error class="mt-2" :messages="$errors->get('tanggal_mulai_penjualan')" />
+        </div>
+
+        <div>
+            <x-input-label for="tanggal_berakhir_penjualan" :value="__('Berakhir Penjualan')" />
+            <x-text-input id="tanggal_berakhir_penjualan" name="tanggal_berakhir_penjualan" type="date" class="mt-1 block w-full" :value="old('tanggal_berakhir_penjualan', $tiket->tanggal_berakhir_penjualan?->toDateString())" />
+            <p class="mt-1 text-xs text-neutral-500">Kosongkan jika penjualan tidak dibatasi tanggal.</p>
+            <x-input-error class="mt-2" :messages="$errors->get('tanggal_berakhir_penjualan')" />
+        </div>
     </div>
 
     <div>

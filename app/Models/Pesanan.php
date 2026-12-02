@@ -37,6 +37,18 @@ class Pesanan extends Model
         self::STATUS_KEDALUWARSA => 'Kedaluwarsa',
     ];
 
+    /**
+     * Status pesanan yang masih memakai/menahan kuota tiket.
+     *
+     * @var array<int, string>
+     */
+    public const STATUS_MENAHAN_KUOTA = [
+        self::STATUS_MENUNGGU_PERSETUJUAN,
+        self::STATUS_DISETUJUI,
+        self::STATUS_MENUNGGU_PEMBAYARAN,
+        self::STATUS_LUNAS,
+    ];
+
     public const DISTRIBUSI_TOKEN_GRUP = 'grup';
 
     public const DISTRIBUSI_TOKEN_PER_TIKET = 'per_tiket';

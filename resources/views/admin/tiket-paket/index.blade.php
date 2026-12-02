@@ -17,6 +17,7 @@
                 <div>
                     <h2>Daftar Tiket & Paket</h2>
                     <p>{{ $tiketPaket->total() }} data produk</p>
+                    <p class="mt-1 text-xs text-neutral-500">Angka terjual dan sisa dihitung untuk tanggal kunjungan hari ini ({{ today()->format('d M Y') }}).</p>
                 </div>
             </div>
             <div class="admin-table-wrap" role="region" aria-label="Daftar tiket dan paket">
@@ -26,13 +27,17 @@
                             <th scope="col">Nama</th>
                             <th scope="col">Kategori</th>
                             <th scope="col" class="text-right">Harga</th>
-                            <th scope="col" class="text-center">Kuota Harian</th>
+                            <th scope="col" class="text-center">Kuota</th>
+                            <th scope="col" class="text-center">Terjual</th>
+                            <th scope="col" class="text-center">Sisa</th>
+                            <th scope="col" class="text-center">Periode Penjualan</th>
                             <th scope="col" class="text-center">Status</th>
                             <th scope="col" class="text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($tiketPaket as $tiket)
+                            @php($info = $statistik[$tiket->id])
                             <tr>
                                 <td>
                                     <span class="admin-order-name">{{ $tiket->nama }}</span>
@@ -40,16 +45,21 @@
                                 <td>{{ \App\Models\TiketPaket::KATEGORI[$tiket->kategori] ?? $tiket->kategori }}</td>
                                 <td class="text-right">Rp {{ number_format($tiket->harga, 0, ',', '.') }}</td>
                                 <td class="text-center">{{ $tiket->kuota_harian }}</td>
-                                <td class="text-center">
-                                    @if ($tiket->status_aktif)
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-navy-50 text-brand-navy text-xs font-semibold border border-brand-navy/20">
-                                            Aktif
-                                        </span>
+                                <td class="text-center">{{ $info['terjual'] }}</td>
+                                <td class="text-center">{{ $info['sisa'] }}</td>
+                                <td class="text-center text-xs">
+                                    @if ($tiket->tanggal_mulai_penjualan || $tiket->tanggal_berakhir_penjualan)
+                                        {{ $tiket->tanggal_mulai_penjualan?->format('d M Y') ?? 'Sekarang' }}
+                                        &ndash;
+                                        {{ $tiket->tanggal_berakhir_penjualan?->format('d M Y') ?? 'Seterusnya' }}
                                     @else
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-gray-100 text-neutral-500 text-xs font-semibold border border-neutral-300/50">
-                                            Nonaktif
-                                        </span>
+                                        Tanpa batas
                                     @endif
+                                </td>
+                                <td class="text-center">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ $info['badge'] }}">
+                                        {{ $info['label'] }}
+                                    </span>
                                 </td>
                                 <td class="text-right">
                                     <div class="admin-table-actions">
@@ -69,7 +79,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="admin-empty-row">Belum ada data.</td></tr>
+                            <tr><td colspan="9" class="admin-empty-row">Belum ada data.</td></tr>
                         @endforelse
                     </tbody>
                 </table>

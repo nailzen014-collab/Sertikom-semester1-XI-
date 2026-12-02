@@ -84,9 +84,17 @@ class PesananController extends Controller
                 ]);
             }
 
-            if (! $kuota->cukup($paket, $data['tanggal_kunjungan'], $jumlah, $request->user()->id)) {
+            $sisa = $kuota->sisa($paket, $data['tanggal_kunjungan']);
+
+            if ($pesan = $paket->pesanTidakTersedia($sisa)) {
                 throw ValidationException::withMessages([
-                    'jumlah_tiket' => 'Kuota harian tidak mencukupi. Sisa kuota: '.$kuota->sisa($paket, $data['tanggal_kunjungan'], $request->user()->id).' tiket.',
+                    'jumlah_tiket' => $pesan,
+                ]);
+            }
+
+            if ($sisa < $jumlah) {
+                throw ValidationException::withMessages([
+                    'jumlah_tiket' => 'Kuota harian tidak mencukupi. Sisa kuota: '.$sisa.' tiket.',
                 ]);
             }
 

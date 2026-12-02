@@ -11,7 +11,7 @@
                 <h1 class="mt-3 text-3xl font-bold text-brand-black">{{ $tiket->nama }}</h1>
                 <p class="mt-3 text-2xl font-bold text-brand-navy">Rp {{ number_format($tiket->harga, 0, ',', '.') }} <span class="text-base font-normal text-neutral-500">/ orang</span></p>
                 @if ($diskon)
-                    <p class="mt-5 rounded-lg bg-brand-gold/10 px-4 py-3 text-sm text-brand-navy">Diskon aktif: <strong>{{ $diskon->nama }}</strong> — {{ $diskon->tipe === \App\Models\Diskon::TIPE_PERSEN ? $diskon->nilai.'%' : 'Rp '.number_format($diskon->nilai, 0, ',', '.') }} per orang.</p>
+                    <p class="mt-5 rounded-lg bg-brand-gold/10 px-4 py-3 text-sm text-brand-navy">Diskon aktif: <strong>{{ $diskon->nama }}</strong> — {{ $diskon->tipe === \App\Models\Diskon::TIPE_PERSEN ? $diskon->nilai.'%' : 'Rp '.number_format($diskon->nilai, 0, ',', '.') }} per pesanan.</p>
                 @endif
                 <div class="mt-8 border-t border-brand-gray pt-6">
                     <h2 class="text-lg font-semibold text-brand-navy">Tentang paket</h2>

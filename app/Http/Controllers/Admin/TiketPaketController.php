@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TiketPaketRequest;
 use App\Models\Fasilitas;
 use App\Models\TiketPaket;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -59,10 +60,17 @@ class TiketPaketController extends Controller
 
     public function destroy(TiketPaket $tiketPaket): RedirectResponse
     {
-        $tiketPaket->delete();
+        try {
+            $tiketPaket->delete();
 
-        return redirect()->route('admin.tiket-paket.index')
-            ->with('message', 'Tiket/paket berhasil dihapus.');
+            return redirect()->route('admin.tiket-paket.index')
+                ->with('message', 'Tiket/paket berhasil dihapus.');
+        } catch (QueryException) {
+            $tiketPaket->update(['status_aktif' => false]);
+
+            return redirect()->route('admin.tiket-paket.index')
+                ->with('message', 'Tiket/paket sudah pernah dipesan sehingga dinonaktifkan agar riwayat pesanan tetap aman.');
+        }
     }
 
     /**

@@ -15,7 +15,7 @@ class HitungHargaService
     {
         $hargaSatuan = $tiketPaket->harga;
         $subtotal = $hargaSatuan * $jumlahTiket;
-        $potongan = $diskon ? $this->potongan($hargaSatuan, $jumlahTiket, $diskon) : 0;
+        $potongan = $diskon ? $this->potongan($subtotal, $diskon) : 0;
         $potongan = min($potongan, $subtotal);
 
         return [
@@ -27,19 +27,21 @@ class HitungHargaService
 
     public function diskonTerbaik(TiketPaket $tiketPaket, int $jumlahTiket, CarbonInterface $tanggal): ?Diskon
     {
+        $subtotal = $tiketPaket->harga * $jumlahTiket;
+
         return Diskon::berlakuPada($tanggal)
             ->untukPaket($tiketPaket->id)
             ->get()
-            ->sortByDesc(fn (Diskon $diskon) => $this->potongan($tiketPaket->harga, $jumlahTiket, $diskon))
+            ->sortByDesc(fn (Diskon $diskon) => $this->potongan($subtotal, $diskon))
             ->first();
     }
 
-    private function potongan(int $hargaSatuan, int $jumlahTiket, Diskon $diskon): int
+    private function potongan(int $subtotal, Diskon $diskon): int
     {
-        $perTiket = $diskon->tipe === Diskon::TIPE_PERSEN
-            ? (int) round($hargaSatuan * $diskon->nilai / 100)
+        $potongan = $diskon->tipe === Diskon::TIPE_PERSEN
+            ? (int) round($subtotal * $diskon->nilai / 100)
             : $diskon->nilai;
 
-        return max(0, $perTiket) * $jumlahTiket;
+        return max(0, $potongan);
     }
 }

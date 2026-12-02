@@ -147,6 +147,27 @@ it('menerapkan diskon paket secara otomatis', function () {
         ->and($pesanan->total_bayar)->toBe(18000);
 });
 
+it('menerapkan diskon nominal sekali per pesanan, bukan per tiket', function () {
+    $user = User::factory()->create();
+    $tiket = tiketUmum();
+    $diskon = Diskon::factory()->create([
+        'tiket_paket_id' => $tiket->id,
+        'tipe' => Diskon::TIPE_NOMINAL,
+        'nilai' => 3000,
+    ]);
+
+    $this->actingAs($user)->post(route('pesan.store', $tiket), [
+        'tanggal_kunjungan' => now()->addDays(2)->toDateString(),
+        'jumlah_tiket' => 2,
+    ]);
+
+    $pesanan = Pesanan::firstOrFail();
+
+    expect($pesanan->diskon_id)->toBe($diskon->id)
+        ->and($pesanan->potongan_diskon)->toBe(3000)
+        ->and($pesanan->total_bayar)->toBe(17000);
+});
+
 it('tidak menerapkan diskon paket lain pada pesanan ini', function () {
     $user = User::factory()->create();
     $tiket = tiketUmum();

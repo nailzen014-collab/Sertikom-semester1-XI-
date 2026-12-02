@@ -40,12 +40,15 @@
                 harga: {{ (int) $tiket->harga }},
                 tipe: '{{ $diskon?->tipe ?? '' }}',
                 nilai: {{ (int) ($diskon?->nilai ?? 0) }},
-                get potonganPerTiket() {
+                get subtotal() {
+                    return this.harga * this.jumlah;
+                },
+                get potongan() {
                     if (!this.tipe) return 0;
-                    return this.tipe === 'persen' ? Math.round(this.harga * this.nilai / 100) : this.nilai;
+                    return this.tipe === 'persen' ? Math.round(this.subtotal * this.nilai / 100) : this.nilai;
                 },
                 get total() {
-                    return Math.max(0, (this.harga - this.potonganPerTiket) * this.jumlah);
+                    return Math.max(0, this.subtotal - this.potongan);
                 }
             }">
             @csrf
@@ -69,7 +72,7 @@
             @if ($diskon)
                 <div class="rounded-xl bg-brand-gold/5 px-4 py-3 text-sm text-brand-navy">
                     Diskon otomatis: <strong>{{ $diskon->nama }}</strong>
-                    ({{ $diskon->tipe === \App\Models\Diskon::TIPE_PERSEN ? $diskon->nilai.'%' : 'Rp '.number_format($diskon->nilai, 0, ',', '.') }} per tiket)
+                    ({{ $diskon->tipe === \App\Models\Diskon::TIPE_PERSEN ? $diskon->nilai.'%' : 'Rp '.number_format($diskon->nilai, 0, ',', '.') }} per pesanan)
                 </div>
             @endif
 
@@ -78,9 +81,13 @@
                     <span>Harga per tiket</span>
                     <span>Rp {{ number_format($tiket->harga, 0, ',', '.') }}</span>
                 </div>
-                <div class="flex justify-between" x-show="potonganPerTiket > 0">
-                    <span>Potongan per tiket</span>
-                    <span x-text="'- Rp ' + new Intl.NumberFormat('id-ID').format(potonganPerTiket)"></span>
+                <div class="flex justify-between">
+                    <span>Subtotal (<span x-text="jumlah"></span> tiket)</span>
+                    <span x-text="'Rp ' + new Intl.NumberFormat('id-ID').format(subtotal)"></span>
+                </div>
+                <div class="flex justify-between" x-show="potongan > 0">
+                    <span>Potongan pesanan</span>
+                    <span x-text="'- Rp ' + new Intl.NumberFormat('id-ID').format(potongan)"></span>
                 </div>
                 <div class="flex justify-between border-t border-neutral-200 pt-2 text-base font-semibold text-brand-navy-800">
                     <span>Total bayar</span>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Diskon;
+use App\Models\Pesanan;
 use App\Models\TiketPaket;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -71,6 +72,30 @@ it('mengizinkan admin menambah tiket paket', function () {
         'kuota_harian' => 20,
         'status_aktif' => true,
     ]);
+});
+
+it('menghapus tiket paket yang belum pernah dipesan', function () {
+    $admin = User::factory()->admin()->create();
+    $tiket = buatTiket();
+
+    $this->actingAs($admin)
+        ->delete(route('admin.tiket-paket.destroy', $tiket))
+        ->assertRedirect(route('admin.tiket-paket.index'));
+
+    $this->assertDatabaseMissing('tiket_paket', ['id' => $tiket->id]);
+});
+
+it('menonaktifkan tiket paket yang sudah pernah dipesan alih-alih menghapusnya', function () {
+    $admin = User::factory()->admin()->create();
+    $tiket = buatTiket();
+    Pesanan::factory()->create(['tiket_paket_id' => $tiket->id]);
+
+    $this->actingAs($admin)
+        ->delete(route('admin.tiket-paket.destroy', $tiket))
+        ->assertRedirect(route('admin.tiket-paket.index'));
+
+    expect($tiket->fresh()->status_aktif)->toBeFalse();
+    $this->assertDatabaseHas('tiket_paket', ['id' => $tiket->id]);
 });
 
 it('menolak harga dan kuota di luar jangkauan kolom', function () {

@@ -115,7 +115,7 @@
                     <span class="text-xs font-semibold text-neutral-500" x-text="tipe === 'persen' ? '%' : 'Rp'"></span>
                 </div>
             </div>
-            <p class="mt-1 text-xs text-neutral-500" x-text="tipe === 'persen' ? 'Persentase potongan (1 - 100).' : 'Nominal potongan per tiket dalam rupiah.'"></p>
+            <p class="mt-1 text-xs text-neutral-500" x-text="tipe === 'persen' ? 'Persentase potongan dari total pesanan (1 - 100).' : 'Nominal potongan per pesanan dalam rupiah (tidak dikali jumlah tiket).'"></p>
             <x-input-error class="mt-2" :messages="$errors->get('nilai')" />
         </div>
     </div>

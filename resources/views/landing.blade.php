@@ -161,7 +161,7 @@
     <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <div class="relative order-2 lg:order-1">
             <div class="overflow-hidden rounded-xl">
-                <img src="{{ asset('images/thenicepark.jpg') }}" alt="Area bermain keluarga di The Nice Park Rumpin" class="aspect-[5/6] w-full object-cover" loading="lazy" width="800" height="960">
+                <img src="{{ asset('images/download.jpg') }}" alt="Area bermain keluarga di The Nice Park Rumpin" class="aspect-[5/6] w-full object-cover" loading="lazy" width="800" height="960">
             </div>
             <div class="absolute -bottom-6 -right-4 hidden w-44 rounded-lg bg-brand-navy p-5 text-brand-white shadow-xl sm:block lg:-right-8">
                 <p class="font-display text-3xl font-semibold text-brand-gold">1&times;</p>

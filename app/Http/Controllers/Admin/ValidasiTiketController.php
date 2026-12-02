@@ -28,6 +28,8 @@ class ValidasiTiketController extends Controller
 
     public function store(ValidasiTiketRequest $request): RedirectResponse
     {
+        $request->session()->forget(['token_validasi_id', 'tiket_validasi_id']);
+
         $kode = mb_strtoupper(trim($request->validated('kode_tiket')));
 
         $token = TokenTiket::with(['pesanan.user', 'pesanan.tiketPaket', 'tiket'])
@@ -52,8 +54,9 @@ class ValidasiTiketController extends Controller
                     ]);
                 }
 
+                $this->ingatValidasi($request, null, $tiket->id);
+
                 return redirect()->route('admin.tiket.validasi')
-                    ->with('tiket_validasi_id', $tiket->id)
                     ->with('message', 'Tiket ditemukan. Periksa data lalu konfirmasi validasi.');
             }
         }
@@ -84,8 +87,9 @@ class ValidasiTiketController extends Controller
 
                     $this->pastikanBisaDivalidasi($pesanan);
 
+                    $this->ingatValidasi($request, null, $tiket->id);
+
                     return redirect()->route('admin.tiket.validasi')
-                        ->with('tiket_validasi_id', $tiket->id)
                         ->with('message', 'Tiket ditemukan. Periksa data lalu konfirmasi validasi.');
                 }
             }
@@ -105,8 +109,9 @@ class ValidasiTiketController extends Controller
             ]);
         }
 
+        $this->ingatValidasi($request, $token->id, null);
+
         return redirect()->route('admin.tiket.validasi')
-            ->with('token_validasi_id', $token->id)
             ->with('message', 'Token ditemukan. Periksa data lalu pilih jumlah tiket yang divalidasi.');
     }
 
@@ -199,8 +204,9 @@ class ValidasiTiketController extends Controller
 
         $sisa = $token->sisa();
 
+        $this->ingatValidasi($request, $token->id, null);
+
         return redirect()->route('admin.tiket.validasi')
-            ->with('token_validasi_id', $token->id)
             ->with('message', $sisa > 0
                 ? $token->tiket->where('status', Tiket::STATUS_DIPAKAI)->count().' tiket tervalidasi. Sisa '.$sisa.' tiket pada token ini.'
                 : 'Seluruh tiket pada token ini sudah tervalidasi.');
@@ -226,9 +232,23 @@ class ValidasiTiketController extends Controller
             ]);
         });
 
+        $this->ingatValidasi($request, null, $tiketId);
+
         return redirect()->route('admin.tiket.validasi')
-            ->with('tiket_validasi_id', $tiketId)
             ->with('message', 'Tiket valid. Statusnya sudah ditandai dipakai.');
+    }
+
+    private function ingatValidasi(Request $request, ?int $tokenId, ?int $tiketId): void
+    {
+        if ($tokenId !== null) {
+            $request->session()->put('token_validasi_id', $tokenId);
+            $request->session()->forget('tiket_validasi_id');
+        }
+
+        if ($tiketId !== null) {
+            $request->session()->put('tiket_validasi_id', $tiketId);
+            $request->session()->forget('token_validasi_id');
+        }
     }
 
     private function tokenDariSesi(): ?TokenTiket

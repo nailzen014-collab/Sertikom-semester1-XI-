@@ -103,6 +103,30 @@ test('validasi grup mendukung validasi sebagian tanpa menghabiskan seluruh tiket
         ->and($pesanan->tiket->where('status', Tiket::STATUS_DIPAKAI)->count())->toBe(2);
 });
 
+test('token tetap tersimpan setelah halaman hasil pencarian dirender sebelum validasi', function () {
+    $admin = User::factory()->admin()->create();
+    $user = User::factory()->create();
+    $pesanan = pesananUmumLunas($user, ['tanggal_kunjungan' => now()->toDateString()]);
+
+    app(TiketGenerator::class)->buatUntukPesanan($pesanan);
+
+    $token = $pesanan->tokenTiket->first();
+
+    $this->actingAs($admin)
+        ->post(route('admin.tiket.validasi.store'), ['kode_tiket' => $token->kode_token])
+        ->assertRedirect(route('admin.tiket.validasi'));
+
+    // Browser membuka halaman hasil pencarian sebelum admin menekan tombol validasi.
+    $this->get(route('admin.tiket.validasi'))->assertOk();
+
+    $this->post(route('admin.tiket.validasi.proses'), ['validasi_semua' => 1])
+        ->assertRedirect(route('admin.tiket.validasi'))
+        ->assertSessionHasNoErrors();
+
+    expect($token->refresh()->status)->toBe(TokenTiket::STATUS_HABIS)
+        ->and($pesanan->tiket()->where('status', Tiket::STATUS_DIPAKAI)->count())->toBe(3);
+});
+
 test('validasi seluruh grup menghabiskan token dan menolak pemindaian ulang', function () {
     $admin = User::factory()->admin()->create();
     $user = User::factory()->create();
